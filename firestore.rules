@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isInt(v) { return v is int; }
+    function dayKey(v) { return v is string && v.size() == 10; }
+    function ccKey(v) { return v is string && v.size() >= 2 && v.size() <= 8; }
+    function nickKey(v) { return v is string && v.size() >= 1 && v.size() <= 16; }
+    function stampOk(ts) { return ts is int && ts >= 1700000000000 && ts <= 4000000000000; }
+    match /totals/{doc} {
+      allow read: if true;
+      allow create: if false;
+      allow delete: if false;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visits','cooks'])
+        && isInt(request.resource.data.visits) && request.resource.data.visits >= resource.data.visits
+        && request.resource.data.visits <= resource.data.visits + 1
+        && isInt(request.resource.data.cooks) && request.resource.data.cooks >= resource.data.cooks
+        && request.resource.data.cooks <= resource.data.cooks + 1;
+    }
+    match /days/{doc} {
+      allow read: if true;
+      allow delete: if false;
+      allow create: if dayKey(request.resource.data.day)
+        && request.resource.data.keys().hasOnly(['day','visits','cooks'])
+        && isInt(request.resource.data.visits) && request.resource.data.visits >= 0 && request.resource.data.visits <= 1
+        && isInt(request.resource.data.cooks) && request.resource.data.cooks >= 0 && request.resource.data.cooks <= 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visits','cooks'])
+        && isInt(request.resource.data.visits) && request.resource.data.visits >= resource.data.visits
+        && request.resource.data.visits <= resource.data.visits + 1
+        && isInt(request.resource.data.cooks) && request.resource.data.cooks >= resource.data.cooks
+        && request.resource.data.cooks <= resource.data.cooks + 1;
+    }
+    match /geo/{doc} {
+      allow read: if true;
+      allow delete: if false;
+      allow create: if dayKey(request.resource.data.day) && ccKey(request.resource.data.cc)
+        && request.resource.data.keys().hasOnly(['day','cc','n'])
+        && isInt(request.resource.data.n) && request.resource.data.n >= 0 && request.resource.data.n <= 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && isInt(request.resource.data.n) && request.resource.data.n >= resource.data.n
+        && request.resource.data.n <= resource.data.n + 1;
+    }
+    match /clicks/{doc} {
+      allow read: if true;
+      allow delete: if false;
+      allow create: if dayKey(request.resource.data.day)
+        && request.resource.data.keys().hasOnly(['day','b','n'])
+        && request.resource.data.b in ['a','b','c','d']
+        && isInt(request.resource.data.n) && request.resource.data.n >= 0 && request.resource.data.n <= 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && isInt(request.resource.data.n) && request.resource.data.n >= resource.data.n
+        && request.resource.data.n <= resource.data.n + 1;
+    }
+    match /reviews/{doc} {
+      allow read: if true;
+      allow update, delete: if false;
+      allow create: if nickKey(request.resource.data.nick)
+        && ccKey(request.resource.data.cc)
+        && request.resource.data.keys().hasOnly(['nick','cc','dish','rating','text','ts','score','lang'])
+        && isInt(request.resource.data.rating) && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.text is string && request.resource.data.text.size() <= 140
+        && request.resource.data.dish is string && request.resource.data.dish.size() <= 40
+        && request.resource.data.lang is string && request.resource.data.lang.size() <= 2
+        && isInt(request.resource.data.score) && request.resource.data.score >= 0 && request.resource.data.score <= 100
+        && stampOk(request.resource.data.ts);
+    }
+    match /scores/{doc} {
+      allow read: if true;
+      allow update, delete: if false;
+      allow create: if nickKey(request.resource.data.nick)
+        && ccKey(request.resource.data.cc)
+        && request.resource.data.keys().hasOnly(['nick','cc','dish','score','grade','ts','day'])
+        && isInt(request.resource.data.score) && request.resource.data.score >= 0 && request.resource.data.score <= 100
+        && request.resource.data.grade in ['S','A','B','F']
+        && request.resource.data.dish is string && request.resource.data.dish.size() <= 40
+        && dayKey(request.resource.data.day)
+        && stampOk(request.resource.data.ts);
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

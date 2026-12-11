@@ -522,6 +522,112 @@ svg{display:block;}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important;}
 }
+/* ===== live: master chef board, stamp board, reviews, stats, play banner ===== */
+.lv-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.lv-head .lv-t{font-family:Jua,Pretendard,sans-serif;font-size:15px;color:var(--ink);}
+.lv-head .lv-sub{font-size:11.5px;color:var(--muted);}
+.lv-live{margin-left:auto;border:1px solid var(--line);background:var(--card2);color:var(--ink2);
+  font-size:10.5px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:4px 9px;}
+.lv-empty{font-size:12px;color:var(--muted);padding:8px 2px;line-height:1.5;}
+.lv-board,.lv-stamp,.lv-reviews{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:12px 13px;display:flex;flex-direction:column;gap:9px;box-shadow:0 12px 26px -24px rgba(70,38,18,.6);}
+.lv-rank-list{display:flex;flex-direction:column;gap:5px;}
+.lv-rank-row{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:5px 7px;border-radius:11px;background:var(--card2);}
+.lv-rank-row.top{background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 22%,var(--card2)),var(--card2));
+  border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));}
+.lv-medal{width:18px;text-align:center;font-size:13px;flex:0 0 18px;}
+.lv-fl{font-size:14px;flex:0 0 auto;}
+.lv-nick{font-weight:800;color:var(--ink);max-width:31%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lv-dish{color:var(--ink2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;}
+.lv-sc{font-family:"Barlow Condensed",sans-serif;font-size:15px;color:var(--accent);}
+.lv-bar{position:relative;height:26px;border-radius:9px;background:var(--bg2);overflow:hidden;}
+.lv-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--gold),var(--accent2));opacity:.55;}
+.lv-bar b{position:relative;display:block;text-align:center;line-height:26px;font-size:11.5px;color:var(--ink);}
+.lv-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+@media(min-width:560px){.lv-slots{grid-template-columns:repeat(7,1fr);}}
+.lv-slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:11px;
+  background:var(--bg2);border:1px dashed var(--line2);opacity:.62;}
+.lv-slot.done{opacity:1;background:linear-gradient(160deg,color-mix(in srgb,var(--green2) 22%,var(--card)),var(--card2));
+  border:1px solid color-mix(in srgb,var(--green) 45%,var(--line));}
+.lv-slot-ico{font-size:16px;line-height:1;}
+.lv-slot-nm{font-size:8.5px;color:var(--ink2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lv-slot-g{position:absolute;}
+.lv-slot.done .lv-slot-ico::after{content:'';}
+.lv-slot .lv-slot-g{font-size:8px;font-weight:800;color:var(--accent);}
+.lv-next-txt{font-size:11px;color:var(--muted);}
+.lv-reviews .lv-rev-list{display:flex;flex-direction:column;gap:6px;}
+.lv-rev{display:flex;gap:7px;font-size:12px;align-items:flex-start;}
+.lv-rev-main{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.lv-rev-main b{font-weight:800;font-size:12px;}
+.lv-rev-main i{font-style:normal;color:var(--muted);font-size:11px;}
+.lv-stars-mini{color:var(--gold);font-size:11.5px;letter-spacing:.5px;}
+.lv-rev-txt{color:var(--ink2);font-size:11.5px;line-height:1.35;}
+.lv-avg{display:flex;align-items:baseline;gap:6px;}
+.lv-avg b{font-family:"Barlow Condensed",sans-serif;font-size:22px;color:var(--gold);text-shadow:0 1px 0 rgba(0,0,0,.06);}
+.lv-avg span{font-size:11px;color:var(--muted);}
+.lv-avg i{font-style:normal;font-size:11px;color:var(--muted);}
+.lv-more{margin-left:auto;font-size:11px;color:var(--accent);background:none;border:0;font-weight:800;}
+/* result card */
+.lv-result{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.lv-result-head{display:flex;align-items:center;gap:8px;}
+.lv-share{margin-left:auto;border:1px solid var(--line2);background:var(--card);border-radius:999px;
+  padding:7px 12px;font-size:11.5px;font-weight:800;color:var(--ink);}
+.lv-rate{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;
+  display:flex;flex-direction:column;gap:7px;text-align:left;}
+.lv-rate-t{font-family:Jua,Pretendard,sans-serif;font-size:14px;}
+.lv-rate-s{font-size:11px;color:var(--muted);line-height:1.4;}
+.lv-star-row{display:flex;gap:6px;justify-content:center;padding:2px 0;}
+.lv-star{background:none;border:0;font-size:30px;line-height:1;color:var(--line2);padding:0 2px;transition:transform .12s,color .12s;}
+.lv-star.on{color:var(--gold);transform:scale(1.06);}
+.lv-nick-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);}
+.lv-nick{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg2);border-radius:10px;
+  padding:7px 9px;font-size:12.5px;color:var(--ink);font-family:inherit;}
+.lv-text{width:100%;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 10px;
+  font-size:13px;color:var(--ink);font-family:inherit;resize:vertical;}
+.lv-send{align-self:flex-end;}
+.lv-thanks{font-size:13px;color:var(--green);font-weight:800;text-align:center;padding:6px 0;}
+.lv-my-rev{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--gold);font-size:16px;}
+.lv-my-rev span{font-size:12px;color:var(--ink2);}
+/* stats sheet */
+.lv-stats{display:flex;flex-direction:column;gap:10px;}
+.lv-live-line{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);}
+.lv-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 22%,transparent);
+  animation:lvpulse 1.6s infinite;}
+@keyframes lvpulse{0%,100%{opacity:1}50%{opacity:.35}}
+.lv-big{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.lv-big-item{background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 16%,var(--card2)),var(--card2));
+  border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line));border-radius:16px;padding:10px 12px;
+  display:flex;flex-direction:column;gap:2px;}
+.lv-big-item b{font-family:"Barlow Condensed",sans-serif;font-size:27px;line-height:1;color:var(--ink);}
+.lv-big-item span{font-size:10.5px;color:var(--muted);}
+.lv-big.small .lv-big-item b{font-size:20px;color:var(--ink2);}
+.lv-sec-t{font-family:Jua,Pretendard,sans-serif;font-size:12.5px;color:var(--ink);margin-top:4px;}
+.lv-sec-t i{font-style:normal;color:var(--accent);}
+.lv-geo{display:flex;flex-direction:column;gap:5px;}
+.lv-geo-row{display:flex;align-items:center;gap:7px;font-size:12px;}
+.lv-cc{width:26px;color:var(--ink2);font-weight:700;font-size:11px;}
+.lv-geo-bar{flex:1;height:8px;border-radius:999px;background:var(--bg2);overflow:hidden;}
+.lv-geo-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));}
+.lv-clicks{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.lv-click-row{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:var(--bg2);border-radius:10px;padding:7px 9px;font-size:11px;}
+.lv-ck{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lv-click-row b{font-family:"Barlow Condensed",sans-serif;font-size:15px;color:var(--accent);}
+.lv-refresh{align-self:center;font-size:11px;}
+.lv-avg.big{margin:2px 0 4px;}
+/* thin one-line banner on the cooking screen */
+.lv-playban{display:flex;align-items:center;gap:7px;margin:6px 2px 0;padding:5px 11px;border-radius:999px;
+  background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));
+  text-decoration:none;color:var(--ink2);font-size:11px;line-height:1.25;overflow:hidden;}
+.lv-playban .ic{font-size:12px;flex:0 0 auto;}
+.lv-playban .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;}
+.lv-playban .go{color:var(--accent);font-weight:800;}
+.icon-btn.stats{font-size:15px;padding:0;width:34px;}
+@media(max-width:440px){
+  #voiceBtn .lb{display:none;}
+  #voiceBtn{width:34px;padding:0;justify-content:center;}
+  .langpick button{padding:0 6px;font-size:11px;}
+}
 </style>
 </head>
 <body>
@@ -533,6 +639,7 @@ svg{display:block;}
       <div class="langpick">
         <button data-lang="en" class="on">EN</button><button data-lang="ko">KO</button><button data-lang="ja">JA</button><button data-lang="es">ES</button>
       </div>
+      <button class="icon-btn stats" id="statsBtn" data-act="stats" aria-label="Live stats">📊</button>
       <button class="icon-btn on voice" id="voiceBtn" aria-label="Voice" aria-pressed="true"><span class="ic">🗣️</span><span class="lb">Voice</span></button>
       <button class="icon-btn on sound" id="sfxBtn" aria-label="Sound" aria-pressed="true"><span class="ic">🔊</span><span class="lb">Sound</span></button>
     </div>
@@ -2584,8 +2691,8 @@ function promoHTML(){
   var items = promoList();
   return '<div class="promo">'
     +'<div class="promo-h">'+t('promo_title')+'</div>'
-    +'<div class="promo-grid">'+items.map(function(p){
-      return '<a class="promo-card" href="'+p.url+'" target="_blank" rel="noopener">'
+    +'<div class="promo-grid">'+items.map(function(p,i){
+      return '<a class="promo-card" data-promo="'+(S.lang==='ko'?(i===0?'a':'b'):(i===0?'c':'d'))+'" href="'+p.url+'" target="_blank" rel="noopener">'
         +'<span class="pi">'+p.ico+'</span>'
         +'<span class="pt"><b>'+p.title+'</b><i>'+p.desc+'</i><em>'+p.host+' · '+p.cta+'</em></span>'
         +'<span class="pa">↗</span></a>';
@@ -2607,6 +2714,7 @@ function homeHTML(){
       +'<h1>'+t('heroTitle')+'</h1>'
       +'<p>'+t('heroSub')+'</p>'
     +'</div>'
+    + lvBoardHTML()
     +'<div class="remind-card">'
       +'<div class="remind-ico">'+SVG.bell(22)+'</div>'
       +'<div class="remind-main"><div class="remind-t">'+t('remind')+'</div>'
@@ -2620,8 +2728,10 @@ function homeHTML(){
           +'<span class="tx"><b>'+t('install')+'</b><i>'+t('install_sub')+'</i></span>'
           +'<span class="ar">›</span>'
         +'</button>')
+    + lvStampHTML()
     +'<div class="tabs" role="tablist">'+tabs+'</div>'
     +'<div class="dish-grid">'+list.map(dishCard).join('')+'</div>'
+    + lvReviewHTML()
     + promoHTML()
     +'<div class="home-foot">'
       +'<span>'+t('offline')+'</span><span>'+t('langs')+'</span>'
@@ -2671,6 +2781,7 @@ function playHTML(){
       +'<div class="step-num" id="stepNum">'+(S.step+1)+'</div>'
       +'<div class="step-txt"><div class="step-title" id="stepTitle"></div><div class="step-sub" id="stepSub"></div></div>'
     +'</div>'
+    + lvPlayBannerHTML()
     +'<div class="dock" id="dock"></div>'
   +'</div>';
 }
@@ -2822,6 +2933,7 @@ function resultHTML(){
     +'<div class="grade-badge g'+g+'">'+g+'</div>'
     +'<h2>'+(S.dish.name[S.lang]||S.dish.name.en)+'</h2>'
     +'<div class="score-line">'+t('score')+' <b>'+Math.round(S.score)+'</b> / 100</div>'
+    + lvResultHTML()
     +'<div style="font-size:14px;color:var(--ink2);max-width:400px">'+praise+'</div>'
     +'<div class="mist-list">'+list+'</div>'
     +'<div class="result-btns">'
@@ -2849,7 +2961,7 @@ function render(){
   document.title = t('app');
   updateSoundBtn();
   document.querySelectorAll('.langpick button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===S.lang); });
-  if(S.screen==='play') sync();
+  if(S.screen==='play'){ sync(); lvSpinBanner(); }
   if(S.screen==='result') renderResultBits();
 }
 function renderResultBits(){
@@ -3733,6 +3845,848 @@ function boot(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+/* =========================================================
+   LIVE — real-time stats, world reviews, Daily Master Chef,
+          share card and the chef stamp board.
+   Backend: a separate Firebase Spark project (no billing, $0)
+   reached through the Firestore REST API with public, tightly
+   validated security rules (see deploy/firestore.rules).
+   The game keeps working with no network: every call degrades
+   to cached values.
+   ========================================================= */
+
+var LV = {
+  apiKey:'AIzaSyBI9jWVoigz3prrZFmzXRN0CjTsy9Qn7ow',   /* web app key of the free k-chef-world-live project (public by design) */
+  project:'k-chef-world-live',
+  root:'https://firestore.googleapis.com/v1/projects/k-chef-world-live/databases/(default)/documents',
+  site:'https://henry88587113-tech.github.io/k-chef-world/',
+  net:true, booted:false, statsTimer:null, spinTimer:null, bannerIdx:0,
+  geo:{cc:'', ready:false},
+  busy:false
+};
+
+/* ---------- tiny i18n layer (merged into the packs at load) ---------- */
+var LIVE_TX = {
+  en:{
+    lv_stats:'Live stats', lv_today_visits:'Visitors today', lv_total_visits:'Visitors all-time',
+    lv_today_cooks:'Dishes finished today', lv_total_cooks:'Dishes finished all-time',
+    lv_countries:'Where the chefs are (today)', lv_banner_clicks:'Banner clicks (today)',
+    lv_updated:'Updated', lv_live:'LIVE', lv_offline:'Offline · showing last saved numbers',
+    lv_master:'👑 Today’s Master Chefs', lv_master_sub:'Top 5 scores cooked today',
+    lv_master_empty:'No dish finished yet today — be the first chef!',
+    lv_rating:'World rating', lv_reviews:'reviews', lv_see_all:'See all reviews',
+    lv_no_reviews:'No reviews yet. Cook a dish and be the first!',
+    lv_rate_title:'How was your dish?', lv_rate_sub:'Rate it and leave a one-line note for chefs around the world',
+    lv_nick:'Chef name', lv_review_ph:'One line about this dish…', lv_send:'Post review',
+    lv_thanks:'Thanks! Your review is on the world board.', lv_need_star:'Tap a star first',
+    lv_stamp_title:'🏅 Chef stamp board', lv_stamp_sub:'Clear a dish to stamp it',
+    lv_share:'Share my dish', lv_share_copied:'Link copied — paste it anywhere!', lv_share_fail:'Could not share here',
+    lv_share_text:'I just cooked {dish} in K-Chef Kitchen — {score} points, grade {grade}! 🍳 Can you beat me?',
+    lv_dishes:'dishes', lv_stamp_done:'{n}/13 stamped',
+    r1:'Kitchen trainee', r2:'Prep cook', r3:'Street-food chef', r4:'Local favourite chef', r5:'Star chef', r6:'World Master Chef',
+    lv_next:'Next rank', lv_all_done:'All 13 dishes cleared — you are a World Master Chef!',
+    lv_my_rank:'My rank', lv_close:'Close', lv_stars:'stars'
+  },
+  ko:{
+    lv_stats:'실시간 통계', lv_today_visits:'오늘 방문자', lv_total_visits:'누적 방문자',
+    lv_today_cooks:'오늘 완주한 요리', lv_total_cooks:'누적 완주 요리',
+    lv_countries:'오늘 접속한 나라', lv_banner_clicks:'배너 클릭 수 (오늘)',
+    lv_updated:'갱신', lv_live:'실시간', lv_offline:'오프라인 · 마지막 저장 숫자',
+    lv_master:'👑 오늘의 요리왕', lv_master_sub:'오늘 가장 높은 점수 TOP 5',
+    lv_master_empty:'오늘 아직 완주한 셰프가 없어요 — 1등을 노려 보세요!',
+    lv_rating:'전 세계 별점', lv_reviews:'개 리뷰', lv_see_all:'리뷰 모두 보기',
+    lv_no_reviews:'아직 리뷰가 없어요. 첫 요리를 완성하고 1등 리뷰를 남겨 보세요!',
+    lv_rate_title:'요리 맛은 어땠나요?', lv_rate_sub:'별점과 한 줄 후기를 남기면 전 세계 셰프들이 봐요',
+    lv_nick:'셰프 닉네임', lv_review_ph:'이 요리에 한 줄…', lv_send:'리뷰 남기기',
+    lv_thanks:'고마워요! 리뷰가 전 세계 게시판에 올라갔어요.', lv_need_star:'먼저 별점을 눌러 주세요',
+    lv_stamp_title:'🏅 셰프 승급 도장판', lv_stamp_sub:'요리를 완성하면 도장이 찍혀요',
+    lv_share:'친구에게 자랑하기', lv_share_copied:'링크를 복사했어요 — 어디든 붙여 넣으세요!', lv_share_fail:'여기서는 공유할 수 없어요',
+    lv_share_text:'K-셰프 키친에서 {dish} 완성! {score}점 {grade}등급이에요 🍳 너도 해볼래?',
+    lv_dishes:'개 요리', lv_stamp_done:'13개 중 {n}개 완성',
+    r1:'수습 보조', r2:'주방 조수', r3:'분식 셰프', r4:'동네 맛집 셰프', r5:'스타 셰프', r6:'월드 마스터 셰프',
+    lv_next:'다음 승급', lv_all_done:'13개 요리 모두 완성 — 월드 마스터 셰프예요!',
+    lv_my_rank:'내 등급', lv_close:'닫기', lv_stars:'개 별점'
+  },
+  ja:{
+    lv_stats:'リアルタイム統計', lv_today_visits:'今日の訪問者', lv_total_visits:'累計訪問者',
+    lv_today_cooks:'今日の完成料理', lv_total_cooks:'累計の完成料理',
+    lv_countries:'今日の国別アクセス', lv_banner_clicks:'バナークリック（今日）',
+    lv_updated:'更新', lv_live:'LIVE', lv_offline:'オフライン · 最後の数字',
+    lv_master:'👑 今日のマスターシェフ', lv_master_sub:'今日のスコア TOP 5',
+    lv_master_empty:'今日はまだ誰も完成していません。一番乗りを目指そう！',
+    lv_rating:'世界の評価', lv_reviews:'件のレビュー', lv_see_all:'すべて見る',
+    lv_no_reviews:'まだレビューはありません。最初の料理を作ってみよう！',
+    lv_rate_title:'味はどうでしたか？', lv_rate_sub:'星と一言を残すと世界中のシェフに見えます',
+    lv_nick:'シェフ名', lv_review_ph:'この料理に一言…', lv_send:'レビューする',
+    lv_thanks:'ありがとう！世界の掲示板に載りました。', lv_need_star:'先に星を選んでください',
+    lv_stamp_title:'🏅 シェフ昇格スタンプ', lv_stamp_sub:'料理を完成するとスタンプが押されます',
+    lv_share:'友だちに自慢する', lv_share_copied:'リンクをコピーしました', lv_share_fail:'ここでは共有できません',
+    lv_share_text:'K-Chef Kitchen で {dish} 完成！{score}点 {grade}評価 🍳 君もできる？',
+    lv_dishes:'品', lv_stamp_done:'13品中 {n}品',
+    r1:'見習い', r2:'調理補助', r3:'屋台シェフ', r4:'街の人気シェフ', r5:'スターシェフ', r6:'ワールドマスターシェフ',
+    lv_next:'次の昇格', lv_all_done:'13品すべて完成 — ワールドマスターシェフ！',
+    lv_my_rank:'マイランク', lv_close:'閉じる', lv_stars:'つの星'
+  },
+  es:{
+    lv_stats:'Estadísticas en vivo', lv_today_visits:'Visitantes hoy', lv_total_visits:'Visitantes totales',
+    lv_today_cooks:'Platos terminados hoy', lv_total_cooks:'Platos terminados en total',
+    lv_countries:'Países de hoy', lv_banner_clicks:'Clics en banners (hoy)',
+    lv_updated:'Actualizado', lv_live:'EN VIVO', lv_offline:'Sin conexión · últimos datos',
+    lv_master:'👑 Maestros de hoy', lv_master_sub:'Mejores 5 puntajes de hoy',
+    lv_master_empty:'Nadie ha terminado un plato hoy. ¡Sé el primero!',
+    lv_rating:'Puntuación mundial', lv_reviews:'reseñas', lv_see_all:'Ver todas',
+    lv_no_reviews:'Aún no hay reseñas. ¡Cocina y sé el primero!',
+    lv_rate_title:'¿Qué tal el plato?', lv_rate_sub:'Deja estrellas y una línea para chefs de todo el mundo',
+    lv_nick:'Nombre de chef', lv_review_ph:'Una línea sobre este plato…', lv_send:'Publicar',
+    lv_thanks:'¡Gracias! Tu reseña ya está en el tablero mundial.', lv_need_star:'Primero elige estrellas',
+    lv_stamp_title:'🏅 Tablero de sellos', lv_stamp_sub:'Termina un plato para sellarlo',
+    lv_share:'Presumir mi plato', lv_share_copied:'Enlace copiado', lv_share_fail:'No se pudo compartir',
+    lv_share_text:'¡Acabo de cocinar {dish} en K-Chef Kitchen — {score} puntos, grado {grade}! 🍳 ¿Puedes superarme?',
+    lv_dishes:'platos', lv_stamp_done:'{n}/13 sellados',
+    r1:'Aprendiz', r2:'Ayudante', r3:'Chef callejero', r4:'Chef del barrio', r5:'Chef estrella', r6:'Chef maestro mundial',
+    lv_next:'Siguiente rango', lv_all_done:'¡13 platos completos — eres Chef Maestro Mundial!',
+    lv_my_rank:'Mi rango', lv_close:'Cerrar', lv_stars:'estrellas'
+  }
+};
+(function(){
+  for(var l in LIVE_TX){
+    if(!TX[l]) TX[l] = {};
+    for(var k in LIVE_TX[l]) TX[l][k] = LIVE_TX[l][k];
+  }
+})();
+
+/* ---------- helpers ---------- */
+function lvEsc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function lvPad(n){ return (n<10?'0':'')+n; }
+function lvToday(){
+  /* day keys follow Seoul time (UTC+9) for everyone, so the whole world
+     sees the same "today" board and the same counters */
+  var d = new Date(Date.now() + 9*3600*1000);
+  return d.getUTCFullYear()+'-'+lvPad(d.getUTCMonth()+1)+'-'+lvPad(d.getUTCDate());
+}
+function lvFlag(cc){
+  cc = String(cc||'').toUpperCase();
+  if(cc.length!==2 || cc==='XX' || !/^[A-Z]{2}$/.test(cc)) return '🌍';
+  var A = 0x1F1E6;
+  return String.fromCodePoint(A + cc.charCodeAt(0)-65, A + cc.charCodeAt(1)-65);
+}
+function lvNum(n){
+  n = Number(n||0);
+  return n.toLocaleString(S.lang==='ko'?'ko-KR':(S.lang==='ja'?'ja-JP':(S.lang==='es'?'es-ES':'en-US')));
+}
+function lvT(k, vars){ return t(k, vars); }
+
+/* ---------- Firestore REST ---------- */
+function lvUrl(path){
+  return LV.root + (path?'/'+path:'') + '?key=' + encodeURIComponent(LV.apiKey);
+}
+function lvFetchJson(url, opt, ms){
+  return new Promise(function(resolve, reject){
+    var done=false;
+    var ctl = (typeof AbortController!=='undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){
+      if(done) return; done=true;
+      if(ctl) try{ ctl.abort(); }catch(e){}
+      reject(new Error('timeout'));
+    }, ms||9000);
+    var o = opt||{};
+    if(ctl) o.signal = ctl.signal;
+    fetch(url, o).then(function(r){
+      return r.text().then(function(txt){
+        var body=null;
+        try{ body = txt? JSON.parse(txt): null; }catch(e){ body=null; }
+        if(done) return;
+        done=true; clearTimeout(timer);
+        if(!r.ok) reject({status:r.status, body:body});
+        else resolve(body);
+      });
+    }).catch(function(e){
+      if(done) return; done=true; clearTimeout(timer); reject(e);
+    });
+  });
+}
+function lvVal(v){
+  if(typeof v==='number') return {integerValue:String(Math.round(v))};
+  if(typeof v==='boolean') return {booleanValue:v};
+  return {stringValue:String(v==null?'':v)};
+}
+function lvFields(obj){
+  var f={};
+  for(var k in obj) f[k]=lvVal(obj[k]);
+  return f;
+}
+function lvDecode(doc){
+  if(!doc||!doc.fields) return null;
+  var out={};
+  for(var k in doc.fields){
+    var f=doc.fields[k];
+    if(f.integerValue!=null) out[k]=parseInt(f.integerValue,10);
+    else if(f.doubleValue!=null) out[k]=f.doubleValue;
+    else if(f.booleanValue!=null) out[k]=f.booleanValue;
+    else if(f.stringValue!=null) out[k]=f.stringValue;
+    else if(f.timestampValue!=null) out[k]=Date.parse(f.timestampValue);
+  }
+  return out;
+}
+function lvGetDoc(path){
+  return lvFetchJson(lvUrl(path), {method:'GET'}, 8000).then(function(d){
+    return lvDecode(d);
+  }).catch(function(e){
+    if(e && e.status===404) return null;
+    throw e;
+  });
+}
+function lvRunQuery(body){
+  return lvFetchJson(lvUrl(':runQuery'), {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+  }, 9000).then(function(arr){
+    var out=[];
+    (arr||[]).forEach(function(row){ var d=lvDecode(row.document); if(d) out.push(d); });
+    return out;
+  });
+}
+function lvCommit(writes){
+  return lvFetchJson(lvUrl(':commit'), {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({writes:writes})
+  }, 9000);
+}
+function lvDocName(path){ return 'projects/'+LV.project+'/databases/(default)/documents/'+path; }
+function lvIncrement(path, field){
+  return lvCommit([{transform:{document:lvDocName(path), fieldTransforms:[{fieldPath:field, increment:{integerValue:'1'}}]}}]);
+}
+function lvCreate(path, obj){
+  return lvCommit([{update:{name:lvDocName(path), fields:lvFields(obj)}, currentDocument:{exists:false}}]);
+}
+/* bump a counter that may not exist yet: increment, and on the first hit of a
+   new day create the document with 1 */
+function lvBump(path, field, init){
+  return lvIncrement(path, field).catch(function(){
+    var o={}; for(var k in (init||{})) o[k]=init[k];
+    o[field]=1;
+    return lvCreate(path, o).catch(function(){});
+  });
+}
+
+/* ---------- who / where ---------- */
+function lvNickKey(){ return 'kchef.v3.nick'; }
+function lvNick(){
+  var n = LS.get(lvNickKey(),null);
+  if(n && String(n).length>=1 && String(n).length<=16) return n;
+  var base = {ko:'셰프', en:'Chef', ja:'シェフ', es:'Chef'}[S.lang] || 'Chef';
+  n = base + String(Math.floor(1000+Math.random()*9000));
+  LS.set(lvNickKey(), n);
+  return n;
+}
+function lvSetNick(v){
+  v = String(v||'').trim().slice(0,16);
+  if(!v) return;
+  LS.set(lvNickKey(), v);
+}
+var TZ_CC = {
+  'Asia/Seoul':'KR','Asia/Pyongyang':'KP','Asia/Tokyo':'JP','Asia/Shanghai':'CN','Asia/Taipei':'TW',
+  'Asia/Hong_Kong':'HK','Asia/Singapore':'SG','Asia/Bangkok':'TH','Asia/Ho_Chi_Minh':'VN','Asia/Jakarta':'ID',
+  'Asia/Manila':'PH','Asia/Kuala_Lumpur':'MY','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Dhaka':'BD',
+  'Asia/Karachi':'PK','Asia/Dubai':'AE','Asia/Riyadh':'SA','Asia/Tehran':'IR','Asia/Jerusalem':'IL',
+  'Asia/Istanbul':'TR','Europe/Istanbul':'TR','Europe/London':'GB','Europe/Paris':'FR','Europe/Berlin':'DE',
+  'Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Vienna':'AT',
+  'Europe/Warsaw':'PL','Europe/Moscow':'RU','Europe/Kiev':'UA','Europe/Kyiv':'UA','Europe/Lisbon':'PT',
+  'Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Helsinki':'FI','Europe/Copenhagen':'DK','Europe/Zurich':'CH',
+  'Europe/Dublin':'IE','Europe/Prague':'CZ','Europe/Budapest':'HU','Europe/Athens':'GR','Europe/Bucharest':'RO',
+  'America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US',
+  'America/Phoenix':'US','America/Toronto':'CA','America/Vancouver':'CA','America/Mexico_City':'MX',
+  'America/Bogota':'CO','America/Lima':'PE','America/Santiago':'CL','America/Sao_Paulo':'BR',
+  'America/Argentina/Buenos_Aires':'AR','America/Caracas':'VE','Australia/Sydney':'AU',
+  'Australia/Melbourne':'AU','Pacific/Auckland':'NZ','Africa/Cairo':'EG','Africa/Lagos':'NG',
+  'Africa/Johannesburg':'ZA','Africa/Nairobi':'KE','Africa/Casablanca':'MA'
+};
+function lvGuessByTZ(){
+  try{
+    var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone)||'';
+    if(TZ_CC[tz]) return TZ_CC[tz];
+    var pre = tz.split('/')[0];
+    if(pre==='Asia'||pre==='Europe'||pre==='America'||pre==='Africa'||pre==='Australia'||pre==='Pacific'){
+      for(var k in TZ_CC){ if(k.indexOf(pre+'/')===0) return TZ_CC[k]; }
+    }
+  }catch(e){}
+  var lang = {ko:'KR', ja:'JP', es:'ES'}[S.lang];
+  return lang || 'US';
+}
+function lvDetectGeo(){
+  var cached = LS.get('kchef.v3.geo', null);
+  if(cached && cached.cc && (Date.now()-cached.ts) < 12*3600*1000){
+    LV.geo = cached.cc; return Promise.resolve(cached.cc);
+  }
+  var json = function(url){ return lvFetchJson(url, {method:'GET'}, 5000); };
+  /* three free, keyless lookups in turn; any one of them is enough */
+  return json('https://api.country.is/').then(function(d){
+    if(d && d.country) return d.country;
+    throw 0;
+  }).catch(function(){
+    return json('https://ipwho.is/').then(function(d){
+      if(d && d.country_code) return d.country_code;
+      throw 0;
+    }).catch(function(){
+      return json('https://ipapi.co/json/').then(function(d){ return (d&&d.country_code)||null; }).catch(function(){ return null; });
+    });
+  }).then(function(cc){
+    cc = (cc||'').toUpperCase();
+    if(!/^[A-Z]{2}$/.test(cc)) cc = lvGuessByTZ();
+    LV.geo = cc;
+    try{ LS.set('kchef.v3.geo', {cc:cc, ts:Date.now()}); }catch(e){}
+    return cc;
+  });
+}
+
+/* ---------- local state cache ---------- */
+var LVD = {
+  totals:{visits:0, cooks:0},
+  today:{visits:0, cooks:0},
+  geo:[],        /* [{cc,n}] */
+  clicks:{a:0,b:0,c:0,d:0},
+  reviews:[],    /* newest first */
+  board:[],      /* today's scores */
+  loadedAt:0,
+  rating:null,
+  err:''
+};
+(function(){
+  var c = LS.get('kchef.v3.live', null);
+  if(c && c.totals){
+    LVD.totals=c.totals||LVD.totals; LVD.today=c.today||LVD.today;
+    LVD.geo=c.geo||[]; LVD.clicks=c.clicks||LVD.clicks;
+    LVD.reviews=c.reviews||[]; LVD.board=c.board||[];
+    LVD.rating=c.rating||null;
+    LVD.loadedAt=c.ts||0;
+  }
+})();
+function lvSaveCache(){
+  try{ LS.set('kchef.v3.live', {totals:LVD.totals, today:LVD.today, geo:LVD.geo, clicks:LVD.clicks,
+    reviews:LVD.reviews.slice(0,20), board:LVD.board.slice(0,20), rating:LVD.rating, ts:LVD.loadedAt}); }catch(e){}
+}
+
+/* ---------- reads ---------- */
+function lvLoad(force){
+  var day = lvToday();
+  if(!force && (Date.now()-LVD.loadedAt) < 20000 && LVD.loadedAt>0){ lvPaintAll(); return Promise.resolve(); }
+  var p1 = lvGetDoc('totals/main').then(function(d){ if(d) LVD.totals=d; }).catch(function(){ throw 0; });
+  var p2 = lvGetDoc('days/'+day).then(function(d){ LVD.today = d || {visits:0,cooks:0}; }).catch(function(){ throw 0; });
+  var p3 = lvRunQuery({structuredQuery:{
+      from:[{collectionId:'geo'}],
+      where:{fieldFilter:{field:{fieldPath:'day'}, op:'EQUAL', value:{stringValue:day}}},
+      limit:60
+  }}).then(function(rows){ LVD.geo = rows.map(function(r){ return {cc:r.cc, n:r.n||0}; }); }).catch(function(){});
+  var p4 = lvRunQuery({structuredQuery:{
+      from:[{collectionId:'clicks'}],
+      where:{fieldFilter:{field:{fieldPath:'day'}, op:'EQUAL', value:{stringValue:day}}},
+      limit:10
+  }}).then(function(rows){
+      var c={a:0,b:0,c:0,d:0};
+      rows.forEach(function(r){ if(c[r.b]!=null) c[r.b]=r.n||0; });
+      LVD.clicks=c;
+  }).catch(function(){});
+  var p5 = lvRunQuery({structuredQuery:{
+      from:[{collectionId:'reviews'}],
+      orderBy:[{field:{fieldPath:'ts'}, direction:'DESCENDING'}],
+      limit:20
+  }}).then(function(rows){ LVD.reviews = rows; }).catch(function(){});
+  var p6 = lvRunQuery({structuredQuery:{
+      from:[{collectionId:'scores'}],
+      where:{fieldFilter:{field:{fieldPath:'day'}, op:'EQUAL', value:{stringValue:day}}},
+      limit:40
+  }}).then(function(rows){
+      rows.sort(function(a,b){ return (b.score||0)-(a.score||0); });
+      LVD.board = rows.slice(0,5);
+  }).catch(function(){});
+  var p7 = lvFetchJson(lvUrl(':runAggregationQuery'), {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({structuredAggregationQuery:{
+        structuredQuery:{from:[{collectionId:'reviews'}]},
+        aggregations:[{alias:'cnt', count:{}}, {alias:'avgR', avg:{field:{fieldPath:'rating'}}}]
+      }})
+  }, 9000).then(function(arr){
+      var f = (arr && arr[0] && arr[0].result && arr[0].result.aggregateFields) || null;
+      if(!f) return;
+      var n = f.cnt? parseInt(f.cnt.integerValue||'0',10) : 0;
+      var avg = f.avgR? (f.avgR.doubleValue!=null? f.avgR.doubleValue : parseFloat(f.avgR.integerValue||'0')) : 0;
+      LVD.rating = {avg:avg, n:n};
+  }).catch(function(){});
+  return Promise.all([p1,p2,p3,p4,p5,p6,p7]).then(function(){
+    LVD.loadedAt = Date.now(); LVD.err=''; lvSaveCache(); lvPaintAll();
+  }, function(){
+    LVD.err='offline'; lvPaintAll();
+  });
+}
+
+/* ---------- counters ---------- */
+function lvCountVisit(){
+  var day = lvToday();
+  var seen = null;
+  try{ seen = sessionStorage.getItem('kchef.v3.sv'); }catch(e){}
+  if(seen===day) return Promise.resolve(false);
+  try{ sessionStorage.setItem('kchef.v3.sv', day); }catch(e){}
+  return lvDetectGeo().then(function(cc){
+    var jobs = [
+      lvBump('totals/main','visits',{cooks:0}),
+      lvBump('days/'+day,'visits',{day:day, cooks:0}),
+      lvBump('geo/'+day+'_'+cc,'n',{day:day, cc:cc})
+    ];
+    return Promise.all(jobs).then(function(){ return true; }).catch(function(){ return false; });
+  });
+}
+function lvCountCook(dishId, score, grade){
+  var day = lvToday();
+  var cc = LV.geo || lvGuessByTZ();
+  var r = BYID[dishId];
+  var name = r ? (r.name.en||dishId) : dishId;
+  var ts = Date.now();
+  var id = 's' + ts.toString(36) + Math.random().toString(36).slice(2,7);
+  var scoreDoc = {nick:lvNick(), cc:cc, dish:name.slice(0,40), score:Math.round(score), grade:grade, ts:ts, day:day};
+  return Promise.all([
+    lvBump('totals/main','cooks',{visits:0}),
+    lvBump('days/'+day,'cooks',{day:day, visits:0}),
+    lvCreate('scores/'+id, scoreDoc).catch(function(){})
+  ]).then(function(){ lvLoad(true); });
+}
+function lvCountBanner(key){
+  var day = lvToday();
+  return lvBump('clicks/'+day+'_'+key, 'n', {day:day, b:key}).then(function(){ lvLoad(true); }).catch(function(){});
+}
+function lvPostReview(dishId, score, rating, text){
+  var day = lvToday();
+  var cc = LV.geo || lvGuessByTZ();
+  var r = BYID[dishId];
+  var name = r ? (r.name.en||dishId) : dishId;
+  var ts = Date.now();
+  var id = 'r' + ts.toString(36) + Math.random().toString(36).slice(2,7);
+  var doc = {
+    nick:String(lvNick()).slice(0,16), cc:cc, dish:name.slice(0,40),
+    rating:Math.max(1,Math.min(5,Math.round(rating))),
+    text:String(text||'').replace(/\s+/g,' ').trim().slice(0,140),
+    ts:ts, score:Math.round(score), lang:S.lang
+  };
+  return lvCreate('reviews/'+id, doc).then(function(){
+    LVD.reviews.unshift(doc);
+    LVD.reviews = LVD.reviews.slice(0,20);
+    lvSaveCache();
+    return lvLoad(true);
+  });
+}
+
+/* ---------- derived numbers ---------- */
+function lvRating(){
+  if(LVD.rating && LVD.rating.n) return {avg:LVD.rating.avg, n:LVD.rating.n};
+  var rs = LVD.reviews||[];
+  if(!rs.length) return null;
+  var sum=0;
+  rs.forEach(function(r){ sum += (r.rating||0); });
+  return {avg:(sum/rs.length), n:rs.length};
+}
+function lvClicksTotal(){
+  var c=LVD.clicks||{};
+  return (c.a||0)+(c.b||0)+(c.c||0)+(c.d||0);
+}
+function lvBannerMeta(){
+  /* four banners: a/b for Korean readers, c/d for the rest */
+  var ko = (S.lang==='ko');
+  var items = promoList();
+  var out = [];
+  out.push({key:'a', on:ko, title:items[0]?items[0].title:'', ico:items[0]?items[0].ico:'⚔️', url:items[0]?items[0].url:'https://battlelingo.com'});
+  out.push({key:'b', on:ko, title:items[1]?items[1].title:'', ico:items[1]?items[1].ico:'🎓', url:items[1]?items[1].url:'https://younggo.kr/'});
+  out.push({key:'c', on:!ko, title:items[0]?items[0].title:'', ico:items[0]?items[0].ico:'⚔️', url:items[0]?items[0].url:'https://battlelingo.com'});
+  out.push({key:'d', on:!ko, title:items[1]?items[1].title:'', ico:items[1]?items[1].ico:'🗣️', url:items[1]?items[1].url:'https://malmoonclick.com'});
+  return out;
+}
+function lvBannerLabel(k){
+  var names = {
+    ko:{a:'배틀링고 영어', b:'영고·플레이온', c:'BattleLingo Korean', d:'MalmunClick'},
+    en:{a:'BattleLingo EN', b:'Younggo·PlayOn', c:'BattleLingo Korean', d:'MalmunClick'},
+    ja:{a:'BattleLingo EN', b:'Younggo·PlayOn', c:'BattleLingo 韓国語', d:'MalmunClick'},
+    es:{a:'BattleLingo EN', b:'Younggo·PlayOn', c:'BattleLingo coreano', d:'MalmunClick'}
+  };
+  var pack = names[S.lang]||names.en;
+  return pack[k]||k;
+}
+
+/* ---------- ranks (stamp board) ---------- */
+var LV_RANKS = [
+  {n:0,  ico:'🥄', k:'r1'},
+  {n:1,  ico:'🔪', k:'r2'},
+  {n:4,  ico:'🍜', k:'r3'},
+  {n:7,  ico:'🍳', k:'r4'},
+  {n:10, ico:'⭐', k:'r5'},
+  {n:13, ico:'👑', k:'r6'}
+];
+function lvCleared(){ return Object.keys(COOKED||{}).length; }
+function lvRank(n){
+  var r = LV_RANKS[0];
+  for(var i=0;i<LV_RANKS.length;i++){ if(n>=LV_RANKS[i].n) r=LV_RANKS[i]; }
+  return r;
+}
+function lvNextRank(n){
+  for(var i=0;i<LV_RANKS.length;i++){ if(n<LV_RANKS[i].n) return LV_RANKS[i]; }
+  return null;
+}
+
+/* ---------- HTML: home ---------- */
+function lvBoardHTML(){
+  var b = LVD.board||[];
+  var rows='';
+  if(!b.length){
+    rows = '<div class="lv-empty">'+lvT('lv_master_empty')+'</div>';
+  } else {
+    rows = b.map(function(r,i){
+      var medal = ['🥇','🥈','🥉','4','5'][i];
+      return '<div class="lv-rank-row'+(i===0?' top':'')+'">'
+        +'<span class="lv-medal">'+medal+'</span>'
+        +'<span class="lv-fl">'+lvFlag(r.cc)+'</span>'
+        +'<span class="lv-nick">'+lvEsc(r.nick)+'</span>'
+        +'<span class="lv-dish">'+lvEsc(r.dish)+'</span>'
+        +'<b class="lv-sc">'+(r.score||0)+'</b>'
+      +'</div>';
+    }).join('');
+  }
+  return '<div class="lv-board" id="lvBoard">'
+    +'<div class="lv-head"><span class="lv-t">'+lvT('lv_master')+'</span>'
+      +'<span class="lv-sub">'+lvT('lv_master_sub')+'</span>'
+      +'<button class="lv-live" data-act="stats">📊 '+lvT('lv_live')+'</button></div>'
+    +'<div class="lv-rank-list">'+rows+'</div>'
+  +'</div>';
+}
+function lvStampHTML(){
+  var n = lvCleared();
+  var rank = lvRank(n), next = lvNextRank(n);
+  var slots = RECIPES.map(function(r){
+    var g = (COOKED||{})[r.id];
+    var done = !!g;
+    return '<div class="lv-slot'+(done?' done g'+g:'')+'" title="'+lvEsc(r.name[S.lang]||r.name.en)+'">'
+      +'<span class="lv-slot-ico">'+(done? r.ico : '·')+'</span>'
+      +'<span class="lv-slot-nm">'+lvEsc((r.name[S.lang]||r.name.en)).slice(0,9)+'</span>'
+      +(done?'<span class="lv-slot-g">'+g+'</span>':'')
+    +'</div>';
+  }).join('');
+  var pct = Math.round(n/13*100);
+  var nextTxt = next
+    ? lvT('lv_next')+': '+next.ico+' '+lvT(next.k)+' ('+(next.n-n)+')'
+    : lvT('lv_all_done');
+  return '<div class="lv-stamp" id="lvStamp">'
+    +'<div class="lv-head"><span class="lv-t">'+lvT('lv_stamp_title')+'</span>'
+      +'<span class="lv-sub">'+lvT('lv_my_rank')+': <b>'+rank.ico+' '+lvT(rank.k)+'</b></span></div>'
+    +'<div class="lv-bar"><i style="width:'+pct+'%"></i><b>'+lvT('lv_stamp_done',{n:n})+'</b></div>'
+    +'<div class="lv-slots">'+slots+'</div>'
+    +'<div class="lv-next-txt">'+nextTxt+'</div>'
+  +'</div>';
+}
+function lvReviewHTML(){
+  var r = lvRating();
+  var list = (LVD.reviews||[]).slice(0,3);
+  var rows = list.length ? list.map(function(rv){
+    return '<div class="lv-rev">'
+      +'<span class="lv-fl">'+lvFlag(rv.cc)+'</span>'
+      +'<span class="lv-rev-main"><b>'+lvEsc(rv.nick)+'</b> <i>'+lvEsc(rv.dish)+'</i>'
+      +'<span class="lv-stars-mini">'+lvStars(rv.rating)+'</span>'
+      +(rv.text?'<span class="lv-rev-txt">'+lvEsc(rv.text)+'</span>':'')+'</span>'
+    +'</div>';
+  }).join('') : '<div class="lv-empty">'+lvT('lv_no_reviews')+'</div>';
+  var head = r
+    ? '<div class="lv-avg"><b>★ '+r.avg.toFixed(1)+'</b><span>'+lvT('lv_rating')+'</span><i>'+r.n+' '+lvT('lv_reviews')+'</i></div>'
+    : '<div class="lv-avg"><b>★ —</b><span>'+lvT('lv_rating')+'</span></div>';
+  return '<div class="lv-reviews" id="lvReviews">'
+    +'<div class="lv-head">'+head
+      +'<button class="lv-more" data-act="allreviews">'+lvT('lv_see_all')+' ›</button></div>'
+    +'<div class="lv-rev-list">'+rows+'</div>'
+  +'</div>';
+}
+function lvStars(n){
+  n = Math.max(0,Math.min(5,Math.round(n||0)));
+  var s='';
+  for(var i=1;i<=5;i++) s += (i<=n?'★':'☆');
+  return s;
+}
+function lvPaintAll(){
+  var b=$('lvBoard');
+  if(b && b.parentNode){
+    var box=document.createElement('div'); box.innerHTML=lvBoardHTML();
+    b.parentNode.replaceChild(box.firstChild, b);
+  }
+  var st=$('lvStamp');
+  if(st && st.parentNode){
+    var box2=document.createElement('div'); box2.innerHTML=lvStampHTML();
+    st.parentNode.replaceChild(box2.firstChild, st);
+  }
+  var rv=$('lvReviews');
+  if(rv && rv.parentNode){
+    var box3=document.createElement('div'); box3.innerHTML=lvReviewHTML();
+    rv.parentNode.replaceChild(box3.firstChild, rv);
+  }
+  if(LV.statsOpen) lvPaintStats();
+}
+
+/* ---------- HTML: play banner (thin, one line) ---------- */
+function lvPlayBannerHTML(){
+  var all = lvBannerMeta().filter(function(x){ return x.on; });
+  if(!all.length) return '';
+  var it = all[LV.bannerIdx % all.length];
+  return '<a class="lv-playban" data-promo="'+it.key+'" href="'+it.url+'" target="_blank" rel="noopener">'
+    +'<span class="ic">'+it.ico+'</span><span class="tx">'+lvEsc(it.title)+'</span><span class="go">›</span></a>';
+}
+function lvSpinBanner(){
+  if(LV.spinTimer) clearInterval(LV.spinTimer);
+  LV.spinTimer = setInterval(function(){
+    if(S.screen!=='play'){ clearInterval(LV.spinTimer); LV.spinTimer=null; return; }
+    var el=document.querySelector('.lv-playban');
+    if(!el) return;
+    LV.bannerIdx++;
+    var all = lvBannerMeta().filter(function(x){ return x.on; });
+    var it = all[LV.bannerIdx % all.length];
+    el.setAttribute('data-promo', it.key);
+    el.setAttribute('href', it.url);
+    el.innerHTML = '<span class="ic">'+it.ico+'</span><span class="tx">'+lvEsc(it.title)+'</span><span class="go">›</span>';
+  }, 7000);
+}
+
+/* ---------- HTML: result (share + review) ---------- */
+function lvResultHTML(){
+  var d = S.dish; if(!d) return '';
+  var g = gradeOf(S.score);
+  var r = lvRating();
+  return '<div class="lv-result" id="lvResult">'
+    +'<div class="lv-result-head">'
+      +'<div class="lv-avg"><b>★ '+(r?r.avg.toFixed(1):'—')+'</b><span>'+lvT('lv_rating')+'</span>'
+        +(r?'<i>'+r.n+' '+lvT('lv_reviews')+'</i>':'')+'</div>'
+      +'<button class="lv-share" data-act="share">📤 '+lvT('lv_share')+'</button>'
+    +'</div>'
+    +'<div class="lv-rate" id="lvRate">'
+      +'<div class="lv-rate-t">'+lvT('lv_rate_title')+'</div>'
+      +'<div class="lv-rate-s">'+lvT('lv_rate_sub')+'</div>'
+      +'<div class="lv-star-row" role="radiogroup">'
+        +[1,2,3,4,5].map(function(i){ return '<button class="lv-star" data-rate="'+i+'" aria-label="'+i+' '+lvT('lv_stars')+'">★</button>'; }).join('')
+      +'</div>'
+      +'<div class="lv-nick-row"><span>'+lvT('lv_nick')+'</span>'
+        +'<input class="lv-nick" id="lvNick" maxlength="16" value="'+lvEsc(lvNick())+'"></div>'
+      +'<textarea class="lv-text" id="lvText" maxlength="140" rows="2" placeholder="'+lvT('lv_review_ph')+'"></textarea>'
+      +'<button class="pill-btn primary lv-send" data-act="sendreview">'+lvT('lv_send')+'</button>'
+    +'</div>'
+  +'</div>';
+}
+function lvPaintResult(){
+  var host=$('lvResult'); if(!host||!host.parentNode) return;
+  var box=document.createElement('div'); box.innerHTML=lvResultHTML();
+  host.parentNode.replaceChild(box.firstChild, host);
+  var rating = LV.myRating||0;
+  document.querySelectorAll('.lv-star').forEach(function(b){
+    b.classList.toggle('on', parseInt(b.dataset.rate,10)<=rating);
+  });
+}
+
+/* ---------- share ---------- */
+function lvShare(){
+  var d=S.dish; if(!d) return;
+  var name = d.name[S.lang]||d.name.en;
+  var g = gradeOf(S.score);
+  var url = LV.site;
+  var text = lvT('lv_share_text',{dish:name, score:Math.round(S.score), grade:g}) + ' ' + url;
+  try{
+    if(navigator.share){
+      navigator.share({title:'K-Chef Kitchen', text:text, url:url}).catch(function(){});
+      return;
+    }
+  }catch(e){}
+  var done=function(){ toast(lvT('lv_share_copied'), 'good'); };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ lvFallbackCopy(text, done); });
+      return;
+    }
+  }catch(e){}
+  lvFallbackCopy(text, done);
+}
+function lvFallbackCopy(text, done){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select();
+    var ok=document.execCommand&&document.execCommand('copy');
+    document.body.removeChild(ta);
+    if(ok){ done(); return; }
+  }catch(e){}
+  toast(lvT('lv_share_fail'));
+}
+
+/* ---------- review submit ---------- */
+var LV_MY = {rating:0, sent:false};
+function lvSendReview(){
+  var rating = LV_MY.rating||0;
+  if(!rating){ toast(lvT('lv_need_star')); return; }
+  var inp=$('lvNick'), ta=$('lvText');
+  if(inp) lvSetNick(inp.value);
+  var text = ta? ta.value : '';
+  var btn = document.querySelector('[data-act="sendreview"]');
+  if(btn){ btn.disabled=true; btn.textContent='…'; }
+  lvPostReview(S.dish.id, S.score, rating, text).then(function(){
+    LV_MY.sent=true;
+    toast(lvT('lv_thanks'), 'good');
+    Sound.ding();
+    var host=$('lvRate');
+    if(host){
+      host.innerHTML = '<div class="lv-thanks">✅ '+lvT('lv_thanks')+'</div>'
+        +'<div class="lv-my-rev">'+lvStars(rating)+(text?'<span>'+lvEsc(text)+'</span>':'')+'</div>';
+    }
+    lvPaintResult();
+    var host2=$('lvRate');
+    if(host2) host2.innerHTML = '<div class="lv-thanks">✅ '+lvT('lv_thanks')+'</div>'
+      +'<div class="lv-my-rev">'+lvStars(rating)+(text?'<span>'+lvEsc(text)+'</span>':'')+'</div>';
+  }).catch(function(){
+    if(btn){ btn.disabled=false; btn.textContent=lvT('lv_send'); }
+    toast(lvT('lv_offline'));
+  });
+}
+
+/* ---------- stats sheet ---------- */
+function lvStatsHTML(){
+  var geo = (LVD.geo||[]).slice().sort(function(a,b){ return (b.n||0)-(a.n||0); });
+  var total = geo.reduce(function(s,x){ return s+(x.n||0); },0) || 0;
+  var geoRows = geo.length ? geo.slice(0,8).map(function(g){
+    var pct = total? Math.round((g.n||0)/total*100):0;
+    return '<div class="lv-geo-row"><span class="lv-fl">'+lvFlag(g.cc)+'</span>'
+      +'<span class="lv-cc">'+lvEsc(g.cc||'--')+'</span>'
+      +'<span class="lv-geo-bar"><i style="width:'+Math.max(4,pct)+'%"></i></span>'
+      +'<b>'+lvNum(g.n)+'</b></div>';
+  }).join('') : '<div class="lv-empty">—</div>';
+  var c = LVD.clicks||{};
+  var clRows = ['a','b','c','d'].map(function(k){
+    return '<div class="lv-click-row"><span class="lv-ck">'+lvBannerLabel(k)+'</span><b>'+lvNum(c[k]||0)+'</b></div>';
+  }).join('');
+  var upd = LVD.loadedAt? new Date(LVD.loadedAt).toLocaleTimeString() : '—';
+  return '<div class="lv-stats">'
+    +'<div class="sheet-head"><h2>📊 '+lvT('lv_stats')+'</h2><button class="x-btn" data-act="closeSheet">✕</button></div>'
+    +'<div class="lv-live-line"><span class="lv-dot"></span>'+lvT('lv_live')+' · '+lvT('lv_updated')+' '+upd
+      +(LVD.err?' · '+lvT('lv_offline'):'')+'</div>'
+    +'<div class="lv-big">'
+      +'<div class="lv-big-item"><b>'+lvNum(LVD.today.visits)+'</b><span>'+lvT('lv_today_visits')+'</span></div>'
+      +'<div class="lv-big-item"><b>'+lvNum(LVD.today.cooks)+'</b><span>'+lvT('lv_today_cooks')+'</span></div>'
+    +'</div>'
+    +'<div class="lv-big small">'
+      +'<div class="lv-big-item"><b>'+lvNum(LVD.totals.visits)+'</b><span>'+lvT('lv_total_visits')+'</span></div>'
+      +'<div class="lv-big-item"><b>'+lvNum(LVD.totals.cooks)+'</b><span>'+lvT('lv_total_cooks')+'</span></div>'
+    +'</div>'
+    +'<div class="lv-sec-t">🌍 '+lvT('lv_countries')+'</div>'
+    +'<div class="lv-geo">'+geoRows+'</div>'
+    +'<div class="lv-sec-t">📣 '+lvT('lv_banner_clicks')+' <i>'+lvNum(lvClicksTotal())+'</i></div>'
+    +'<div class="lv-clicks">'+clRows+'</div>'
+    +'<button class="pill-btn lv-refresh" data-act="refreshstats">↻ '+lvT('lv_updated')+'</button>'
+  +'</div>';
+}
+function lvOpenStats(){
+  var card=$('sheetCard'), sheet=$('sheet');
+  if(!card||!sheet) return;
+  LV.statsOpen = true;
+  card.innerHTML = lvStatsHTML();
+  sheet.classList.add('show');
+  lvLoad(true);
+  if(LV.statsTimer) clearInterval(LV.statsTimer);
+  LV.statsTimer = setInterval(function(){
+    if(!LV.statsOpen || !($('sheet')&&$('sheet').classList.contains('show'))){
+      clearInterval(LV.statsTimer); LV.statsTimer=null; LV.statsOpen=false; return;
+    }
+    lvLoad(true);
+  }, 5000);
+}
+function lvPaintStats(){
+  var card=$('sheetCard'), sheet=$('sheet');
+  if(!card||!sheet||!sheet.classList.contains('show')) return;
+  if(!card.querySelector('.lv-stats')) return;
+  card.innerHTML = lvStatsHTML();
+}
+function lvOpenReviews(){
+  var card=$('sheetCard'), sheet=$('sheet');
+  if(!card||!sheet) return;
+  LV.statsOpen = false;
+  var r=lvRating();
+  var rows=(LVD.reviews||[]).map(function(rv){
+    return '<div class="lv-rev"><span class="lv-fl">'+lvFlag(rv.cc)+'</span>'
+      +'<span class="lv-rev-main"><b>'+lvEsc(rv.nick)+'</b> <i>'+lvEsc(rv.dish)+'</i>'
+      +'<span class="lv-stars-mini">'+lvStars(rv.rating)+'</span>'
+      +(rv.text?'<span class="lv-rev-txt">'+lvEsc(rv.text)+'</span>':'')+'</span></div>';
+  }).join('') || '<div class="lv-empty">'+lvT('lv_no_reviews')+'</div>';
+  card.innerHTML='<div class="lv-stats">'
+    +'<div class="sheet-head"><h2>★ '+lvT('lv_rating')+'</h2><button class="x-btn" data-act="closeSheet">✕</button></div>'
+    +'<div class="lv-avg big">'+(r?'<b>★ '+r.avg.toFixed(1)+'</b><i>'+r.n+' '+lvT('lv_reviews')+'</i>':'<b>★ —</b>')+'</div>'
+    +'<div class="lv-rev-list">'+rows+'</div></div>';
+  sheet.classList.add('show');
+  lvLoad(true).then(function(){ if(sheet.classList.contains('show')) lvOpenReviews(); });
+}
+
+/* ---------- click tracking + wiring ---------- */
+function lvTrackPromo(key){
+  if(!key) return;
+  try{
+    var day=lvToday();
+    lvBump('clicks/'+day+'_'+key,'n',{day:day,b:key}).catch(function(){});
+  }catch(e){}
+}
+function lvWire(){
+  document.addEventListener('click', function(e){
+    var t2=e.target;
+    var pr = t2.closest? t2.closest('[data-promo]'):null;
+    if(pr){ lvTrackPromo(pr.dataset.promo); return; }
+    var star = t2.closest? t2.closest('.lv-star'):null;
+    if(star){
+      LV_MY.rating = parseInt(star.dataset.rate,10)||0;
+      document.querySelectorAll('.lv-star').forEach(function(b){
+        b.classList.toggle('on', parseInt(b.dataset.rate,10)<=LV_MY.rating);
+      });
+      Sound.pop();
+      return;
+    }
+    var act = t2.closest? t2.closest('[data-act]'):null;
+    if(!act) return;
+    var a = act.dataset.act;
+    if(a==='stats'){ lvOpenStats(); return; }
+    if(a==='allreviews'){ lvOpenReviews(); return; }
+    if(a==='refreshstats'){ lvLoad(true); return; }
+    if(a==='share'){ lvShare(); return; }
+    if(a==='sendreview'){ lvSendReview(); return; }
+    if(a==='closeSheet'){ LV.statsOpen=false; if(LV.statsTimer){ clearInterval(LV.statsTimer); LV.statsTimer=null; } return; }
+  }, true);
+}
+function lvHookFinish(){
+  /* finishDish() is the single place a dish is completed */
+  if(typeof finishDish!=='function' || finishDish.__lv) return;
+  var orig = finishDish;
+  finishDish = function(){
+    var id = S.dish && S.dish.id;
+    var score = S.score;
+    var r = orig.apply(null, arguments);
+    try{
+      if(id){
+        var g = gradeOf(score);
+        LV_MY.rating = 0; LV_MY.sent = false;
+        lvCountCook(id, score, g);
+      }
+    }catch(e){}
+    try{ lvPaintResult(); }catch(e){}
+    return r;
+  };
+  finishDish.__lv = true;
+}
+function lvBoot(){
+  if(LV.booted) return;
+  LV.booted = true;
+  lvWire();
+  lvNick();
+  lvCountVisit();
+  lvLoad(false);
+  lvHookFinish();
+  try{
+    if(new URLSearchParams(location.search).get('stats')==='1'){
+      setTimeout(lvOpenStats, 600);
+    }
+  }catch(e){}
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', lvBoot);
+else lvBoot();
 </script>
 </body>
 </html>
