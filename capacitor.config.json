@@ -1,0 +1,25 @@
+{
+  "appId": "com.kchefkitchen.app",
+  "appName": "K-Chef Kitchen",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f7ecdb"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#f7ecdb"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_chef",
+      "iconColor": "#E2482C",
+      "sound": "beep.wav"
+    }
+  }
+}

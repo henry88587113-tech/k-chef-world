@@ -1,0 +1,26 @@
+{
+  "name": "K-Chef Kitchen",
+  "short_name": "K-Chef",
+  "description": "A hyper-intuitive Korean cooking game. Hold to pour, chop, sizzle and taste seven Korean favourites in English, Korean, Japanese and Spanish.",
+  "id": "/k-chef-world/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f7ecdb",
+  "theme_color": "#f7ecdb",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "food", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kimchi Stew", "short_name": "Kimchi", "url": "./?dish=kimchi", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tteokbokki", "short_name": "Tteok", "url": "./?dish=tteokbokki", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kimbap", "short_name": "Kimbap", "url": "./?dish=kimbap", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
