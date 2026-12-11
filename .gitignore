@@ -3,4 +3,5 @@ android/
 ios/
 *.keystore
 key.properties
+.ghp/
 .DS_Store
