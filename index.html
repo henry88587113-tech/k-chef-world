@@ -4068,11 +4068,18 @@ function lvAgg(){
   });
 }
 function lvDetectMode(){
-  /* a mini-app page can reach nothing but its own backend, so ask it once */
-  return lvFetchJson('api/ping', {method:'GET'}, 1800).then(function(d){
-    if(d && d.ok){ LV.mode='proxy'; }
-    return LV.mode;
-  }).catch(function(){ LV.mode='direct'; return 'direct'; });
+  /* The Pickle mini-app hands the page window.initialData from its backend and
+     runs it off the network, so inside the app every call goes through that
+     small backend. On the web (GitHub Pages, itch, Game Jolt) the page talks to
+     Firestore directly. Decided without a probe so a normal web visitor never
+     sees a failed request. */
+  try{
+    if(typeof window.initialData !== 'undefined'){ LV.mode = 'proxy'; return Promise.resolve('proxy'); }
+    var pr = location.protocol;
+    if(pr !== 'http:' && pr !== 'https:'){ LV.mode = 'proxy'; return Promise.resolve('proxy'); }
+  }catch(e){}
+  LV.mode = 'direct';
+  return Promise.resolve('direct');
 }
 function lvGetDoc(path){
   if(LV.mode==='proxy'){
@@ -4748,6 +4755,8 @@ function lvBoot(){
   lvHookFinish();
   lvSeedInitial();
   lvDetectMode().then(function(){
+    return lvDetectGeo();
+  }).then(function(){
     lvCountVisit();
     return lvLoad(false);
   }).catch(function(){});
