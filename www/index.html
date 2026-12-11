@@ -4294,6 +4294,13 @@ function lvLoad(force){
   return Promise.all([p1,p2,p3,p4,p5,p6,p7]).then(function(){
     LVD.loadedAt = Date.now(); LVD.err=''; lvSaveCache(); lvPaintAll();
   }, function(){
+    /* If the page was started on the web path but cannot reach Firestore at
+       all, this is a mini-app screen (they have no direct network): go through
+       the backend it carries and try once more. */
+    if(LV.mode==='direct' && !LV.triedProxy){
+      LV.triedProxy = true; LV.mode='proxy';
+      return lvDetectGeo().then(function(){ return lvLoad(true); }).catch(function(){});
+    }
     LVD.err='offline'; lvPaintAll();
   });
 }
@@ -4575,12 +4582,6 @@ function lvShare(){
     }
   }catch(e){}
   var done=function(){ toast(lvT('lv_share_copied'), 'good'); };
-  try{
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){ lvFallbackCopy(text, done); });
-      return;
-    }
-  }catch(e){}
   lvFallbackCopy(text, done);
 }
 function lvFallbackCopy(text, done){
