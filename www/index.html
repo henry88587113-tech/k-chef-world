@@ -2005,7 +2005,7 @@ function renderHUD(){
     }
   }
   var th=$('timerHud');
-  if(th) th.hidden = (st.t!=='timer' && st.t!=='taste');
+  if(th) th.hidden = (st.t!=='timer');
   if(st.t==='timer') buildTimerRing(st);
 }
 
