@@ -615,6 +615,9 @@ svg{display:block;}
 .lv-click-row b{font-family:"Barlow Condensed",sans-serif;font-size:15px;color:var(--accent);}
 .lv-refresh{align-self:center;font-size:11px;}
 .lv-avg.big{margin:2px 0 4px;}
+.lv-share-text{user-select:text;-webkit-user-select:text;background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;padding:11px;font-size:13px;line-height:1.45;word-break:break-word;}
+.lv-share-hint{font-size:11px;color:var(--muted);text-align:center;}
 /* thin one-line banner on the cooking screen */
 .lv-playban{display:flex;align-items:center;gap:7px;margin:6px 2px 0;padding:5px 11px;border-radius:999px;
   background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));
@@ -3889,7 +3892,8 @@ var LIVE_TX = {
     lv_dishes:'dishes', lv_stamp_done:'{n}/13 stamped',
     r1:'Kitchen trainee', r2:'Prep cook', r3:'Street-food chef', r4:'Local favourite chef', r5:'Star chef', r6:'World Master Chef',
     lv_next:'Next rank', lv_all_done:'All 13 dishes cleared — you are a World Master Chef!',
-    lv_my_rank:'My rank', lv_close:'Close', lv_stars:'stars'
+    lv_my_rank:'My rank', lv_close:'Close', lv_stars:'stars',
+    lv_copy_hint:'Press and hold the text to copy it'
   },
   ko:{
     lv_stats:'실시간 통계', lv_today_visits:'오늘 방문자', lv_total_visits:'누적 방문자',
@@ -3909,7 +3913,8 @@ var LIVE_TX = {
     lv_dishes:'개 요리', lv_stamp_done:'13개 중 {n}개 완성',
     r1:'수습 보조', r2:'주방 조수', r3:'분식 셰프', r4:'동네 맛집 셰프', r5:'스타 셰프', r6:'월드 마스터 셰프',
     lv_next:'다음 승급', lv_all_done:'13개 요리 모두 완성 — 월드 마스터 셰프예요!',
-    lv_my_rank:'내 등급', lv_close:'닫기', lv_stars:'개 별점'
+    lv_my_rank:'내 등급', lv_close:'닫기', lv_stars:'개 별점',
+    lv_copy_hint:'아래 글을 길게 눌러 복사하세요'
   },
   ja:{
     lv_stats:'リアルタイム統計', lv_today_visits:'今日の訪問者', lv_total_visits:'累計訪問者',
@@ -3929,7 +3934,8 @@ var LIVE_TX = {
     lv_dishes:'品', lv_stamp_done:'13品中 {n}品',
     r1:'見習い', r2:'調理補助', r3:'屋台シェフ', r4:'街の人気シェフ', r5:'スターシェフ', r6:'ワールドマスターシェフ',
     lv_next:'次の昇格', lv_all_done:'13品すべて完成 — ワールドマスターシェフ！',
-    lv_my_rank:'マイランク', lv_close:'閉じる', lv_stars:'つの星'
+    lv_my_rank:'マイランク', lv_close:'閉じる', lv_stars:'つの星',
+    lv_copy_hint:'下の文を長押ししてコピーしてください'
   },
   es:{
     lv_stats:'Estadísticas en vivo', lv_today_visits:'Visitantes hoy', lv_total_visits:'Visitantes totales',
@@ -3949,7 +3955,8 @@ var LIVE_TX = {
     lv_dishes:'platos', lv_stamp_done:'{n}/13 sellados',
     r1:'Aprendiz', r2:'Ayudante', r3:'Chef callejero', r4:'Chef del barrio', r5:'Chef estrella', r6:'Chef maestro mundial',
     lv_next:'Siguiente rango', lv_all_done:'¡13 platos completos — eres Chef Maestro Mundial!',
-    lv_my_rank:'Mi rango', lv_close:'Cerrar', lv_stars:'estrellas'
+    lv_my_rank:'Mi rango', lv_close:'Cerrar', lv_stars:'estrellas',
+    lv_copy_hint:'Mantén pulsado el texto para copiarlo'
   }
 };
 (function(){
@@ -4539,7 +4546,8 @@ function lvShare(){
   var text = lvT('lv_share_text',{dish:name, score:Math.round(S.score), grade:g}) + ' ' + url;
   try{
     if(navigator.share){
-      navigator.share({title:'K-Chef Kitchen', text:text, url:url}).catch(function(){});
+      var pr = navigator.share({title:'K-Chef Kitchen', text:text, url:url});
+      if(pr && pr.catch) pr.catch(function(){ lvShowShareText(text); });
       return;
     }
   }catch(e){}
@@ -4561,7 +4569,18 @@ function lvFallbackCopy(text, done){
     document.body.removeChild(ta);
     if(ok){ done(); return; }
   }catch(e){}
-  toast(lvT('lv_share_fail'));
+  lvShowShareText(text);
+}
+function lvShowShareText(text){
+  /* the mini-app screen has no clipboard: show the words so they can be
+     long-pressed and copied */
+  var card=$('sheetCard'), sheet=$('sheet');
+  if(!card||!sheet){ toast(lvT('lv_share_fail')); return; }
+  card.innerHTML='<div class="lv-stats">'
+    +'<div class="sheet-head"><h2>📤 '+lvT('lv_share')+'</h2><button class="x-btn" data-act="closeSheet">✕</button></div>'
+    +'<div class="lv-share-text">'+lvEsc(text)+'</div>'
+    +'<div class="lv-share-hint">'+lvT('lv_copy_hint')+'</div></div>';
+  sheet.classList.add('show');
 }
 
 /* ---------- review submit ---------- */
