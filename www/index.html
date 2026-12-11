@@ -86,7 +86,7 @@ svg{display:block;}
 }
 .brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
 .brand-mark{
-  width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+  width:32px;height:32px;flex:0 0 32px;border-radius:11px;display:grid;place-items:center;font-size:17px;color:#fff;
   background:linear-gradient(160deg,#ffb03a,#e2482c);
   box-shadow:0 6px 14px -6px rgba(226,72,44,.7), inset 0 1px 0 rgba(255,255,255,.45);
 }
@@ -114,6 +114,7 @@ svg{display:block;}
 /* ---------------- home ---------------- */
 .home{width:100%;max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:16px;flex:1;}
 .hero{position:relative;text-align:center;padding:8px 2px 2px;}
+.kick-ico{display:inline-flex;opacity:.75;}
 .hero-kicker{
   display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
   background:color-mix(in srgb,var(--gold) 18%, var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%, var(--line));
@@ -131,7 +132,7 @@ svg{display:block;}
   box-shadow:var(--shadow);
 }
 .remind-ico{
-  width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;color:#a0601a;
   background:color-mix(in srgb,var(--gold) 26%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));
 }
 .remind-main{min-width:0;flex:1;}
@@ -161,6 +162,7 @@ svg{display:block;}
 .dish-name{font-family:Jua,Pretendard,sans-serif;font-size:20px;line-height:1.2;}
 .dish-sub{font-size:12.5px;color:var(--muted);}
 .dish-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;}
+.chip svg{opacity:.85;}
 .chip{
   display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;
   background:color-mix(in srgb,var(--green) 14%,var(--card));color:var(--green);border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));
@@ -207,7 +209,7 @@ svg{display:block;}
 
 /* pour gauge */
 .pour-hud{
-  position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(76%,300px);
+  position:absolute;left:50%;top:52px;transform:translateX(-50%);width:min(76%,300px);
   padding:8px 12px 9px;border-radius:16px;background:rgba(30,18,12,.80);backdrop-filter:blur(8px);
   box-shadow:0 12px 26px -14px rgba(0,0,0,.8);z-index:6;
 }
@@ -307,12 +309,12 @@ svg{display:block;}
 
 /* avatar reaction bubble */
 .react{
-  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:9;
+  position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:9;
   display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;
   transition:opacity .2s, transform .28s cubic-bezier(.2,1.5,.5,1);
 }
 .react.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
-.react .face{width:96px;height:96px;border-radius:50%;background:var(--card);border:2px solid var(--line);box-shadow:0 16px 30px -14px rgba(60,30,10,.6);overflow:hidden;}
+.react .face{width:82px;height:82px;border-radius:50%;background:var(--card);border:2px solid var(--line);box-shadow:0 16px 30px -14px rgba(60,30,10,.6);overflow:hidden;}
 .react .line{
   margin-top:6px;padding:5px 12px;border-radius:99px;background:rgba(30,18,12,.86);color:#fff2da;
   font-family:Jua,Pretendard,sans-serif;font-size:14px;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(0,0,0,.8);
@@ -407,7 +409,7 @@ svg{display:block;}
 .result-btns .pill-btn{flex:1;height:48px;justify-content:center;font-size:15px;border-radius:15px;}
 
 /* pour stream + fx */
-.pour-stream{position:absolute;z-index:3;width:8px;border-radius:4px;transform:translateX(-50%);
+.pour-stream{position:absolute;z-index:6;width:9px;border-radius:5px;transform:translateX(-50%);
   background:linear-gradient(180deg,var(--sc,#f0a53a),color-mix(in srgb,var(--sc,#f0a53a) 70%,#fff));
   box-shadow:0 0 10px color-mix(in srgb,var(--sc,#f0a53a) 60%,transparent);
   animation:streamwob 0.35s ease-in-out infinite alternate;transform-origin:top center;}
@@ -426,7 +428,7 @@ svg{display:block;}
 .taster .face svg{width:100%;height:100%;}
 .taster.on{display:flex;}
 .taster.pulse{animation:ingpulse 1.4s ease-in-out infinite;}
-.flashscore{position:absolute;top:44px;left:14px;z-index:9;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;color:#e2482c;
+.flashscore{position:absolute;top:96px;left:14px;z-index:9;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;color:#e2482c;
   text-shadow:0 2px 0 #fff;opacity:0;}
 .flashscore.go{animation:fsup .9s ease-out forwards;}
 @keyframes fsup{0%{opacity:0;transform:translateY(6px) scale(.8);}25%{opacity:1;transform:translateY(0) scale(1.1);}100%{opacity:0;transform:translateY(-18px) scale(1);}}
@@ -450,6 +452,7 @@ svg{display:block;}
   </header>
   <main id="view"></main>
 </div>
+<div class="react" id="react"></div>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="sheet-card" id="sheetCard"></div></div>
 <div class="chef-alert" id="chefAlert"></div>
@@ -466,7 +469,7 @@ en:{
   app:'K-Chef Kitchen',
   heroKicker:'Hyper-intuitive cooking',
   heroTitle:'Cook with your <em>hands</em>,<br>not the instructions.',
-  heroSub:'Hold to pour, chop, sizzle, taste. Six Korean favourites, four languages.',
+  heroSub:'Hold to pour, chop, sizzle, taste. Seven Korean favourites, four languages.',
   cook:'Cook',
   min:'min',
   easy:'Easy', medium:'Medium', spicy:'Spicy',
@@ -569,7 +572,7 @@ en:{
   slot_lunch:'Lunch', slot_dinner:'Dinner', slot_custom:'Custom',
   add_time:'Add another time',
   test_inapp:'Preview in-app alert',
-  notify_title:'🍳 Time to cook!',
+  notify_title:'Time to cook!',
   notify_body:'Ready for {dish} today?',
   cook_now:'Cook now', later:'Later',
   install:'Install app',
@@ -582,7 +585,7 @@ ko:{
   app:'K-셰프 키친',
   heroKicker:'설명 없는 직관 요리',
   heroTitle:'설명 말고, <em>손으로</em><br>요리하세요.',
-  heroSub:'꾹 눌러 붓고, 썰고, 지글지글, 맛보기. 한국 인기 요리 6가지, 4개 언어.',
+  heroSub:'꾹 눌러 붓고, 썰고, 지글지글, 맛보기. 한국 인기 요리 7가지, 4개 언어.',
   cook:'요리하기',
   min:'분',
   easy:'쉬움', medium:'보통', spicy:'매콤',
@@ -677,7 +680,7 @@ ko:{
   slot_lunch:'점심', slot_dinner:'저녁', slot_custom:'직접',
   add_time:'시간 추가',
   test_inapp:'앱 안 알림 미리보기',
-  notify_title:'🍳 요리할 시간!',
+  notify_title:'요리할 시간!',
   notify_body:'오늘은 {dish} 어때요?',
   cook_now:'지금 요리', later:'나중에',
   install:'앱 설치',
@@ -690,7 +693,7 @@ ja:{
   app:'K-Chef Kitchen',
   heroKicker:'説明いらずの直感クッキング',
   heroTitle:'説明より<em>手</em>で、<br>料理しよう。',
-  heroSub:'長押しで注ぐ、切る、ジュージュー、味見。韓国の人気料理6品、4言語。',
+  heroSub:'長押しで注ぐ、切る、ジュージュー、味見。韓国の人気料理7品、4言語。',
   cook:'作る',
   min:'分',
   easy:'かんたん', medium:'ふつう', spicy:'ピリ辛',
@@ -785,7 +788,7 @@ ja:{
   slot_lunch:'昼', slot_dinner:'夜', slot_custom:'カスタム',
   add_time:'時間を追加',
   test_inapp:'アプリ内お知らせを表示',
-  notify_title:'🍳 料理の時間！',
+  notify_title:'料理の時間！',
   notify_body:'今日は{dish}はどう？',
   cook_now:'今作る', later:'あとで',
   install:'アプリをインストール',
@@ -798,7 +801,7 @@ es:{
   app:'K-Chef Kitchen',
   heroKicker:'Cocina hiperintuitiva',
   heroTitle:'Cocina con las <em>manos</em>,<br>no con las instrucciones.',
-  heroSub:'Mantén para verter, corta, sofríe y prueba. Seis platos coreanos, cuatro idiomas.',
+  heroSub:'Mantén para verter, corta, sofríe y prueba. Siete platos coreanos, cuatro idiomas.',
   cook:'Cocinar',
   min:'min',
   easy:'Fácil', medium:'Medio', spicy:'Picante',
@@ -893,7 +896,7 @@ es:{
   slot_lunch:'Comida', slot_dinner:'Cena', slot_custom:'Personalizada',
   add_time:'Añadir otra hora',
   test_inapp:'Ver aviso en la app',
-  notify_title:'🍳 ¡Hora de cocinar!',
+  notify_title:'¡Hora de cocinar!',
   notify_body:'¿Preparamos {dish} hoy?',
   cook_now:'Cocinar', later:'Luego',
   install:'Instalar app',
@@ -993,6 +996,13 @@ function tiles(x,y,w,h,rowH,colW){
   }
   return s+'</g>';
 }
+
+/* ---------------- UI icons (inline, no emoji) ---------------- */
+var SVG = {
+  pot:function(sz){ return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5h15"/><path d="M6.5 9.5v6.6a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3V9.5"/><path d="M2.8 9.5h1.7M19.5 9.5h1.7"/><path d="M9.4 6.6c0-1 .9-1.2.9-2.3M13.7 6.6c0-1 .9-1.2.9-2.3"/></svg>'; },
+  bell:function(sz){ return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.2 5.2 1.8 6H4.2C4.8 14.2 6 13 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>'; },
+  clock:function(sz){ return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.6"/></svg>'; }
+};
 
 /* ---------------- ingredient glyphs ---------------- */
 function glyph(id){
@@ -1376,7 +1386,7 @@ function matGroup(){
       s+='<rect x="'+flatX+'" y="214" width="'+flatW+'" height="88" rx="4" fill="#1e3a2a"/>';
       s+='<rect x="'+flatX+'" y="214" width="'+flatW+'" height="88" rx="4" fill="none" stroke="#2f5a3c" stroke-width="1.6"/>';
       if(spread>0){
-        var rw = (flatW-8)*spread;
+        var rw = (flatW-26)*spread;
         s+='<rect x="'+(flatX+4)+'" y="218" width="'+rw+'" height="80" rx="3" fill="#fbf6ec"/>';
         s+='<g fill="#fff" opacity=".9">';
         for(var i=0;i<14;i++){ s+='<circle cx="'+(flatX+10+(i*13)%Math.max(12,rw-8))+'" cy="'+(224+(i*17)%68)+'" r="1.2"/>'; }
@@ -1386,8 +1396,10 @@ function matGroup(){
           var order=['danmuji','ham','egg','spinach','carrot'];
           for(var k=0;k<li;k++){
             var id=order[k];
-            var off = bad? (k%2?1:-1)*bad*7 : 0;
-            s+='<rect x="'+(flatX+10)+'" y="'+(240+k*7+off)+'" width="'+Math.max(6,rw-16)+'" height="5" rx="2.5" fill="'+cols[id]+'" transform="rotate('+(bad?((k%2?1:-1)*bad*5):0)+' '+(flatX+10)+' '+(240+k*7)+')"/>';
+            var off = bad? (k%2?1:-1)*bad*8 : 0;
+            var fy = 232+k*11+off;
+            s+='<rect x="'+(flatX+12)+'" y="'+fy+'" width="'+Math.max(6,rw-26)+'" height="9" rx="4.5" fill="'+cols[id]+'" transform="rotate('+(bad?((k%2?1:-1)*bad*4):0)+' '+(flatX+12)+' '+fy+')"/>';
+            s+='<rect x="'+(flatX+14)+'" y="'+(fy+1.6)+'" width="'+Math.max(4,rw-40)+'" height="2.4" rx="1.2" fill="#fff" opacity=".3"/>';
           }
         }
       }
@@ -1413,19 +1425,30 @@ function matGroup(){
     }
     if(p<0.02){ s+='<g opacity=".5"><path d="M190,196 L190,182" stroke="#8a5230" stroke-width="3" stroke-linecap="round"/><path d="M182,188 L190,178 L198,188" fill="none" stroke="#8a5230" stroke-width="3" stroke-linecap="round"/></g>'; }
   } else {
-    /* finished roll + slices */
+    /* finished roll lying on the mat + slices lined up in front */
     var cut = S.sliced||0;
     var remain = Math.max(0, 6-cut);
     if(remain>0){
-      s+='<rect x="160" y="206" width="60" height="'+(14+remain*13)+'" rx="26" fill="#1e3a2a"/>';
-      s+='<rect x="160" y="206" width="60" height="'+(14+remain*13)+'" rx="26" fill="none" stroke="#2f5a3c" stroke-width="2"/>';
-      if(bad>0.25){ s+='<g fill="#f4cf68"><ellipse cx="170" cy="222" rx="6" ry="6"/><ellipse cx="212" cy="250" rx="5.5" ry="5" fill="#ef8a3c"/></g>'; }
+      var rw = 56 + remain*22;                 /* 188 .. 56 */
+      var ry = 214, rh2 = 54;
+      var rxEnd = 96 + rw;                     /* right-hand cut face */
+      s+='<rect x="96" y="'+ry+'" width="'+rw+'" height="'+rh2+'" rx="27" fill="#1e3a2a"/>';
+      s+='<rect x="96" y="'+ry+'" width="'+rw+'" height="'+rh2+'" rx="27" fill="none" stroke="#2f5a3c" stroke-width="2"/>';
+      s+='<rect x="104" y="'+(ry+6)+'" width="'+(rw-16)+'" height="7" rx="3.5" fill="#2f5a3c" opacity=".55"/>';
+      s+='<rect x="104" y="'+(ry+rh2-13)+'" width="'+(rw-16)+'" height="7" rx="3.5" fill="#12281a" opacity=".45"/>';
+      s+='<ellipse cx="'+rxEnd+'" cy="'+(ry+rh2/2)+'" rx="12" ry="26" fill="#f6f1e4"/>';
+      s+='<ellipse cx="'+rxEnd+'" cy="'+(ry+rh2/2)+'" rx="12" ry="26" fill="none" stroke="#1e3a2a" stroke-width="4"/>';
+      s+='<circle cx="'+rxEnd+'" cy="'+(ry+15)+'" r="5" fill="#f4cf68"/><circle cx="'+(rxEnd+1)+'" cy="'+(ry+27)+'" r="4.4" fill="#e58f9a"/>';
+      s+='<circle cx="'+rxEnd+'" cy="'+(ry+38)+'" r="4" fill="#ef8a3c"/><circle cx="'+(rxEnd-3)+'" cy="'+(ry+31)+'" r="3" fill="#8fc46a"/>';
+      if(bad>0.25){
+        s+='<g fill="#f4cf68"><ellipse cx="'+(96+rw*0.35)+'" cy="'+(ry-2)+'" rx="7" ry="5"/><ellipse cx="'+(96+rw*0.62)+'" cy="'+(ry+rh2+2)+'" rx="6" ry="4.5" fill="#ef8a3c"/></g>';
+        s+='<rect x="96" y="'+ry+'" width="'+rw+'" height="'+rh2+'" rx="27" fill="none" stroke="#0f2418" stroke-width="2" stroke-dasharray="7 5"/>';
+      }
     }
     for(var c=0;c<cut;c++){
-      var row=Math.floor(c/3), col=c%3;
-      s+=kimbapDisc(132+col*54, 250+row*46, 17, bad);
+      s+=kimbapDisc(112+c*45, 330, 21, bad);
     }
-    if(cut>0){ s+='<g opacity=".35" stroke="#8a5230" stroke-width="2"><path d="M96,224 L284,224"/></g>'; }
+    if(cut>0){ s+='<ellipse cx="190" cy="352" rx="120" ry="16" fill="#000" opacity=".08"/>'; }
   }
   s+='</g>';
   return s;
@@ -1801,7 +1824,7 @@ function dishCard(r){
     +'<div class="dish-body">'
       +'<div class="dish-name">'+(r.name[S.lang]||r.name.en)+'</div>'
       +'<div class="dish-sub">'+(r.sub[S.lang]||r.sub.en)+'</div>'
-      +'<div class="dish-meta"><span class="chip">⏱ '+r.time+' '+t('min')+'</span>'
+      +'<div class="dish-meta"><span class="chip">'+SVG.clock(11)+' '+r.time+' '+t('min')+'</span>'
         +'<span class="chip gold">'+t(r.diff)+'</span>'
         +(cooked?'<span class="chip">★ '+t('grade_'+cooked)+'</span>':'')+'</div>'
     +'</div>'
@@ -1811,26 +1834,25 @@ function dishCard(r){
 function homeHTML(){
   var n=Object.keys(COOKED).length;
   var slots = REM.slots.map(function(s){
-    var nm2 = s.k==='lunch'?t('slot_lunch'):(s.k==='dinner'?t('slot_dinner'):t('slot_custom'));
-    return nm2+' '+(s.h<10?'0':'')+s.h+':'+(s.m<10?'0':'')+s.m;
+    return (s.h<10?'0':'')+s.h+':'+(s.m<10?'0':'')+s.m;
   }).join(' · ');
   return '<div class="home">'
     +'<div class="hero">'
-      +'<div class="hero-kicker">🍳 '+t('heroKicker')+'</div>'
+      +'<div class="hero-kicker"><span class="kick-ico">'+SVG.pot(15)+'</span>'+t('heroKicker')+'</div>'
       +'<h1>'+t('heroTitle')+'</h1>'
       +'<p>'+t('heroSub')+'</p>'
     +'</div>'
     +'<div class="remind-card">'
-      +'<div class="remind-ico">🔔</div>'
+      +'<div class="remind-ico">'+SVG.bell(22)+'</div>'
       +'<div class="remind-main"><div class="remind-t">'+t('remind')+'</div>'
         +'<div class="remind-s">'+(REM.on?slots:t('remindSub'))+'</div></div>'
       +'<button class="switch'+(REM.on?' on':'')+'" data-act="toggleRemind" aria-label="reminder"><b></b></button>'
-      +'<button class="pill-btn" data-act="alarm">'+t('alarmSettings')+'</button>'
+      +'<button class="icon-btn" data-act="alarm" aria-label="'+t('alarmSettings')+'">›</button>'
     +'</div>'
     +'<div class="dish-grid">'+RECIPES.map(dishCard).join('')+'</div>'
     +'<div class="home-foot">'
-      +'<span>📶 '+t('offline')+'</span><span>🌍 '+t('langs')+'</span>'
-      +(n?'<span>👨‍🍳 '+t('cooked',{n:n})+'</span>':'')
+      +'<span>'+t('offline')+'</span><span>'+t('langs')+'</span>'
+      +(n?'<span>'+t('cooked',{n:n})+'</span>':'')
     +'</div>'
   +'</div>';
 }
@@ -1867,7 +1889,6 @@ function playHTML(){
       +'<div class="score-pill">★ <span id="scoreNum">'+Math.round(S.score)+'</span></div>'
       +'<div class="step-pill" id="stepPill">'+(S.step+1)+' / '+S.dish.steps.length+'</div>'
       +'<div class="flashscore" id="flashScore"></div>'
-      +'<div class="react" id="react"></div>'
       +'<button class="taster" id="taster"><span class="face">'+chefFace('happy')+'</span><span>'+t('act_taste')+'</span></button>'
       +'<svg class="guide-svg" id="guide" aria-hidden="true"><path id="guidePath" d=""/></svg>'
       +'<div class="ghost-hand" id="ghost" hidden><div class="tapring"></div>'+handSVG()+'</div>'
@@ -2047,6 +2068,7 @@ function render(){
   var back=$('backBtn'); if(back) back.hidden=(S.screen==='home');
   var brand=$('brandName'); if(brand) brand.textContent = (S.screen==='home') ? t('app') : dishName();
   var tas=$('taster'); if(tas){ tas.classList.toggle('on', S.screen==='play' && S.stepType==='taste'); tas.classList.toggle('pulse', S.screen==='play' && S.stepType==='taste'); }
+  var bm=document.querySelector('.brand-mark'); if(bm){ bm.innerHTML=SVG.pot(18); }
   document.documentElement.lang=S.lang;
   document.querySelectorAll('.langpick button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===S.lang); });
   if(S.screen==='play') sync();
@@ -2066,6 +2088,7 @@ function startDish(id){
   S.dish=r; S.step=0; S.score=100; S.mistakes=[]; S.screen='play';
   S.contents=[]; S.prevContents=[]; S.liquid={water:0,oil:0};
   S.poured={}; S.done={}; S.mode=r.main; S.lastMode=r.main;
+  S.spread=0; S.layerIdx=0; S.sliced=0; S.rollP=0; S.rollBad=0; S.layers=[];
   S.moved=false; S.simmer=false; S.flipped=false; S.toasted=false;
   enterStep(0);
 }
@@ -2075,7 +2098,11 @@ function enterStep(i){
   S.stepType=st.t; S.stepDoneFlag=false;
   S.poured={}; S.done={}; S.moved=false;
   S.heatChoice=-1; S.heatOn=false; S.simmer=false; S.flipped=false; S.toasted=false;
-  S.stirs=0; S.spread=0; S.layerIdx=0; S.sliced=0; S.sliceMessy=false; S.rollP=0; S.rollBad=0;
+  S.stirs=0; S.sliceMessy=false;
+  if(st.t==='spread') S.spread=0;
+  if(st.t==='assemble'){ S.layers=st.layers.slice(); S.layerIdx=0; }
+  if(st.t==='roll'){ S.rollP=0; S.rollBad=0; }
+  if(st.t==='slice'){ S.sliced=0; }
   S.timer={t:0,dur:0,running:false}; S.timerReady=false;
   stopTimer();
   if(st.t==='chop'){ S.chopItems=itemIds(st).slice(); S.chopCuts={}; S.chopNeed=st.cuts||2; }
@@ -2268,12 +2295,13 @@ function startPour(id, el, e){
   if(hit&&sp){
     var r=hit.getBoundingClientRect();
     sp.classList.add('to-pot');
-    sp.style.left=(r.left+r.width/2)+'px';
-    sp.style.top=(r.top+r.height*0.16)+'px';
+    sp.style.left=(r.left+r.width/2-24)+'px';
+    sp.style.top=(r.top+r.height*0.02)+'px';
     sp.style.transform='translate(-50%,-50%) scale(1.1)';
   }
   pourSound(true);
   pourLast=performance.now();
+  showStream(id);
   loopPour();
 }
 function loopPour(){
@@ -2363,6 +2391,20 @@ function makeSprite(id,x,y){
 }
 function cleanupSprite(){
   if(liveSprite){ liveSprite.remove(); liveSprite=null; }
+  var st=document.getElementById('stream'); if(st) st.remove();
+}
+function showStream(id){
+  var old=document.getElementById('stream'); if(old) old.remove();
+  var fx=document.getElementById('fx'), hit=$('potHit'), stage=$('stage');
+  if(!fx||!hit||!stage) return;
+  var sr=stage.getBoundingClientRect(), hr=hit.getBoundingClientRect();
+  var d=document.createElement('div');
+  d.className='pour-stream'; d.id='stream';
+  d.style.setProperty('--sc', ingColor(id));
+  d.style.left=(hr.left-sr.left+hr.width/2)+'px';
+  d.style.top=(hr.top-sr.top+hr.height*0.10)+'px';
+  d.style.height=(hr.height*0.30)+'px';
+  fx.appendChild(d);
 }
 function splashAtPot(small){
   var fx=$('fx'); var hit=$('potHit'); var stage=$('stage');
@@ -2544,7 +2586,7 @@ function animateDrop(d,cb){
   var r=potRect();
   if(sp&&r){
     sp.classList.add('to-pot');
-    sp.style.left=(r.left+r.width/2)+'px';
+    sp.style.left=(r.left+r.width/2-24)+'px';
     sp.style.top=(r.top+r.height*0.22)+'px';
     sp.style.transform='translate(-50%,-50%) scale(.55)';
     setTimeout(function(){ sp.remove(); if(liveSprite===sp) liveSprite=null; cb(); }, 220);
@@ -2624,7 +2666,10 @@ function showNotificationNow(title, body){
       if(navigator.serviceWorker && navigator.serviceWorker.getRegistration){
         navigator.serviceWorker.getRegistration().then(function(reg){
           if(reg && reg.showNotification){
-            reg.showNotification(title,{body:body, icon:'icon-192.png', badge:'icon-192.png', tag:'kchef-cook', renotify:true});
+            try{
+              var pr=reg.showNotification(title,{body:body, icon:'icon-192.png', badge:'icon-192.png', tag:'kchef-cook', renotify:true});
+              if(pr && pr.catch) pr.catch(function(){});
+            }catch(e){}
             resolve(true); return;
           }
           fallback();
@@ -2764,7 +2809,9 @@ function pickHeat(h){
 var deferredPrompt=null;
 function initPWA(){
   try{
-    if(location.protocol==='https:'||location.protocol==='http:'){
+    var host=location.hostname||'';
+    var isWeb=(location.protocol==='https:'||location.protocol==='http:') && (host==='localhost'||/\.github\.io$/.test(host)||host==='127.0.0.1');
+    if(isWeb){
       var l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest';
       document.head.appendChild(l);
       if('serviceWorker' in navigator){

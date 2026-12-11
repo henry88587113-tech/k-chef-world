@@ -48,10 +48,12 @@ async function writeArm(d) {
   catch (e) {}
 }
 async function fire(title, body) {
-  return self.registration.showNotification(title, {
+  try {
+  return await self.registration.showNotification(title, {
     body, icon: './icon-192.png', badge: './icon-192.png', tag: 'kchef-cook', renotify: true,
     vibrate: [90, 60, 90], data: { url: './', ts: Date.now() }
   });
+  } catch (e) { /* permission not granted in this context */ }
 }
 async function checkArm() {
   const a = await readArm();
