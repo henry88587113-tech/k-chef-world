@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7ecdb">
-<meta name="description" content="K-Chef Kitchen — a hyper-intuitive cooking game. Hold to pour, chop, sizzle and taste two Korean classics.">
+<meta name="description" content="K-Chef Kitchen — a hyper-intuitive Korean cooking game. Hold to pour, chop, sizzle and taste seven Korean favourites, in English, Korean, Japanese and Spanish.">
 <title>K-Chef Kitchen</title>
 <style>
 :root{
@@ -99,6 +99,13 @@ svg{display:block;}
 .icon-btn:active{transform:scale(.92);}
 .icon-btn.off{opacity:.42;}
 .icon-btn.on{background:color-mix(in srgb,var(--gold) 22%, var(--card));border-color:color-mix(in srgb,var(--gold) 55%, var(--line));}
+/* sound toggle: shows its state in words, not just an icon */
+.icon-btn.sound{width:auto;gap:5px;padding:0 9px;display:inline-flex;align-items:center;font-weight:800;}
+.icon-btn.sound .ic{font-size:14px;line-height:1;}
+.icon-btn.sound .lb{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11px;letter-spacing:.5px;text-transform:uppercase;}
+.icon-btn.sound.on{color:#8a5a10;}
+.icon-btn.sound.off{opacity:1;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card));border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none;}
+@media(max-width:400px){.icon-btn.sound .lb{display:none;} .icon-btn.sound.off .lb{display:inline;}}
 .langpick{display:flex;align-items:center;gap:1px;padding:2px;border-radius:11px;background:var(--card);border:1px solid var(--line);}
 .langpick button{
   min-width:26px;height:29px;padding:0 4px;border-radius:9px;
@@ -176,6 +183,32 @@ svg{display:block;}
 }
 .home-foot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11.5px;padding:6px 0 2px;}
 .home-foot span{display:inline-flex;align-items:center;gap:4px;}
+
+/* install / download the app */
+.install-cta{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;text-align:left;width:100%;
+  background:linear-gradient(150deg,#54b97c,#2c8355);color:#fff;
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 16px 28px -20px rgba(24,80,50,.95);
+  transition:transform .14s;
+}
+.install-cta:active{transform:scale(.99);}
+.install-cta .ic{
+  width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;font-size:20px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+}
+.install-cta .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.install-cta b{font-family:Jua,Pretendard,sans-serif;font-size:16px;font-weight:400;letter-spacing:.2px;}
+.install-cta i{font-style:normal;font-size:11.5px;opacity:.88;}
+.install-cta .ar{font-size:22px;opacity:.85;line-height:1;}
+.ins-lead{font-size:12.5px;color:var(--muted);line-height:1.45;margin:2px 0 0;}
+.ins-steps{list-style:none;margin:12px 0 14px;padding:0;display:flex;flex-direction:column;gap:10px;}
+.ins-steps li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--ink);}
+.ins-steps .n{
+  flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:800;background:color-mix(in srgb,var(--gold) 26%,var(--card));
+  color:#8a5a10;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));
+}
+.ins-ok{width:100%;justify-content:center;margin-top:4px;height:42px;}
 
 /* ---------------- play ---------------- */
 .play{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;}
@@ -447,7 +480,7 @@ svg{display:block;}
       <div class="langpick">
         <button data-lang="en" class="on">EN</button><button data-lang="ko">KO</button><button data-lang="ja">JA</button><button data-lang="es">ES</button>
       </div>
-      <button class="icon-btn on" id="sfxBtn" aria-label="sound">🔊</button>
+      <button class="icon-btn on sound" id="sfxBtn" aria-label="Sound" aria-pressed="true"><span class="ic">🔊</span><span class="lb">Sound</span></button>
     </div>
   </header>
   <main id="view"></main>
@@ -455,6 +488,7 @@ svg{display:block;}
 <div class="react" id="react"></div>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"><div class="sheet-card" id="sheetCard"></div></div>
+<div class="sheet" id="installSheet"><div class="sheet-card" id="installCard"></div></div>
 <div class="chef-alert" id="chefAlert"></div>
 <script>
 /* =========================================================
@@ -527,6 +561,7 @@ en:{
   r_watery:'Watery…',
   r_burnt:'Burnt! 😱',
   r_yum:'Mmm! 😋',
+  r_ok:'Not bad! 🙂',
   r_great:'Chef’s kiss! 😘',
   r_early:'Not yet!',
   r_heat:'That flame is wrong',
@@ -557,6 +592,7 @@ en:{
   again:'Cook again',
   home:'All dishes',
   cooked:'{n} dishes cooked',
+  cooked1:'1 dish cooked',
   // alarm
   alarm_title:'Cooking reminder',
   alarm_sub:'A little chef tap on the shoulder',
@@ -575,8 +611,15 @@ en:{
   notify_title:'Time to cook!',
   notify_body:'Ready for {dish} today?',
   cook_now:'Cook now', later:'Later',
-  install:'Install app',
+  install:'Install App',
+  install_sub:'Free · works offline',
   install_hint:'Add K-Chef Kitchen to your home screen and cook offline.',
+  install_already:'You are already using it as an app. Enjoy!',
+  install_ok:'Installing… look for the K-Chef icon on your home screen.',
+  install_fail:'Installation was cancelled. You can try again any time.',
+  install_close:'Got it',
+  sound:'Sound',
+  muted:'Muted',
   offline:'Works offline',
   langs:'4 languages',
   tip:'Tip: every target can be tapped — nothing can get you stuck.',
@@ -638,16 +681,17 @@ ko:{
   r_watery:'싱거워…',
   r_burnt:'탔어! 😱',
   r_yum:'음! 😋',
+  r_ok:'나쁘지 않아요! 🙂',
   r_great:'천상의 맛! 😘',
   r_early:'아직이에요!',
   r_heat:'불이 안 맞아요',
   r_cut:'너무 잘게 썰었어요!',
   r_wait:'조금만 더 익혀요…',
-  r_ugly:'김밥이 못생겼어요! 옆구리 다 터졌네 ㅋㅋ',
-  r_ugly2:'옆구리가 터졌어요 ㅋㅋ',
+  r_ugly:'김밥이 못생겼어요! 😂',
+  r_ugly2:'옆구리가 다 터졌네 ㅋㅋ',
   r_pretty:'예쁘게 말렸어요! ✨',
   r_slice:'단면이 예술이에요!',
-  m_over:'{item}을(를) 너무 많이 넣음',
+  m_over:'{item} 너무 많이 넣음',
   m_heat:'불 세기 실수',
   m_early:'너무 일찍 꺼냄',
   m_late:'태움',
@@ -666,6 +710,7 @@ ko:{
   again:'다시 요리',
   home:'전체 요리',
   cooked:'요리 {n}개 완성',
+  cooked1:'요리 1개 완성',
   alarm_title:'요리 시간 알림',
   alarm_sub:'셰프가 어깨를 톡톡',
   alarm_enable:'알림 켜기',
@@ -683,8 +728,15 @@ ko:{
   notify_title:'요리할 시간!',
   notify_body:'오늘은 {dish} 어때요?',
   cook_now:'지금 요리', later:'나중에',
-  install:'앱 설치',
+  install:'앱 다운로드',
+  install_sub:'무료 · 오프라인에서도',
   install_hint:'홈 화면에 추가하면 오프라인에서도 요리할 수 있어요.',
+  install_already:'이미 앱처럼 쓰고 계세요. 잘 쓰고 있어요!',
+  install_ok:'설치 중… 홈 화면의 K-셰프 아이콘을 확인하세요.',
+  install_fail:'설치를 취소했어요. 언제든 다시 누르면 됩니다.',
+  install_close:'알겠어요',
+  sound:'소리',
+  muted:'음소거',
   offline:'오프라인 가능',
   langs:'4개 언어',
   tip:'팁: 모든 목표는 탭으로도 됩니다 — 막히는 일은 없어요.',
@@ -746,6 +798,7 @@ ja:{
   r_watery:'薄い…',
   r_burnt:'焦げた！😱',
   r_yum:'うまっ！😋',
+  r_ok:'なかなか！🙂',
   r_great:'最高！😘',
   r_early:'まだだよ！',
   r_heat:'火が違うよ',
@@ -774,6 +827,7 @@ ja:{
   again:'もう一度',
   home:'料理一覧',
   cooked:'{n}品クリア',
+  cooked1:'1品クリア',
   alarm_title:'料理リマインダー',
   alarm_sub:'シェフがそっとお知らせ',
   alarm_enable:'通知をオンにする',
@@ -791,8 +845,15 @@ ja:{
   notify_title:'料理の時間！',
   notify_body:'今日は{dish}はどう？',
   cook_now:'今作る', later:'あとで',
-  install:'アプリをインストール',
+  install:'アプリを入れる',
+  install_sub:'無料・オフラインでも',
   install_hint:'ホーム画面に追加するとオフラインでも遊べます。',
+  install_already:'もうアプリとして使えています。そのままどうぞ！',
+  install_ok:'インストール中…ホーム画面のK-Chefアイコンを確認してください。',
+  install_fail:'インストールをキャンセルしました。いつでももう一度押せます。',
+  install_close:'わかりました',
+  sound:'音',
+  muted:'ミュート',
   offline:'オフライン対応',
   langs:'4言語',
   tip:'ヒント：目標はタップでもOK。詰まることはありません。',
@@ -827,7 +888,7 @@ es:{
   t_pour:'Vierte {items}',
   t_stir:'Remueve bien',
   t_heat:'Enciende el fuego',
-  t_timer:'Cocina',
+  t_timer:'Cocínalo',
   t_rest:'Déjalo reposar',
   t_assemble:'Monta las capas',
   t_taste:'¡Prueba!',
@@ -854,6 +915,7 @@ es:{
   r_watery:'Aguado…',
   r_burnt:'¡Quemado! 😱',
   r_yum:'¡Mmm! 😋',
+  r_ok:'¡No está mal! 🙂',
   r_great:'¡Beso del chef! 😘',
   r_early:'¡Todavía no!',
   r_heat:'Ese fuego no es',
@@ -863,7 +925,7 @@ es:{
   r_ugly2:'¡Se reventó por el lado! Ja',
   r_pretty:'¡Rollo precioso! ✨',
   r_slice:'¡Cortes limpios!',
-  m_over:'Demasiado {item}',
+  m_over:'Exceso de {item}',
   m_heat:'Fuego equivocado',
   m_early:'Lo quitaste muy pronto',
   m_late:'Se quemó',
@@ -882,6 +944,7 @@ es:{
   again:'Cocinar otra vez',
   home:'Todos los platos',
   cooked:'{n} platos cocinados',
+  cooked1:'1 plato cocinado',
   alarm_title:'Recordatorio de cocina',
   alarm_sub:'Un toque del chef en el hombro',
   alarm_enable:'Activar notificaciones',
@@ -900,7 +963,14 @@ es:{
   notify_body:'¿Preparamos {dish} hoy?',
   cook_now:'Cocinar', later:'Luego',
   install:'Instalar app',
+  install_sub:'Gratis · sin conexión',
   install_hint:'Añádela a tu pantalla de inicio y cocina sin conexión.',
+  install_already:'Ya la estás usando como app. ¡Disfruta!',
+  install_ok:'Instalando… busca el icono de K-Chef en tu pantalla.',
+  install_fail:'Instalación cancelada. Puedes intentarlo otra vez.',
+  install_close:'Entendido',
+  sound:'Sonido',
+  muted:'Silencio',
   offline:'Funciona sin conexión',
   langs:'4 idiomas',
   tip:'Truco: todo objetivo se puede tocar — nunca te quedas atascado.',
@@ -955,6 +1025,78 @@ function t(k, vars){
 }
 function nm(id){ return (NAME[id] && NAME[id][S.lang]) || id; }
 function nmList(ids){ return ids.map(nm).join(' · '); }
+
+/* amounts shown next to an ingredient (1 tbsp, 2½ cups, pinch…) */
+var QTY = {
+  '1 tbsp':   {en:'1 tbsp',   ko:'1큰술',  ja:'大さじ1',        es:'1 cda'},
+  '2 tbsp':   {en:'2 tbsp',   ko:'2큰술',  ja:'大さじ2',        es:'2 cdas'},
+  '3 tbsp':   {en:'3 tbsp',   ko:'3큰술',  ja:'大さじ3',        es:'3 cdas'},
+  '1 tsp':    {en:'1 tsp',    ko:'1작은술', ja:'小さじ1',       es:'1 cdta'},
+  '2½ cups':  {en:'2½ cups',  ko:'2½컵',   ja:'2と2分の1カップ', es:'2½ tazas'},
+  '3 cups':   {en:'3 cups',   ko:'3컵',    ja:'3カップ',        es:'3 tazas'},
+  'pinch':    {en:'pinch',    ko:'한 꼬집', ja:'ひとつまみ',      es:'una pizca'},
+  '1 pack':   {en:'1 pack',   ko:'1봉지',  ja:'1袋',            es:'1 sobre'},
+  'all':      {en:'all',      ko:'전부',   ja:'全部',           es:'todo'}
+};
+function qtyStr(q){
+  if(!q) return '';
+  if(typeof q === 'object') return q[S.lang] || q.en || '';
+  var e = QTY[q];
+  return e ? (e[S.lang] || e.en) : q;
+}
+
+/* How to install on each platform, shown when the browser gives no install prompt */
+var INSTALL = {
+en:{title:'Install K-Chef Kitchen', lead:'Add it to your home screen — it opens full screen and works offline.',
+  ios:['Tap the Share button at the bottom of Safari (⬆️ box with an arrow).',
+       'Scroll down and tap “Add to Home Screen”.',
+       'Tap “Add” (top right) — the K-Chef icon appears on your screen.'],
+  and:['Tap the menu button (⋮) at the top right of Chrome.',
+       'Tap “Install app” or “Add to Home screen”.',
+       'Confirm — the K-Chef icon appears on your screen.'],
+  app:['You are inside another app’s browser. Tap its menu (⋮ or ⋯) at the top right.',
+       'Choose “Open in browser” (Safari or Chrome).',
+       'Then tap “Install App” once more in the real browser.']},
+ko:{title:'K-셰프 키친 설치', lead:'홈 화면에 추가하면 전체 화면으로 열리고 오프라인에서도 됩니다.',
+  ios:['Safari 아래쪽 공유 버튼(⬆️ 네모)을 누르세요.',
+       '아래로 내려 “홈 화면에 추가”를 누르세요.',
+       '오른쪽 위 “추가”를 누르면 홈 화면에 K-셰프 아이콘이 생깁니다.'],
+  and:['Chrome 오른쪽 위 메뉴(⋮)를 누르세요.',
+       '“앱 설치” 또는 “홈 화면에 추가”를 누르세요.',
+       '“설치”를 누르면 홈 화면에 K-셰프 아이콘이 생깁니다.'],
+  app:['지금은 다른 앱 안의 브라우저예요. 오른쪽 위 메뉴(⋮ 또는 ⋯)를 누르세요.',
+       '“브라우저로 열기”(Safari·Chrome)를 고르세요.',
+       '진짜 브라우저에서 “앱 다운로드”를 다시 누르면 설치됩니다.']},
+ja:{title:'K-Chef Kitchenをインストール', lead:'ホーム画面に追加すると全画面で開き、オフラインでも使えます。',
+  ios:['Safari下の共有ボタン（⬆️の四角）をタップ。',
+       '下にスクロールして「ホーム画面に追加」をタップ。',
+       '右上の「追加」をタップするとK-Chefのアイコンができます。'],
+  and:['Chrome右上のメニュー（⋮）をタップ。',
+       '「アプリをインストール」または「ホーム画面に追加」をタップ。',
+       '「インストール」を押すとK-Chefのアイコンができます。'],
+  app:['いまは他のアプリ内ブラウザです。右上のメニュー（⋮または⋯）をタップ。',
+       '「ブラウザで開く」（Safari・Chrome）を選びます。',
+       '本物のブラウザで「アプリを入れる」をもう一度押すとインストールできます。']},
+es:{title:'Instalar K-Chef Kitchen', lead:'Añádela a tu pantalla de inicio: se abre a pantalla completa y funciona sin conexión.',
+  ios:['Toca el botón Compartir abajo en Safari (⬆️ el cuadro con flecha).',
+       'Baja y toca “Añadir a pantalla de inicio”.',
+       'Toca “Añadir” arriba a la derecha: el icono de K-Chef aparece en tu pantalla.'],
+  and:['Toca el menú (⋮) arriba a la derecha en Chrome.',
+       'Toca “Instalar app” o “Añadir a pantalla de inicio”.',
+       'Confirma: el icono de K-Chef aparece en tu pantalla.'],
+  app:['Estás en el navegador de otra app. Toca su menú (⋮ o ⋯) arriba a la derecha.',
+       'Elige “Abrir en el navegador” (Safari o Chrome).',
+       'Luego toca “Instalar app” otra vez en el navegador real.']}
+};
+function installPack(){
+  return INSTALL[S.lang] || INSTALL.en;
+}
+function platformKey(){
+  var ua = (navigator.userAgent||'');
+  if(/KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|everytime|Twitter|Snapchat/i.test(ua)) return 'app';
+  if(/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)) return 'ios';
+  return 'and';
+}
 /* =========================================================
    ART — kitchen scene, ingredient glyphs, chef faces
    ========================================================= */
@@ -1545,7 +1687,7 @@ var RECIPES = [
 {
   id:'tteokbokki', ico:'🌶️', time:8, diff:'spicy', main:'pot',
   name:{en:'Tteokbokki', ko:'떡볶이', ja:'トッポッキ', es:'Tteokbokki'},
-  sub:{en:'Chewy, sweet & fiery', ko:'쫄깃 달콤 매콤', ja:'もちもち甘辛', es:'Chewy, dulce y picante'},
+  sub:{en:'Chewy, sweet & fiery', ko:'쫄깃 달콤 매콤', ja:'もちもち甘辛', es:'Masticable, dulce y picante'},
   steps:[
     {t:'chop', items:['fishcake','leek'], cuts:2},
     {t:'pour', items:[{id:'water', zone:[62,86], qty:'2½ cups'}], vessel:'pot'},
@@ -1675,10 +1817,17 @@ var LS = {
   set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 
-S.lang = LS.get('kchef.v3.lang','en');
+S.lang = LS.get('kchef.v3.lang', null);
+if(!S.lang){
+  var navLang = (navigator.language || navigator.userLanguage || 'en');
+  var pre = String(navLang).slice(0,2).toLowerCase();
+  S.lang = LANGS.indexOf(pre) >= 0 ? pre : 'en';
+}
 if(LANGS.indexOf(S.lang)<0) S.lang='en';
-S.sfx = LS.get('kchef.v3.sfx',true);
-S.voice = LS.get('kchef.v3.voice',true);
+/* one switch controls every sound: tap sounds and the spoken steps */
+S.muted = LS.get('kchef.v3.muted', false);
+S.sfx = !S.muted;
+S.voice = !S.muted;
 
 var REM = LS.get('kchef.v3.remind', {on:true, slots:[{h:12,m:0,k:'lunch'},{h:18,m:30,k:'dinner'}]});
 var COOKED = LS.get('kchef.v3.cooked', {});
@@ -1751,14 +1900,67 @@ function pourSound(on, color){
     }
   }catch(e){ pourNode=null; }
 }
+function cleanForSpeech(text){
+  if(text==null) return '';
+  var s = String(text);
+  s = s.replace(/<[^>]*>/g,' ');
+  s = s.replace(/½/g,' 0.5 ').replace(/¼/g,' 0.25 ').replace(/¾/g,' 0.75 ');
+  s = s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g,' ');          /* emoji */
+  s = s.replace(/[\u2190-\u21FF\u2300-\u23FF\u2460-\u24FF\u25A0-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u2022]/g,' ');
+  s = s.replace(/\s*[·•|・]\s*/g, S.lang==='ja' ? '、' : ', ');
+  s = s.replace(/(\d)\s*\/\s*(\d)/g,'$1 $2');
+  s = s.replace(/\s*[,;:]\s*/g, S.lang==='ja' ? '、' : ', ');
+  s = s.replace(/\s*、\s*/g,'、');
+  s = s.replace(/\s+/g,' ').trim();
+  s = s.replace(/^[,\s]+|[,\s]+$/g,'');
+  return s;
+}
+function pickVoice(lang){
+  try{
+    if(!('speechSynthesis' in window)) return null;
+    var want = SPEECH_LANG[lang] || 'en-US';
+    var vs = speechSynthesis.getVoices() || [];
+    var i, l;
+    for(i=0;i<vs.length;i++){ l=(vs[i].lang||'').replace('_','-').toLowerCase(); if(l===want.toLowerCase()) return vs[i]; }
+    var pre = want.slice(0,2).toLowerCase();
+    for(i=0;i<vs.length;i++){ l=(vs[i].lang||'').replace('_','-').toLowerCase(); if(l.slice(0,2)===pre) return vs[i]; }
+  }catch(e){}
+  return null;
+}
 function speak(text){
-  if(!S.voice || !('speechSynthesis' in window)) return;
+  if(!S.voice || S.muted || !('speechSynthesis' in window)) return;
+  var say = cleanForSpeech(text);
+  if(!say) return;
   try{
     speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
+    var u=new SpeechSynthesisUtterance(say);
     u.lang=SPEECH_LANG[S.lang]; u.rate=1.0; u.pitch=1.05;
+    var v=pickVoice(S.lang); if(v) u.voice=v;
     speechSynthesis.speak(u);
   }catch(e){}
+}
+function updateSoundBtn(){
+  var b=$('sfxBtn'); if(!b) return;
+  b.classList.toggle('on', !S.muted);
+  b.classList.toggle('off', S.muted);
+  b.innerHTML = '<span class="ic">'+(S.muted?'🔇':'🔊')+'</span>'
+    + '<span class="lb">'+(S.muted ? t('muted') : t('sound'))+'</span>';
+  b.setAttribute('aria-label', S.muted ? t('muted') : t('sound'));
+  b.setAttribute('aria-pressed', S.muted ? 'false' : 'true');
+}
+function toggleSound(){
+  S.muted = !S.muted;
+  S.sfx = !S.muted; S.voice = !S.muted;
+  LS.set('kchef.v3.muted', S.muted);
+  LS.set('kchef.v3.sfx', S.sfx);
+  LS.set('kchef.v3.voice', S.voice);
+  if(S.muted){
+    try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+    pourSound(false);
+  }
+  updateSoundBtn();
+  if(!S.muted) Sound.pop();
+  toast(S.muted ? t('muted') : t('sound'));
 }
 
 /* ---------------- helpers ---------------- */
@@ -1780,7 +1982,7 @@ function stepSub(st){
   var k = {chop:'h_chop',spread:'h_spread',roll:'h_roll',slice:'h_slice',add:'h_add',pour:'h_pour',stir:'h_stir',heat:'h_heat',assemble:'h_asm',taste:'h_taste',crack:'h_add',timer:(st.action==='rest'?'h_rest':'h_timer')}[st.t]||'h_taste';
   var extra='';
   if(st.t==='pour'){
-    var q=itemSpec(st,itemIds(st)[0]).qty;
+    var q=qtyStr(itemSpec(st,itemIds(st)[0]).qty);
     if(q) extra=' · '+t('target')+' '+q;
   }
   return t(k)+extra;
@@ -1824,7 +2026,7 @@ function dishCard(r){
     +'<div class="dish-body">'
       +'<div class="dish-name">'+(r.name[S.lang]||r.name.en)+'</div>'
       +'<div class="dish-sub">'+(r.sub[S.lang]||r.sub.en)+'</div>'
-      +'<div class="dish-meta"><span class="chip">'+SVG.clock(11)+' '+r.time+' '+t('min')+'</span>'
+      +'<div class="dish-meta"><span class="chip">'+SVG.clock(11)+' '+r.time+((S.lang==='ko'||S.lang==='ja')?'':' ')+t('min')+'</span>'
         +'<span class="chip gold">'+t(r.diff)+'</span>'
         +(cooked?'<span class="chip">★ '+t('grade_'+cooked)+'</span>':'')+'</div>'
     +'</div>'
@@ -1849,10 +2051,16 @@ function homeHTML(){
       +'<button class="switch'+(REM.on?' on':'')+'" data-act="toggleRemind" aria-label="reminder"><b></b></button>'
       +'<button class="icon-btn" data-act="alarm" aria-label="'+t('alarmSettings')+'">›</button>'
     +'</div>'
+    + (isStandalone()?'':
+        '<button class="install-cta" data-act="install">'
+          +'<span class="ic">📲</span>'
+          +'<span class="tx"><b>'+t('install')+'</b><i>'+t('install_sub')+'</i></span>'
+          +'<span class="ar">›</span>'
+        +'</button>')
     +'<div class="dish-grid">'+RECIPES.map(dishCard).join('')+'</div>'
     +'<div class="home-foot">'
       +'<span>'+t('offline')+'</span><span>'+t('langs')+'</span>'
-      +(n?'<span>'+t('cooked',{n:n})+'</span>':'')
+      +(n?'<span>'+t(n===1?'cooked1':'cooked',{n:n})+'</span>':'')
     +'</div>'
   +'</div>';
 }
@@ -1913,7 +2121,7 @@ function dockHTML(){
       var spec=itemSpec(st,id);
       var badge='';
       if(st.t==='chop') badge=(S.chopCuts[id]||0)+'/'+S.chopNeed;
-      if(st.t==='pour' && spec.qty) badge=spec.qty;
+      if(st.t==='pour' && spec.qty) badge=qtyStr(spec.qty);
       h+='<div class="ing pulse" data-item="'+id+'" role="button" tabindex="0">'
         +'<div class="ico">'+glyphSVG(id,42)+'</div>'
         +'<div class="lb">'+nm(id)+'</div>'
@@ -2070,6 +2278,8 @@ function render(){
   var tas=$('taster'); if(tas){ tas.classList.toggle('on', S.screen==='play' && S.stepType==='taste'); tas.classList.toggle('pulse', S.screen==='play' && S.stepType==='taste'); }
   var bm=document.querySelector('.brand-mark'); if(bm){ bm.innerHTML=SVG.pot(18); }
   document.documentElement.lang=S.lang;
+  document.title = t('app');
+  updateSoundBtn();
   document.querySelectorAll('.langpick button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===S.lang); });
   if(S.screen==='play') sync();
   if(S.screen==='result') renderResultBits();
@@ -2184,7 +2394,7 @@ function taste(){
   if(S.stepType!=='taste') return;
   var g=gradeOf(S.score);
   var mood = g==='S'?'great':(g==='A'?'yum':(g==='B'?'happy':'salty'));
-  var line = g==='S'?t('r_great'):(g==='A'?t('r_yum'):(g==='B'?'Not bad! 🙂':t('r_salty')));
+  var line = g==='S'?t('r_great'):(g==='A'?t('r_yum'):(g==='B'?t('r_ok'):t('r_salty')));
   react(mood,line); speak(line); Sound.perfect();
   setTimeout(finishDish,1500);
 }
@@ -2315,7 +2525,7 @@ function loopPour(){
 function showGauge(spec){
   var hud=$('pourHud'); if(!hud) return;
   hud.hidden=false;
-  var n=$('pourName'); if(n) n.textContent=nm(spec.id)+(spec.qty?' · '+spec.qty:'');
+  var n=$('pourName'); if(n) n.textContent=nm(spec.id)+(spec.qty?' · '+qtyStr(spec.qty):'');
   var a=$('pourAmt'); if(a) a.textContent=t('target');
   var z0=spec.zone[0], z1=spec.zone[1];
   var zone=$('gaugeZone'); if(zone){ zone.style.left=z0+'%'; zone.style.width=(z1-z0)+'%'; }
@@ -2640,7 +2850,7 @@ function permText(){
   if(Notification.permission==='denied') return t('alarm_perm_denied');
   return t('alarm_need_on');
 }
-function closeSheet(){ var s=$('sheet'); if(s) s.classList.remove('show'); }
+function closeSheet(){ var s=$('sheet'); if(s) s.classList.remove('show'); var c=$('sheetCard'); if(c) c.innerHTML=''; }
 function saveRem(){ LS.set('kchef.v3.remind',REM); armSW(); }
 function toggleRemind(){
   REM.on=!REM.on; saveRem();
@@ -2753,7 +2963,12 @@ function bindEvents(){
   document.addEventListener('click', function(e){
     var t2=e.target;
     var lang=t2.closest?t2.closest('[data-lang]'):null;
-    if(lang){ S.lang=lang.dataset.lang; LS.set('kchef.v3.lang',S.lang); render(); if($('sheet').classList.contains('show')) openSheet(); return; }
+    if(lang){ S.lang=lang.dataset.lang; LS.set('kchef.v3.lang',S.lang); render();
+      var as=$('sheet'); if(as&&as.classList.contains('show')) openSheet();
+      var ish=$('installSheet'); if(ish&&ish.classList.contains('show')) showInstallGuide();
+      return; }
+    var bg=t2.classList&&t2.classList.contains('sheet')?t2:null;
+    if(bg){ if(bg.id==='installSheet') closeInstall(); else closeSheet(); return; }
     var dishEl=t2.closest?t2.closest('[data-dish]'):null;
     if(dishEl){ var ca=$('chefAlert'); if(ca) ca.classList.remove('show'); startDish(dishEl.dataset.dish); return; }
     var fl=t2.closest?t2.closest('.flame'):null;
@@ -2769,6 +2984,8 @@ function bindEvents(){
       if(a==='home'){ S.screen='home'; render(); return; }
       if(a==='again'){ startDish(S.dish.id); return; }
       if(a==='alarm'){ openSheet(); return; }
+      if(a==='install'){ openInstall(); return; }
+      if(a==='closeInstall'){ closeInstall(); return; }
       if(a==='closeSheet'){ closeSheet(); return; }
       if(a==='toggleRemind'){ toggleRemind(); return; }
       if(a==='askPerm'){ askPerm(); return; }
@@ -2777,9 +2994,7 @@ function bindEvents(){
       if(a==='addSlot'){ REM.slots.push({h:15,m:0,k:'custom'}); saveRem(); openSheet(); return; }
     }
     if(t2.closest&&t2.closest('#sfxBtn')){
-      S.sfx=!S.sfx; LS.set('kchef.v3.sfx',S.sfx);
-      var b=$('sfxBtn'); b.textContent=S.sfx?'🔊':'🔇'; b.classList.toggle('on',S.sfx);
-      if(S.sfx) Sound.pop();
+      toggleSound();
       return;
     }
   });
@@ -2807,6 +3022,53 @@ function pickHeat(h){
 
 /* ---------------- PWA ---------------- */
 var deferredPrompt=null;
+/* ---------------- install (PWA) ---------------- */
+function isStandalone(){
+  try{
+    if(window.matchMedia && matchMedia('(display-mode: standalone)').matches) return true;
+    if(window.navigator.standalone === true) return true;
+  }catch(e){}
+  return false;
+}
+function installStepsHTML(){
+  var p=installPack(), key=platformKey(), steps=p[key]||p.and;
+  var h='';
+  for(var i=0;i<steps.length;i++){ h+='<li><span class="n">'+(i+1)+'</span><span>'+steps[i]+'</span></li>'; }
+  return '<div class="ins-lead">'+p.lead+'</div><ol class="ins-steps">'+h+'</ol>';
+}
+function showInstallGuide(){
+  var card=$('installCard'), sheet=$('installSheet');
+  if(!card||!sheet){ toast(t('install_hint')); return; }
+  var key=platformKey(), ico = key==='app'?'🌐':(key==='ios'?'🧭':'🤖');
+  card.innerHTML = '<div class="sheet-head"><h2>'+installPack().title+'</h2>'
+    +'<button class="x-btn" data-act="closeInstall">✕</button></div>'
+    +'<div class="hintbox">'+ico+' '+t('install_sub')+'</div>'
+    + installStepsHTML()
+    +'<button class="pill-btn primary ins-ok" data-act="closeInstall">'+t('install_close')+'</button>';
+  sheet.classList.add('show');
+}
+function closeInstall(){
+  var s=$('installSheet');
+  if(!s) return;
+  s.classList.remove('show');
+  var c=$('installCard'); if(c) c.innerHTML='';
+}
+function openInstall(){
+  if(isStandalone()){ toast(t('install_already'),'good'); return; }
+  if(deferredPrompt){
+    var dp=deferredPrompt; deferredPrompt=null;
+    try{
+      dp.prompt();
+      if(dp.userChoice && dp.userChoice.then){
+        dp.userChoice.then(function(r){
+          if(r && r.outcome==='dismissed') toast(t('install_fail'));
+        }).catch(function(){});
+      }
+    }catch(e){ showInstallGuide(); }
+    return;
+  }
+  showInstallGuide();
+}
 function initPWA(){
   try{
     var host=location.hostname||'';
@@ -2819,6 +3081,7 @@ function initPWA(){
       }
     }
     window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; });
+    window.addEventListener('appinstalled', function(){ deferredPrompt=null; toast(t('install_ok'),'good'); });
   }catch(e){}
 }
 function nextSlotTime(){
@@ -2876,7 +3139,7 @@ function initFonts(){
 function boot(){
   bindEvents();
   initFonts();
-  var b=$('sfxBtn'); if(b){ b.textContent=S.sfx?'🔊':'🔇'; b.classList.toggle('on',S.sfx); }
+  var b=$('sfxBtn'); updateSoundBtn();
   render();
   initPWA();
   armSW();
