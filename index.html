@@ -537,7 +537,7 @@ svg{display:block;}
   border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));}
 .lv-medal{width:18px;text-align:center;font-size:13px;flex:0 0 18px;}
 .lv-fl{font-size:14px;flex:0 0 auto;}
-.lv-nick{font-weight:800;color:var(--ink);max-width:31%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lv-nk{font-weight:800;color:var(--ink);max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .lv-dish{color:var(--ink2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;}
 .lv-sc{font-family:"Barlow Condensed",sans-serif;font-size:15px;color:var(--accent);}
 .lv-bar{position:relative;height:26px;border-radius:9px;background:var(--bg2);overflow:hidden;}
@@ -3862,7 +3862,11 @@ var LV = {
   site:'https://henry88587113-tech.github.io/k-chef-world/',
   net:true, booted:false, statsTimer:null, spinTimer:null, bannerIdx:0,
   geo:{cc:'', ready:false},
-  busy:false
+  busy:false,
+  /* 'direct' = the page talks to Firestore itself (GitHub Pages, itch, Game Jolt)
+     'proxy'  = the Pickle mini-app, whose page has no network: its own small
+                backend relays the same calls */
+  mode:'direct'
 };
 
 /* ---------- tiny i18n layer (merged into the packs at load) ---------- */
@@ -3980,6 +3984,13 @@ function lvT(k, vars){ return t(k, vars); }
 
 /* ---------- Firestore REST ---------- */
 function lvUrl(path){
+  if(LV.mode==='proxy'){
+    if(!path) return 'api/ping';
+    if(path===':runQuery') return 'api/query';
+    if(path===':commit') return 'api/commit';
+    if(path===':runAggregationQuery') return 'api/agg';
+    return 'api/doc?p=' + encodeURIComponent(path);
+  }
   return LV.root + (path?'/'+path:'') + '?key=' + encodeURIComponent(LV.apiKey);
 }
 function lvFetchJson(url, opt, ms){
@@ -4030,7 +4041,41 @@ function lvDecode(doc){
   }
   return out;
 }
+function lvAgg(){
+  var q = {structuredQuery:{from:[{collectionId:'reviews'}]},
+    aggregations:[{alias:'cnt', count:{}}, {alias:'avgR', avg:{field:{fieldPath:'rating'}}}]};
+  if(LV.mode==='proxy'){
+    return lvFetchJson('api/agg', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({structuredQuery:q.structuredQuery, aggregations:q.aggregations})
+    }, 12000).then(function(d){ return d&&d.agg; });
+  }
+  return lvFetchJson(lvUrl(':runAggregationQuery'), {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({structuredAggregationQuery:q})
+  }, 9000).then(function(arr){
+    var f = (arr && arr[0] && arr[0].result && arr[0].result.aggregateFields) || null;
+    if(!f) return null;
+    var n = f.cnt? parseInt(f.cnt.integerValue||'0',10) : 0;
+    var avg = f.avgR? (f.avgR.doubleValue!=null? f.avgR.doubleValue : parseFloat(f.avgR.integerValue||'0')) : 0;
+    return {n:n, avg:avg};
+  });
+}
+function lvDetectMode(){
+  /* a mini-app page can reach nothing but its own backend, so ask it once */
+  return lvFetchJson('api/ping', {method:'GET'}, 1800).then(function(d){
+    if(d && d.ok){ LV.mode='proxy'; }
+    return LV.mode;
+  }).catch(function(){ LV.mode='direct'; return 'direct'; });
+}
 function lvGetDoc(path){
+  if(LV.mode==='proxy'){
+    return lvFetchJson(lvUrl(path), {method:'GET'}, 9000).then(function(d){
+      return d? d.doc : null;
+    }).catch(function(e){
+      if(e && e.status===404) return null;
+      throw e;
+    });
+  }
   return lvFetchJson(lvUrl(path), {method:'GET'}, 8000).then(function(d){
     return lvDecode(d);
   }).catch(function(e){
@@ -4039,6 +4084,11 @@ function lvGetDoc(path){
   });
 }
 function lvRunQuery(body){
+  if(LV.mode==='proxy'){
+    return lvFetchJson(lvUrl(':runQuery'), {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body.structuredQuery)
+    }, 12000).then(function(d){ return (d&&d.rows)||[]; });
+  }
   return lvFetchJson(lvUrl(':runQuery'), {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
   }, 9000).then(function(arr){
@@ -4119,6 +4169,15 @@ function lvDetectGeo(){
     LV.geo = cached.cc; return Promise.resolve(cached.cc);
   }
   var json = function(url){ return lvFetchJson(url, {method:'GET'}, 5000); };
+  if(LV.mode==='proxy'){
+    return json('api/geo').then(function(d){
+      var cc = (d && d.cc) ? String(d.cc).toUpperCase() : '';
+      if(!/^[A-Z]{2}$/.test(cc)) cc = lvGuessByTZ();
+      LV.geo = cc;
+      try{ LS.set('kchef.v3.geo', {cc:cc, ts:Date.now()}); }catch(e){}
+      return cc;
+    }).catch(function(){ LV.geo = lvGuessByTZ(); return LV.geo; });
+  }
   /* three free, keyless lookups in turn; any one of them is enough */
   return json('https://api.country.is/').then(function(d){
     if(d && d.country) return d.country;
@@ -4199,18 +4258,9 @@ function lvLoad(force){
       rows.sort(function(a,b){ return (b.score||0)-(a.score||0); });
       LVD.board = rows.slice(0,5);
   }).catch(function(){});
-  var p7 = lvFetchJson(lvUrl(':runAggregationQuery'), {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({structuredAggregationQuery:{
-        structuredQuery:{from:[{collectionId:'reviews'}]},
-        aggregations:[{alias:'cnt', count:{}}, {alias:'avgR', avg:{field:{fieldPath:'rating'}}}]
-      }})
-  }, 9000).then(function(arr){
-      var f = (arr && arr[0] && arr[0].result && arr[0].result.aggregateFields) || null;
-      if(!f) return;
-      var n = f.cnt? parseInt(f.cnt.integerValue||'0',10) : 0;
-      var avg = f.avgR? (f.avgR.doubleValue!=null? f.avgR.doubleValue : parseFloat(f.avgR.integerValue||'0')) : 0;
-      LVD.rating = {avg:avg, n:n};
+  var p7 = lvAgg().then(function(agg){
+      if(!agg) return;
+      LVD.rating = {avg:agg.avg, n:agg.n};
   }).catch(function(){});
   return Promise.all([p1,p2,p3,p4,p5,p6,p7]).then(function(){
     LVD.loadedAt = Date.now(); LVD.err=''; lvSaveCache(); lvPaintAll();
@@ -4341,7 +4391,7 @@ function lvBoardHTML(){
       return '<div class="lv-rank-row'+(i===0?' top':'')+'">'
         +'<span class="lv-medal">'+medal+'</span>'
         +'<span class="lv-fl">'+lvFlag(r.cc)+'</span>'
-        +'<span class="lv-nick">'+lvEsc(r.nick)+'</span>'
+        +'<span class="lv-nk">'+lvEsc(r.nick)+'</span>'
         +'<span class="lv-dish">'+lvEsc(r.dish)+'</span>'
         +'<b class="lv-sc">'+(r.score||0)+'</b>'
       +'</div>';
@@ -4676,13 +4726,32 @@ function lvBoot(){
   LV.booted = true;
   lvWire();
   lvNick();
-  lvCountVisit();
-  lvLoad(false);
   lvHookFinish();
+  lvSeedInitial();
+  lvDetectMode().then(function(){
+    lvCountVisit();
+    return lvLoad(false);
+  }).catch(function(){});
   try{
     if(new URLSearchParams(location.search).get('stats')==='1'){
-      setTimeout(lvOpenStats, 600);
+      setTimeout(lvOpenStats, 800);
     }
+  }catch(e){}
+}
+function lvSeedInitial(){
+  /* the mini-app app hands the page the snapshot its backend took when the
+     page opened (window.initialData), so the first paint is already real */
+  try{
+    var d0 = window.initialData;
+    var snap = d0 && (d0.snapshot || d0);
+    if(!snap || !snap.totals) return;
+    LVD.totals = snap.totals || LVD.totals;
+    LVD.today = snap.today || LVD.today;
+    LVD.geo = snap.geo || LVD.geo;
+    LVD.clicks = snap.clicks || LVD.clicks;
+    LVD.rating = snap.rating || LVD.rating;
+    LVD.loadedAt = 0;
+    lvPaintAll();
   }catch(e){}
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', lvBoot);
