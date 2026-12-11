@@ -2900,7 +2900,9 @@ function startTimer(st){
     S.timerReady=(p>=w[0]&&p<=w[1]);
     S.simmer = (st.action==='take'||st.action==='boil'||st.action==='flip');
     if(st.action==='auto'||st.action==='rest'||st.action==='boil'){
-      if(p>=w[0]){ finishTimer('auto'); return; }
+      /* hold a beat before auto-finishing so the step's voice line is not cut
+         off the instant it starts (a "let it rest" step has win[0]=0) */
+      if(p>=w[0] && S.timer.t>=800){ finishTimer('auto'); return; }
     }
     updateTimerRing();
     var a=$('bigAction'); if(a&&!a.hidden) a.className='big-action'+(S.timerReady?' ready':'');
