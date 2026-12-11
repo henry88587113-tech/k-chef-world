@@ -4123,14 +4123,25 @@ function lvIncrement(path, field){
 function lvCreate(path, obj){
   return lvCommit([{update:{name:lvDocName(path), fields:lvFields(obj)}, currentDocument:{exists:false}}]);
 }
-/* bump a counter that may not exist yet: increment, and on the first hit of a
-   new day create the document with 1 */
-function lvBump(path, field, init){
-  return lvIncrement(path, field).catch(function(){
+/* A counter document does not exist on its first use in a day. Asking for it
+   first (one cheap query) means the page never fires a write the rules will
+   refuse, so a normal visitor's console stays clean. */
+function lvExists(coll, filters){
+  var f = filters.map(function(x){
+    return {fieldFilter:{field:{fieldPath:x[0]}, op:'EQUAL', value:{stringValue:x[1]}}};
+  });
+  var where = f.length===1 ? f[0] : {compositeFilter:{op:'AND', filters:f}};
+  return lvRunQuery({structuredQuery:{from:[{collectionId:coll}], where:where, limit:1}})
+    .then(function(rows){ return rows.length>0; })
+    .catch(function(){ return true; });
+}
+function lvBump(coll, filters, path, field, init){
+  return lvExists(coll, filters).then(function(exists){
+    if(exists) return lvIncrement(path, field);
     var o={}; for(var k in (init||{})) o[k]=init[k];
     o[field]=1;
-    return lvCreate(path, o).catch(function(){});
-  });
+    return lvCreate(path, o).catch(function(){ return lvIncrement(path, field).catch(function(){}); });
+  }).catch(function(){});
 }
 
 /* ---------- who / where ---------- */
@@ -4244,7 +4255,11 @@ function lvLoad(force){
   var day = lvToday();
   if(!force && (Date.now()-LVD.loadedAt) < 20000 && LVD.loadedAt>0){ lvPaintAll(); return Promise.resolve(); }
   var p1 = lvGetDoc('totals/main').then(function(d){ if(d) LVD.totals=d; }).catch(function(){ throw 0; });
-  var p2 = lvGetDoc('days/'+day).then(function(d){ LVD.today = d || {visits:0,cooks:0}; }).catch(function(){ throw 0; });
+  var p2 = lvRunQuery({structuredQuery:{
+      from:[{collectionId:'days'}],
+      where:{fieldFilter:{field:{fieldPath:'day'}, op:'EQUAL', value:{stringValue:day}}},
+      limit:1
+  }}).then(function(rows){ LVD.today = rows[0] || {visits:0,cooks:0}; }).catch(function(){ throw 0; });
   var p3 = lvRunQuery({structuredQuery:{
       from:[{collectionId:'geo'}],
       where:{fieldFilter:{field:{fieldPath:'day'}, op:'EQUAL', value:{stringValue:day}}},
@@ -4292,9 +4307,9 @@ function lvCountVisit(){
   try{ sessionStorage.setItem('kchef.v3.sv', day); }catch(e){}
   return lvDetectGeo().then(function(cc){
     var jobs = [
-      lvBump('totals/main','visits',{cooks:0}),
-      lvBump('days/'+day,'visits',{day:day, cooks:0}),
-      lvBump('geo/'+day+'_'+cc,'n',{day:day, cc:cc})
+      lvIncrement('totals/main','visits').catch(function(){}),
+      lvBump('days', [['day',day]], 'days/'+day, 'visits', {day:day, cooks:0}),
+      lvBump('geo', [['day',day],['cc',cc]], 'geo/'+day+'_'+cc, 'n', {day:day, cc:cc})
     ];
     return Promise.all(jobs).then(function(){ return true; }).catch(function(){ return false; });
   });
@@ -4308,14 +4323,15 @@ function lvCountCook(dishId, score, grade){
   var id = 's' + ts.toString(36) + Math.random().toString(36).slice(2,7);
   var scoreDoc = {nick:lvNick(), cc:cc, dish:name.slice(0,40), score:Math.round(score), grade:grade, ts:ts, day:day};
   return Promise.all([
-    lvBump('totals/main','cooks',{visits:0}),
-    lvBump('days/'+day,'cooks',{day:day, visits:0}),
+    lvIncrement('totals/main','cooks').catch(function(){}),
+    lvBump('days', [['day',day]], 'days/'+day, 'cooks', {day:day, visits:0}),
     lvCreate('scores/'+id, scoreDoc).catch(function(){})
   ]).then(function(){ lvLoad(true); });
 }
 function lvCountBanner(key){
   var day = lvToday();
-  return lvBump('clicks/'+day+'_'+key, 'n', {day:day, b:key}).then(function(){ lvLoad(true); }).catch(function(){});
+  return lvBump('clicks', [['day',day],['b',key]], 'clicks/'+day+'_'+key, 'n', {day:day, b:key})
+    .then(function(){ lvLoad(true); }).catch(function(){});
 }
 function lvPostReview(dishId, score, rating, text){
   var day = lvToday();
@@ -4699,7 +4715,7 @@ function lvTrackPromo(key){
   if(!key) return;
   try{
     var day=lvToday();
-    lvBump('clicks/'+day+'_'+key,'n',{day:day,b:key}).catch(function(){});
+    lvBump('clicks', [['day',day],['b',key]], 'clicks/'+day+'_'+key,'n',{day:day,b:key}).catch(function(){});
   }catch(e){}
 }
 function lvWire(){
