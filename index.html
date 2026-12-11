@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7ecdb">
-<meta name="description" content="K-Chef Kitchen — a hyper-intuitive Korean cooking game. Hold to pour, chop, sizzle and taste seven Korean favourites, in English, Korean, Japanese and Spanish.">
+<meta name="description" content="K-Chef Kitchen — a hyper-intuitive world cooking game. Hold to pour, chop, sizzle and taste 13 dishes from Korea, Japan, China and the West, in English, Korean, Japanese and Spanish.">
 <title>K-Chef Kitchen</title>
 <style>
 :root{
@@ -100,12 +100,27 @@ svg{display:block;}
 .icon-btn.off{opacity:.42;}
 .icon-btn.on{background:color-mix(in srgb,var(--gold) 22%, var(--card));border-color:color-mix(in srgb,var(--gold) 55%, var(--line));}
 /* sound toggle: shows its state in words, not just an icon */
-.icon-btn.sound{width:auto;gap:5px;padding:0 9px;display:inline-flex;align-items:center;font-weight:800;}
-.icon-btn.sound .ic{font-size:14px;line-height:1;}
-.icon-btn.sound .lb{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11px;letter-spacing:.5px;text-transform:uppercase;}
-.icon-btn.sound.on{color:#8a5a10;}
-.icon-btn.sound.off{opacity:1;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card));border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none;}
-@media(max-width:400px){.icon-btn.sound .lb{display:none;} .icon-btn.sound.off .lb{display:inline;}}
+.icon-btn.sound,.icon-btn.voice{width:auto;gap:5px;padding:0 9px;display:inline-flex;align-items:center;font-weight:800;}
+.icon-btn.sound .ic,.icon-btn.voice .ic{font-size:14px;line-height:1;}
+.icon-btn.sound .lb,.icon-btn.voice .lb{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11px;letter-spacing:.5px;text-transform:uppercase;}
+.icon-btn.voice .lb{text-transform:none;}
+.icon-btn.sound.on,.icon-btn.voice.on{color:#8a5a10;}
+.icon-btn.sound.off,.icon-btn.voice.off{opacity:1;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--card));border-color:color-mix(in srgb,var(--accent) 45%,var(--line));text-decoration:none;}
+@media(max-width:560px){
+  .bar{gap:6px;padding-left:10px;padding-right:10px;}
+  .brand{gap:6px;}
+  .brand-mark{width:30px;height:30px;flex:0 0 30px;border-radius:10px;}
+  .brand-name{font-size:15px;}
+  .langpick{gap:0;padding:2px;}
+  .langpick button{min-width:22px;height:27px;padding:0 3px;font-size:11.5px;}
+  .icon-btn.sound{padding:0 8px;}
+  .icon-btn.voice{padding:0 8px;gap:4px;}
+  .icon-btn.voice .lb{font-size:9.5px;letter-spacing:0;}
+  .tab{height:33px;padding:0 11px;font-size:12.5px;}
+  .tabs{gap:6px;}
+}
+@media(max-width:560px){.icon-btn.sound .lb{display:none;}}
+@media(max-width:360px){.icon-btn.voice .lb{display:none;}}
 .langpick{display:flex;align-items:center;gap:1px;padding:2px;border-radius:11px;background:var(--card);border:1px solid var(--line);}
 .langpick button{
   min-width:26px;height:29px;padding:0 4px;border-radius:9px;
@@ -151,6 +166,19 @@ svg{display:block;}
 .switch.on b{transform:translateX(19px);}
 
 .dish-grid{display:grid;gap:14px;}
+/* cuisine tabs */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:1px 2px 3px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:35px;padding:0 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  font-family:"Barlow Condensed",Pretendard,sans-serif;font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase;
+  transition:transform .12s,border-color .16s,color .16s;
+}
+.tab:active{transform:scale(.96);}
+.tab .tf{font-size:14px;line-height:1;}
+.tab.on{background:linear-gradient(160deg,var(--accent2),var(--accent));color:#fff;border-color:transparent;box-shadow:0 8px 16px -11px rgba(226,72,44,.9);}
+.dish-name .cu{margin-right:6px;font-size:17px;vertical-align:-1px;}
 @media(min-width:720px){.dish-grid{grid-template-columns:1fr 1fr;gap:18px;}}
 .dish{
   position:relative;display:flex;gap:14px;align-items:center;padding:14px;border-radius:22px;
@@ -183,6 +211,29 @@ svg{display:block;}
 }
 .home-foot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11.5px;padding:6px 0 2px;}
 .home-foot span{display:inline-flex;align-items:center;gap:4px;}
+
+/* promo banners (home + result) */
+.promo{display:flex;flex-direction:column;gap:8px;padding-top:2px;}
+.promo-h{font-family:"Barlow Condensed",Pretendard,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);padding-left:2px;}
+.promo-grid{display:grid;gap:10px;}
+@media(min-width:640px){.promo-grid{grid-template-columns:1fr 1fr;}}
+.promo-card{
+  display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:18px;text-align:left;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 10px 22px -20px rgba(70,38,18,.55);
+  text-decoration:none;color:inherit;transition:transform .14s,border-color .18s;
+}
+.promo-card:active{transform:scale(.99);}
+.promo-card:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));}
+.promo-card .pi{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 26%,var(--card)),color-mix(in srgb,var(--accent) 12%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));
+}
+.promo-card .pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.promo-card .pt b{font-family:Jua,Pretendard,sans-serif;font-size:14.5px;font-weight:400;line-height:1.2;}
+.promo-card .pt i{font-style:normal;font-size:11.5px;color:var(--muted);line-height:1.25;}
+.promo-card .pt em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:.3px;margin-top:2px;}
+.promo-card .pa{font-size:15px;color:var(--muted);flex:0 0 auto;}
 
 /* install / download the app */
 .install-cta{
@@ -480,6 +531,7 @@ svg{display:block;}
       <div class="langpick">
         <button data-lang="en" class="on">EN</button><button data-lang="ko">KO</button><button data-lang="ja">JA</button><button data-lang="es">ES</button>
       </div>
+      <button class="icon-btn on voice" id="voiceBtn" aria-label="Voice" aria-pressed="true"><span class="ic">🗣️</span><span class="lb">Voice</span></button>
       <button class="icon-btn on sound" id="sfxBtn" aria-label="Sound" aria-pressed="true"><span class="ic">🔊</span><span class="lb">Sound</span></button>
     </div>
   </header>
@@ -503,7 +555,7 @@ en:{
   app:'K-Chef Kitchen',
   heroKicker:'Hyper-intuitive cooking',
   heroTitle:'Cook with your <em>hands</em>,<br>not the instructions.',
-  heroSub:'Hold to pour, chop, sizzle, taste. Seven Korean favourites, four languages.',
+  heroSub:'Hold to pour, chop, sizzle, taste. 13 dishes from Korea, Japan, China and the West — in four languages.',
   cook:'Cook',
   min:'min',
   easy:'Easy', medium:'Medium', spicy:'Spicy',
@@ -623,13 +675,17 @@ en:{
   back:'Back',
   offline:'Works offline',
   langs:'4 languages',
+  promo_title:'More from our kitchen',
+  tab_all:'All', tab_ko:'Korean', tab_ja:'Japanese', tab_cn:'Chinese', tab_we:'Western',
+  voiceOn:'Voice', voiceOff:'Voice off',
+  voice_toast_on:'Step voice on', voice_toast_off:'Step voice off — sound effects stay on',
   tip:'Tip: every target can be tapped — nothing can get you stuck.',
 },
 ko:{
   app:'K-셰프 키친',
   heroKicker:'설명 없는 직관 요리',
   heroTitle:'설명 말고, <em>손으로</em><br>요리하세요.',
-  heroSub:'꾹 눌러 붓고, 썰고, 지글지글, 맛보기. 한국 인기 요리 7가지, 4개 언어.',
+  heroSub:'꾹 눌러 붓고, 썰고, 지글지글, 맛보기. 한식·일식·중식·양식 13가지, 4개 언어.',
   cook:'요리하기',
   min:'분',
   easy:'쉬움', medium:'보통', spicy:'매콤',
@@ -741,13 +797,17 @@ ko:{
   back:'뒤로',
   offline:'오프라인 가능',
   langs:'4개 언어',
+  promo_title:'함께 즐길 거리',
+  tab_all:'전체', tab_ko:'한식', tab_ja:'일식', tab_cn:'중식', tab_we:'양식',
+  voiceOn:'음성 ON', voiceOff:'음성 끔',
+  voice_toast_on:'단계 음성을 켰어요', voice_toast_off:'단계 음성만 껐어요 · 효과음은 그대로',
   tip:'팁: 모든 목표는 탭으로도 됩니다 — 막히는 일은 없어요.',
 },
 ja:{
   app:'K-Chef Kitchen',
   heroKicker:'説明いらずの直感クッキング',
   heroTitle:'説明より<em>手</em>で、<br>料理しよう。',
-  heroSub:'長押しで注ぐ、切る、ジュージュー、味見。韓国の人気料理7品、4言語。',
+  heroSub:'長押しで注ぐ、切る、ジュージュー、味見。韓国・日本・中国・洋食の13品、4言語。',
   cook:'作る',
   min:'分',
   easy:'かんたん', medium:'ふつう', spicy:'ピリ辛',
@@ -859,13 +919,17 @@ ja:{
   back:'戻る',
   offline:'オフライン対応',
   langs:'4言語',
+  promo_title:'あわせて楽しむ',
+  tab_all:'すべて', tab_ko:'韓国', tab_ja:'日本', tab_cn:'中華', tab_we:'洋食',
+  voiceOn:'音声ON', voiceOff:'音声OFF',
+  voice_toast_on:'ステップ音声をオンにしました', voice_toast_off:'ステップ音声だけオフ・効果音はそのまま',
   tip:'ヒント：目標はタップでもOK。詰まることはありません。',
 },
 es:{
   app:'K-Chef Kitchen',
   heroKicker:'Cocina hiperintuitiva',
   heroTitle:'Cocina con las <em>manos</em>,<br>no con las instrucciones.',
-  heroSub:'Mantén para verter, corta, sofríe y prueba. Siete platos coreanos, cuatro idiomas.',
+  heroSub:'Mantén para verter, corta, sofríe y prueba. 13 platos de Corea, Japón, China y Occidente, en cuatro idiomas.',
   cook:'Cocinar',
   min:'min',
   easy:'Fácil', medium:'Medio', spicy:'Picante',
@@ -977,6 +1041,10 @@ es:{
   back:'Atrás',
   offline:'Funciona sin conexión',
   langs:'4 idiomas',
+  promo_title:'También de nuestra cocina',
+  tab_all:'Todo', tab_ko:'Coreano', tab_ja:'Japonés', tab_cn:'Chino', tab_we:'Occidental',
+  voiceOn:'Voz', voiceOff:'Voz apagada',
+  voice_toast_on:'Voz de los pasos activada', voice_toast_off:'Solo la voz apagada · los efectos siguen',
   tip:'Truco: todo objetivo se puede tocar — nunca te quedas atascado.',
 }
 };
@@ -1016,7 +1084,25 @@ var NAME = {
   batter:{en:'egg batter',ko:'계란물',ja:'卵液',es:'mezcla de huevo'},
   omelet:{en:'egg sheet',ko:'계란부침',ja:'卵焼き',es:'tortilla de huevo'},
   seaweed:{en:'seaweed',ko:'김',ja:'海苔',es:'alga'},
-  danmuji:{en:'pickled radish',ko:'단무지',ja:'たくあん',es:'rábano encurtido'}
+  danmuji:{en:'pickled radish',ko:'단무지',ja:'たくあん',es:'rábano encurtido'},
+  salmon:{en:'salmon',ko:'연어',ja:'サーモン',es:'salmón'},
+  sushivinegar:{en:'sushi vinegar',ko:'단촛물',ja:'すし酢',es:'vinagre de sushi'},
+  wasabi:{en:'wasabi',ko:'와사비',ja:'わさび',es:'wasabi'},
+  riceball:{en:'rice ball',ko:'밥 뭉치',ja:'シャリ',es:'bola de arroz'},
+  octopus:{en:'octopus',ko:'문어',ja:'たこ',es:'pulpo'},
+  takoyakisauce:{en:'takoyaki sauce',ko:'타코야키 소스',ja:'たこ焼きソース',es:'salsa takoyaki'},
+  katsuobushi:{en:'bonito flakes',ko:'가쓰오부시',ja:'かつお節',es:'copos de bonito'},
+  patty:{en:'beef patty',ko:'소고기 패티',ja:'ビーフパティ',es:'carne de hamburguesa'},
+  lettuce:{en:'lettuce',ko:'양상추',ja:'レタス',es:'lechuga'},
+  tomato:{en:'tomato',ko:'토마토',ja:'トマト',es:'tomate'},
+  bun:{en:'bun',ko:'번',ja:'バンズ',es:'pan de hamburguesa'},
+  tomatosauce:{en:'tomato sauce',ko:'토마토소스',ja:'トマトソース',es:'salsa de tomate'},
+  pepperoni:{en:'pepperoni',ko:'페퍼로니',ja:'ペパロニ',es:'pepperoni'},
+  dough:{en:'pizza dough',ko:'피자 도우',ja:'ピザ生地',es:'masa de pizza'},
+  mince:{en:'minced pork',ko:'다진 고기',ja:'ひき肉',es:'carne picada'},
+  doubanjiang:{en:'chili bean paste',ko:'두반장',ja:'豆板醤',es:'pasta de soja picante'},
+  broth:{en:'stock',ko:'육수',ja:'だし汁',es:'caldo'},
+  starchwater:{en:'starch water',ko:'전분물',ja:'水溶き片栗粉',es:'agua de maicena'}
 };
 
 function t(k, vars){
@@ -1027,6 +1113,28 @@ function t(k, vars){
   }
   return s;
 }
+
+/* Promo banners — Korean readers get the Korean-market games, everyone else
+   gets the Korean-learning games, in their own language. */
+var PROMO = {
+  ko:[
+    {title:'배틀링고 영어 배틀', desc:'실시간 영어 배틀! 친구·AI와 단어 대결', cta:'플레이', host:'battlelingo.com', url:'https://battlelingo.com', ico:'⚔️'},
+    {title:'영고 · 플레이온', desc:'초중고 영어 게임 학습 플랫폼 영고', cta:'둘러보기', host:'younggo.kr', url:'https://younggo.kr/', ico:'🎓'}
+  ],
+  en:[
+    {title:'BattleLingo Korean Game', desc:'Learn Korean by battling players worldwide!', cta:'Play now', host:'battlelingo.com', url:'https://battlelingo.com', ico:'⚔️'},
+    {title:'MalmunClick', desc:'Speak Korean daily with fun bite-sized drills!', cta:'Try it', host:'malmoonclick.com', url:'https://malmoonclick.com', ico:'🗣️'}
+  ],
+  ja:[
+    {title:'BattleLingo 韓国語バトル', desc:'世界中のプレイヤーと対戦して韓国語を学ぼう！', cta:'プレイ', host:'battlelingo.com', url:'https://battlelingo.com', ico:'⚔️'},
+    {title:'MalmunClick', desc:'毎日楽しく話せる韓国語ドリル！', cta:'試す', host:'malmoonclick.com', url:'https://malmoonclick.com', ico:'🗣️'}
+  ],
+  es:[
+    {title:'BattleLingo Juego de coreano', desc:'¡Aprende coreano compitiendo con jugadores de todo el mundo!', cta:'Jugar', host:'battlelingo.com', url:'https://battlelingo.com', ico:'⚔️'},
+    {title:'MalmunClick', desc:'¡Habla coreano cada día con ejercicios divertidos!', cta:'Probar', host:'malmoonclick.com', url:'https://malmoonclick.com', ico:'🗣️'}
+  ]
+};
+function promoList(){ return PROMO[S.lang] || PROMO.en; }
 function nm(id){ return (NAME[id] && NAME[id][S.lang]) || id; }
 function nmList(ids){ return ids.map(nm).join(' · '); }
 
@@ -1040,6 +1148,8 @@ var QTY = {
   '3 cups':   {en:'3 cups',   ko:'3컵',    ja:'3カップ',        es:'3 tazas'},
   'pinch':    {en:'pinch',    ko:'한 꼬집', ja:'ひとつまみ',      es:'una pizca'},
   '1 pack':   {en:'1 pack',   ko:'1봉지',  ja:'1袋',            es:'1 sobre'},
+  '1 cup':    {en:'1 cup',    ko:'1컵',    ja:'1カップ',        es:'1 taza'},
+  '4 tbsp':   {en:'4 tbsp',   ko:'4큰술',  ja:'大さじ4',        es:'4 cdas'},
   'all':      {en:'all',      ko:'전부',   ja:'全部',           es:'todo'}
 };
 function qtyStr(q){
@@ -1111,7 +1221,12 @@ var ING_COLOR = {
   oil:'#f2d46b', water:'#9fc7dc', gochugaru:'#e0452c', soy:'#5a3a24', gochujang:'#c9311f',
   rice:'#fbf6ec', spinach:'#4f8f46', tteok:'#f6ead6', fishcake:'#e8c98f', beef:'#a8553c',
   garlic:'#f2ecdd', pear:'#e3e2a1', onion:'#e9dff2', noodles:'#f0c44e', soupbase:'#e8892f',
-  batter:'#f6d15e', omelet:'#f4cf68', seaweed:'#1e3a2a', danmuji:'#f2e08a'
+  batter:'#f6d15e', omelet:'#f4cf68', seaweed:'#1e3a2a', danmuji:'#f2e08a',
+  salmon:'#f58a5f', sushivinegar:'#d8a24a', wasabi:'#7fa84a', riceball:'#fbf6ec',
+  octopus:'#c2626a', takoyakisauce:'#5a3220', katsuobushi:'#d9a98a', patty:'#7a4a2f',
+  lettuce:'#8fc46a', tomato:'#e2483c', bun:'#e8b45c', tomatosauce:'#c9311f',
+  pepperoni:'#c0392b', dough:'#f0dcae', mince:'#8a5a3a', doubanjiang:'#8a2a18',
+  broth:'#b07a3a', starchwater:'#e8eef0'
 };
 function ingColor(id){ return ING_COLOR[id] || '#c9a06a'; }
 
@@ -1187,6 +1302,25 @@ function glyph(id){
   case 'seaweed': return '<g><rect x="-17" y="-12" width="34" height="24" rx="4" fill="#1e3a2a"/><rect x="-17" y="-12" width="34" height="24" rx="4" fill="none" stroke="#2f5a3c" stroke-width="1.6"/><path d="M-12,-7 C-4,-10 6,-6 12,-9" stroke="#3d6f4b" stroke-width="1.4" fill="none" opacity=".8"/><path d="M-12,7 C-4,4 6,8 12,5" stroke="#3d6f4b" stroke-width="1.2" fill="none" opacity=".6"/><rect x="-9" y="-4" width="12" height="9" rx="3" fill="#fbf6ec" opacity=".18"/></g>';
   case 'danmuji': return '<g><rect x="-15" y="-8" width="30" height="15" rx="5" fill="#f2e08a" stroke="#d8c466" stroke-width="1.2"/><rect x="-11" y="-5" width="22" height="4" rx="2" fill="#fdf3b8" opacity=".9"/><circle cx="5" cy="3" r="1.2" fill="#e0cc6a"/></g>';
   case 'ketchup': return '<g><rect x="-7" y="-18" width="14" height="6" rx="2.5" fill="#b32a18"/><path d="M-10,-12 L10,-12 L11,12 C11,15 -11,15 -11,12Z" fill="#d63a2a"/><rect x="-6" y="-3" width="12" height="9" rx="2" fill="#fff" opacity=".85"/><path d="M-3,1 L3,1" stroke="#d63a2a" stroke-width="1.4"/></g>';
+  /* ---------------- world kitchen ---------------- */
+  case 'salmon': return '<g><path d="M-17,-6 C-9,-13 7,-13 16,-5 C18,1 12,8 0,9 C-10,10 -17,4 -17,-6Z" fill="#f58a5f"/><path d="M-11,-6 C-6,-2 2,2 9,4" stroke="#fff3e6" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-13,2 C-7,6 1,8 8,8" stroke="#fff3e6" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M-14,-2 C-8,-7 4,-8 12,-3" stroke="#ffb08a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></g>';
+  case 'sushivinegar': return '<g><rect x="-6" y="-19" width="12" height="6" rx="2.5" fill="#7a5a2a"/><path d="M-9,-13 L9,-13 L10,13 C10,16 -10,16 -10,13Z" fill="#d8a24a"/><rect x="-6" y="-2" width="12" height="9" rx="2" fill="#fdf3dd" opacity=".92"/><path d="M-4,1.5 L4,1.5" stroke="#b07a3a" stroke-width="1.3"/></g>';
+  case 'wasabi': return '<g><path d="M0,-12 C9,-8 13,0 11,7 C9,13 -9,13 -11,7 C-13,0 -9,-8 0,-12Z" fill="#7fa84a"/><path d="M-4,-1 C-1,-6 4,-5 3,0 C2,5 -3,6 -4,1Z" fill="#9cc764" opacity=".8"/></g>';
+  case 'riceball': return '<g><path d="M0,-14 C10,-6 16,2 15,10 C14,14 -14,14 -15,10 C-16,2 -10,-6 0,-14Z" fill="#fbf6ec" stroke="#e6dcc8" stroke-width="1.2"/><rect x="-6" y="1" width="12" height="13" rx="3" fill="#1e3a2a"/><ellipse cx="-4" cy="-3" rx="1.3" ry="1" fill="#efe6d4"/><ellipse cx="3" cy="-1" rx="1.2" ry="1" fill="#efe6d4"/></g>';
+  case 'octopus': return '<g><path d="M-13,-6 C-13,-16 13,-16 13,-6 C13,0 8,4 0,4 C-8,4 -13,0 -13,-6Z" fill="#c2626a"/><g stroke="#c2626a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M-10,2 C-14,8 -12,14 -17,15"/><path d="M-4,4 C-6,10 -3,15 -7,17"/><path d="M4,4 C6,10 3,15 7,17"/><path d="M10,2 C14,8 12,14 17,15"/></g><g fill="#fffaf0"><circle cx="-5" cy="-7" r="2.6"/><circle cx="5" cy="-7" r="2.6"/></g><circle cx="-5" cy="-7" r="1.2" fill="#3a1e12"/><circle cx="5" cy="-7" r="1.2" fill="#3a1e12"/></g>';
+  case 'takoyakisauce': return '<g><rect x="-6" y="-19" width="12" height="6" rx="2.5" fill="#3a2214"/><path d="M-9,-13 L9,-13 L10,13 C10,16 -10,16 -10,13Z" fill="#5a3220"/><rect x="-6" y="-4" width="12" height="10" rx="2" fill="#f6e2c4" opacity=".92"/><circle cx="0" cy="1" r="2.6" fill="#c9311f"/></g>';
+  case 'katsuobushi': return '<g><path d="M-16,2 C-8,-6 2,-8 14,-2" stroke="#d9a98a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-13,9 C-4,2 5,0 15,5" stroke="#c08a6a" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-9,-5 C-4,-10 3,-11 9,-8" stroke="#e8c0a4" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>';
+  case 'patty': return '<g><ellipse cx="0" cy="2" rx="17" ry="11" fill="#7a4a2f"/><ellipse cx="0" cy="-1" rx="15" ry="9" fill="#93583a"/><g stroke="#5e3722" stroke-width="2" stroke-linecap="round"><path d="M-10,-4 L-4,4"/><path d="M0,-6 L6,2"/><path d="M8,-4 L12,2"/></g></g>';
+  case 'lettuce': return '<g><path d="M-16,4 C-18,-8 -6,-14 2,-11 C12,-14 18,-4 14,4 C18,10 8,15 -1,13 C-10,15 -16,11 -16,4Z" fill="#8fc46a"/><path d="M-9,3 C-4,-4 5,-4 10,1" stroke="#6da84a" stroke-width="1.8" fill="none"/><path d="M-6,9 C0,4 7,5 11,8" stroke="#6da84a" stroke-width="1.6" fill="none"/></g>';
+  case 'tomato': return '<g><circle cx="0" cy="2" r="15" fill="#e2483c"/><circle cx="-4" cy="-2" r="4" fill="#f07a66" opacity=".7"/><path d="M0,-12 L0,-6 M-7,-10 C-4,-7 -2,-7 0,-9 M7,-10 C4,-7 2,-7 0,-9" stroke="#4f8f46" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>';
+  case 'bun1': case 'bun2': case 'bun': return '<g><path d="M-17,4 C-17,-10 -9,-15 0,-15 C9,-15 17,-10 17,4Z" fill="#e8b45c"/><path d="M-17,4 L17,4 L17,10 C17,13 -17,13 -17,10Z" fill="#d99f45"/><g fill="#fff6de"><ellipse cx="-7" cy="-4" rx="2" ry="1.4"/><ellipse cx="1" cy="-7" rx="2" ry="1.4"/><ellipse cx="8" cy="-3" rx="1.8" ry="1.3"/></g></g>';
+  case 'tomatosauce': return '<g><rect x="-7" y="-18" width="14" height="6" rx="2.5" fill="#8a2a18"/><path d="M-10,-12 L10,-12 L11,12 C11,15 -11,15 -11,12Z" fill="#c9311f"/><rect x="-6" y="-4" width="12" height="10" rx="2" fill="#fbe6c8" opacity=".92"/><circle cx="0" cy="1" r="2.8" fill="#e2483c"/></g>';
+  case 'pepperoni': return '<g><circle r="15" fill="#c0392b"/><circle r="11" fill="#d9503f"/><g fill="#a32d20"><circle cx="-5" cy="-4" r="2"/><circle cx="4" cy="-3" r="1.8"/><circle cx="-1" cy="5" r="2"/><circle cx="7" cy="5" r="1.6"/></g></g>';
+  case 'dough': return '<g><ellipse cx="0" cy="6" rx="18" ry="8" fill="#dcbb85"/><path d="M-17,4 C-17,-10 -7,-15 1,-14 C11,-13 17,-7 16,3 C15,9 6,12 -3,10 C-12,8 -17,8 -17,4Z" fill="#f0dcae"/><path d="M-8,-4 C-3,-8 5,-7 9,-2" stroke="#e0c58c" stroke-width="1.6" fill="none"/></g>';
+  case 'mince': return '<g fill="#8a5a3a"><circle cx="-8" cy="-4" r="5"/><circle cx="2" cy="-6" r="4.4"/><circle cx="9" cy="0" r="4"/><circle cx="-3" cy="4" r="4.6"/><circle cx="6" cy="8" r="3.6"/><circle cx="-11" cy="6" r="3.2"/></g>';
+  case 'doubanjiang': return '<g><rect x="-7" y="-18" width="14" height="6" rx="2.5" fill="#5a1a10"/><path d="M-10,-12 L10,-12 L11,12 C11,15 -11,15 -11,12Z" fill="#8a2a18"/><rect x="-6" y="-3" width="12" height="9" rx="2" fill="#f6e2c4" opacity=".9"/><path d="M-4,1 L4,1" stroke="#8a2a18" stroke-width="1.4"/><path d="M-4,4 L4,4" stroke="#8a2a18" stroke-width="1"/></g>';
+  case 'broth': return '<g><path d="M-14,-6 L14,-6 L12,11 C12,14 -12,14 -12,11Z" fill="#cfd5da"/><ellipse cx="0" cy="-6" rx="14" ry="4.4" fill="#b07a3a"/><ellipse cx="-4" cy="-6" rx="4" ry="1.6" fill="#e8c08a" opacity=".8"/><path d="M-7,-13 C-9,-17 -4,-19 -6,-22" stroke="#cfd5da" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></g>';
+  case 'starchwater': return '<g><path d="M-10,-14 L10,-14 L9,12 C9,15 -9,15 -9,12Z" fill="#e8eef0" stroke="#c6d2d8" stroke-width="1.2" opacity=".95"/><path d="M-9,-2 L9,-2 L8.5,12 C8.5,15 -8.5,15 -8.5,12Z" fill="#dfe9ec"/><path d="M-6,-9 L6,-9" stroke="#c6d2d8" stroke-width="1.2"/><ellipse cx="-2" cy="4" rx="1.6" ry="1.2" fill="#fff"/><ellipse cx="3" cy="8" rx="1.4" ry="1" fill="#fff"/></g>';
   default: return '<g><circle r="14" fill="#ddd0bb"/></g>';
   }
 }
@@ -1240,6 +1374,91 @@ function dishArt(id){
       +'<g transform="rotate(-8 52 62)"><rect x="30" y="46" width="46" height="24" rx="12" fill="#1e3a2a"/><rect x="30" y="46" width="46" height="7" rx="3.5" fill="#2f5a3c" opacity=".8"/><ellipse cx="76" cy="58" rx="6" ry="12" fill="#fbf6ec"/><ellipse cx="76" cy="58" rx="6" ry="12" fill="none" stroke="#1e3a2a" stroke-width="2.6"/><circle cx="76" cy="53" r="1.6" fill="#ef8a3c"/><circle cx="75" cy="59" r="1.5" fill="#8fc46a"/><circle cx="77" cy="63" r="1.2" fill="#f2e08a"/></g>'
       +'<g transform="translate(34,78) rotate(-12)"><ellipse cx="0" cy="0" rx="12" ry="11" fill="#1e3a2a"/><ellipse cx="0" cy="0" rx="9" ry="8" fill="#fbf6ec"/><circle cx="-3" cy="-2" r="1.8" fill="#ef8a3c"/><circle cx="2" cy="-1" r="1.6" fill="#f2e08a"/><circle cx="-1" cy="3" r="1.5" fill="#8fc46a"/></g>'
       +'<g transform="translate(58,84) rotate(6)"><ellipse cx="0" cy="0" rx="12" ry="11" fill="#1e3a2a"/><ellipse cx="0" cy="0" rx="9" ry="8" fill="#fbf6ec"/><circle cx="-2" cy="-2" r="1.8" fill="#e58f9a"/><circle cx="3" cy="1" r="1.5" fill="#8fc46a"/><circle cx="-1" cy="3" r="1.4" fill="#ef8a3c"/></g></svg>';
+  }
+  if(id==='sushi'){
+    return '<svg viewBox="0 0 120 110"><ellipse cx="60" cy="88" rx="48" ry="11" fill="#b08a5a" opacity=".28"/>'
+      +'<ellipse cx="60" cy="84" rx="47" ry="10" fill="#e6d3b4"/>'
+      +'<path d="M13,84 C13,74 107,74 107,84" stroke="#cdb894" stroke-width="1.6" fill="none" opacity=".6"/>'
+      +'<g transform="translate(40,58) rotate(-5)">'
+        +'<ellipse cx="0" cy="10" rx="25" ry="10" fill="#fbf6ec" stroke="#e6dcc8" stroke-width="1.2"/>'
+        +'<g fill="#efe6d4"><ellipse cx="-10" cy="11" rx="1.8" ry="1.2"/><ellipse cx="2" cy="13" rx="1.6" ry="1"/><ellipse cx="12" cy="10" rx="1.5" ry="1"/></g>'
+        +'<path d="M-26,2 C-24,-10 24,-10 26,2 C26,8 16,11 0,11 C-16,11 -26,8 -26,2Z" fill="#f58a5f"/>'
+        +'<path d="M-26,2 C-24,-4 -18,-7 -8,-7" stroke="#ffb08a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>'
+        +'<g stroke="#fff3e6" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-19,-2 C-10,2 6,4 19,3"/><path d="M-15,-6 C-5,-3 9,-2 17,-4"/></g>'
+      +'</g>'
+      +'<g transform="translate(83,63) rotate(7) scale(.88)">'
+        +'<ellipse cx="0" cy="10" rx="25" ry="10" fill="#fbf6ec" stroke="#e6dcc8" stroke-width="1.2"/>'
+        +'<g fill="#efe6d4"><ellipse cx="-8" cy="12" rx="1.7" ry="1.1"/><ellipse cx="4" cy="11" rx="1.6" ry="1"/></g>'
+        +'<path d="M-26,2 C-24,-10 24,-10 26,2 C26,8 16,11 0,11 C-16,11 -26,8 -26,2Z" fill="#f58a5f"/>'
+        +'<g stroke="#fff3e6" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-18,-2 C-9,2 7,4 19,2"/><path d="M-13,-6 C-3,-3 10,-2 16,-5"/></g>'
+      +'</g>'
+      +'<g transform="translate(60,78)"><ellipse cx="0" cy="0" rx="7" ry="3.4" fill="#7fa84a"/><path d="M-5,0 C-3,-4 3,-4 5,0 C3,2 -3,2 -5,0Z" fill="#9cc764"/></g>'
+      +'</svg>';
+  }
+  if(id==='takoyaki'){
+    return '<svg viewBox="0 0 120 110"><ellipse cx="60" cy="96" rx="44" ry="7" fill="#8a6a44" opacity=".28"/>'
+      +'<path d="M14,54 L106,54 L99,92 C98,96 22,96 21,92Z" fill="#a3703c"/>'
+      +'<path d="M14,54 L106,54 L105,62 C105,66 15,66 15,62Z" fill="#c08a4e"/>'
+      +'<g stroke="#8a5a2c" stroke-width="1.6" opacity=".55"><path d="M28,68 L26,92"/><path d="M46,68 L45,94"/><path d="M74,68 L75,94"/><path d="M92,68 L94,92"/></g>'
+      +'<g>'
+        +'<circle cx="37" cy="61" r="12.5" fill="#e8b06a" stroke="#b97a3a" stroke-width="1.6"/><circle cx="33" cy="57" r="4.2" fill="#f6d3a4" opacity=".8"/>'
+        +'<circle cx="62" cy="58" r="12.5" fill="#d99a55" stroke="#b97a3a" stroke-width="1.6"/><circle cx="58" cy="54" r="4.2" fill="#f0c489" opacity=".8"/>'
+        +'<circle cx="87" cy="61" r="12.5" fill="#e8b06a" stroke="#b97a3a" stroke-width="1.6"/><circle cx="83" cy="57" r="4.2" fill="#f6d3a4" opacity=".8"/>'
+        +'<circle cx="49" cy="80" r="12.5" fill="#d99a55" stroke="#b97a3a" stroke-width="1.6"/><circle cx="45" cy="76" r="4" fill="#f0c489" opacity=".7"/>'
+        +'<circle cx="75" cy="81" r="12.5" fill="#e8b06a" stroke="#b97a3a" stroke-width="1.6"/><circle cx="71" cy="77" r="4" fill="#f6d3a4" opacity=".7"/>'
+      +'</g>'
+      +'<g stroke="#4a2a12" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".92">'
+        +'<path d="M28,52 q9,10 18,0 q9,10 18,0 q9,10 18,0 q9,10 16,0"/>'
+        +'<path d="M34,68 q9,9 18,0 q9,9 18,0 q9,9 16,0"/>'
+      +'</g>'
+      +'<g fill="#e8c0a4"><path d="M40,40 C45,34 53,36 55,42 C48,44 43,43 40,40Z"/><path d="M62,36 C68,31 76,33 78,40 C71,41 64,40 62,36Z"/><path d="M78,44 C84,39 91,41 92,47 C86,48 80,47 78,44Z"/></g>'
+      +'<g fill="#4f8f46"><circle cx="47" cy="47" r="1.7"/><circle cx="70" cy="48" r="1.6"/><circle cx="86" cy="52" r="1.4"/><circle cx="58" cy="86" r="1.5"/></g>'
+      +'<g transform="translate(96,34) rotate(24)"><rect x="-2" y="-18" width="4" height="30" rx="2" fill="#d9b06a"/><path d="M-3,-18 L0,-24 L3,-18Z" fill="#c99350"/></g>'
+      +'</svg>';
+  }
+  if(id==='friedrice'){
+    return '<svg viewBox="0 0 120 110"><ellipse cx="60" cy="94" rx="42" ry="8" fill="#8a6a44" opacity=".25"/>'
+      +'<path d="M22,58 C22,84 36,96 60,96 C84,96 98,84 98,58Z" fill="#3d4650"/><ellipse cx="60" cy="58" rx="38" ry="13" fill="#e9eef2"/>'
+      +'<ellipse cx="60" cy="56" rx="32" ry="11" fill="#f2d47a"/>'
+      +'<g fill="#f7e3a8"><ellipse cx="44" cy="52" rx="4" ry="2.4"/><ellipse cx="58" cy="49" rx="4.2" ry="2.6"/><ellipse cx="72" cy="53" rx="4" ry="2.4"/><ellipse cx="52" cy="60" rx="4" ry="2.4"/><ellipse cx="68" cy="60" rx="4.2" ry="2.6"/><ellipse cx="80" cy="58" rx="3.4" ry="2"/></g>'
+      +'<g><ellipse cx="62" cy="50" rx="9" ry="5" fill="#fffaf0"/><circle cx="62" cy="50" r="3.2" fill="#ffb02e"/>'
+      +'<rect x="38" y="56" width="9" height="2.6" rx="1.3" fill="#7fb85c" transform="rotate(-12 42 57)"/>'
+      +'<rect x="74" y="48" width="8" height="2.4" rx="1.2" fill="#7fb85c" transform="rotate(14 78 49)"/>'
+      +'<rect x="54" y="62" width="10" height="2.4" rx="1.2" fill="#4f8f46"/></g>'
+      +'<path d="M40,62 C50,67 68,66 80,60" stroke="#5a3a24" stroke-width="2" fill="none" opacity=".5"/></svg>';
+  }
+  if(id==='mapo'){
+    return '<svg viewBox="0 0 120 110"><ellipse cx="60" cy="94" rx="40" ry="7" fill="#8a6a44" opacity=".28"/>'
+      +'<path d="M24,56 C24,82 38,96 60,96 C82,96 96,82 96,56Z" fill="#2f333a"/><ellipse cx="60" cy="56" rx="36" ry="12" fill="#cfd5da"/>'
+      +'<ellipse cx="60" cy="57" rx="31" ry="10" fill="#b32a18"/>'
+      +'<g fill="#b32a18"><ellipse cx="40" cy="52" rx="9" ry="4" transform="rotate(-8 40 52)"/><ellipse cx="78" cy="55" rx="9" ry="4" transform="rotate(10 78 55)"/></g>'
+      +'<g fill="#fffaf0"><rect x="44" y="52" width="13" height="9" rx="2"/><rect x="60" y="55" width="13" height="9" rx="2"/><rect x="54" y="64" width="12" height="8" rx="2"/><rect x="72" y="48" width="11" height="8" rx="2"/></g>'
+      +'<g fill="#4f8f46"><rect x="42" y="46" width="10" height="2.6" rx="1.3" transform="rotate(-14 47 47)"/><rect x="74" y="66" width="9" height="2.4" rx="1.2"/></g>'
+      +'<g fill="#7a4a2f"><circle cx="66" cy="48" r="2"/><circle cx="52" cy="47" r="1.8"/><circle cx="84" cy="60" r="1.8"/></g></svg>';
+  }
+  if(id==='pizza'){
+    return '<svg viewBox="0 0 120 110"><ellipse cx="60" cy="94" rx="46" ry="9" fill="#8a6a44" opacity=".22"/>'
+      +'<circle cx="60" cy="60" r="46" fill="#d9a25e"/><circle cx="60" cy="59" r="40" fill="#e8bd7c"/><circle cx="60" cy="59" r="34" fill="#c9311f"/>'
+      +'<circle cx="60" cy="59" r="30" fill="#e2483c" opacity=".55"/>'
+      +'<g fill="#f2c94c"><circle cx="46" cy="48" r="8"/><circle cx="70" cy="50" r="7"/><circle cx="52" cy="70" r="7"/><circle cx="76" cy="68" r="6"/><circle cx="62" cy="60" r="5"/></g>'
+      +'<g fill="#c0392b"><circle cx="44" cy="64" r="6"/><circle cx="68" cy="40" r="5.5"/><circle cx="82" cy="58" r="5.5"/><circle cx="58" cy="76" r="5"/><circle cx="78" cy="80" r="4.4"/><circle cx="36" cy="48" r="4.4"/></g>'
+      +'<g fill="#a32d20" opacity=".8"><circle cx="44" cy="64" r="1.6"/><circle cx="68" cy="40" r="1.4"/><circle cx="82" cy="58" r="1.4"/></g></svg>';
+  }
+  if(id==='burger'){
+    return '<svg viewBox="0 0 120 110"><ellipse cx="60" cy="102" rx="40" ry="6" fill="#8a6a44" opacity=".28"/>'
+      +'<g transform="translate(60,52)">'
+        +'<path d="M-34,40 L34,40 L34,46 C34,53 -34,53 -34,46Z" fill="#e2a44f"/>'
+        +'<path d="M-34,41 C-34,36 34,36 34,41 L34,44 C34,47 -34,47 -34,44Z" fill="#d99a45" opacity=".7"/>'
+        +'<rect x="-35" y="22" width="70" height="13" rx="6.5" fill="#7a4a2f"/>'
+        +'<g stroke="#4a2a18" stroke-width="1.8" stroke-linecap="round" opacity=".55"><path d="M-22,26 L-14,32"/><path d="M-2,25 L6,31"/><path d="M16,26 L24,32"/></g>'
+        +'<path d="M-36,15 L36,15 L36,22 C30,27 26,20 20,24 C14,28 10,21 3,24 C-4,27 -8,21 -14,24 C-20,27 -25,21 -31,24 C-34,25 -36,22 -36,19Z" fill="#f2c94c"/>'
+        +'<g fill="#e2483c"><circle cx="-16" cy="11" r="6"/><circle cx="2" cy="10" r="6"/><circle cx="19" cy="11" r="5.4"/></g>'
+        +'<g fill="#f07a66" opacity=".7"><circle cx="-17" cy="9" r="1.6"/><circle cx="1" cy="8" r="1.6"/><circle cx="18" cy="9" r="1.4"/></g>'
+        +'<path d="M-36,6 q9,-7 18,0 q9,-7 18,0 q9,-7 18,0 q9,-7 18,0 l0,5 q-36,6 -72,0Z" fill="#8fc46a"/>'
+        +'<path d="M-37,2 C-37,-22 -20,-33 0,-33 C20,-33 37,-22 37,2Z" fill="#e8b45c"/>'
+        +'<path d="M-30,-6 C-26,-20 -12,-26 0,-27" stroke="#f6cf8a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>'
+        +'<g fill="#fff6de"><ellipse cx="-14" cy="-14" rx="3.2" ry="2.1"/><ellipse cx="3" cy="-21" rx="3.2" ry="2.1"/><ellipse cx="19" cy="-12" rx="2.8" ry="1.9"/><ellipse cx="-2" cy="-6" rx="2.6" ry="1.8"/><ellipse cx="24" cy="-22" rx="2.4" ry="1.7"/></g>'
+      +'</g></svg>';
   }
   /* ramen */
   return '<svg viewBox="0 0 120 110"><ellipse cx="60" cy="96" rx="36" ry="6" fill="#8a6a44" opacity=".3"/><path d="M26,50 C26,80 40,94 60,94 C80,94 94,80 94,50Z" fill="#d94a2a"/>'
@@ -1361,6 +1580,8 @@ function panGroup(){
   return s;
 }
 function panInner(){
+  if(S.dish && S.dish.id==='pizza') return pizzaInner();
+  if(S.dish && S.dish.id==='takoyaki') return takoyakiInner();
   var s='', L=liquid();
   if((L.oil||0)>0){ s+='<ellipse cx="190" cy="192" rx="'+(34+36*L.oil)+'" ry="'+(7+5*L.oil)+'" fill="#f7d97a" opacity=".8"/>'; s+='<ellipse cx="172" cy="189" rx="16" ry="3" fill="#fff" opacity=".45"/>'; }
   if(has('butter')){
@@ -1386,6 +1607,79 @@ function panInner(){
   if(has('fishcake')){ s+='<g fill="#e8c98f"><path d="M156,190 A12,8 0 0 1 180,190Z"/><path d="M200,196 A11,7 0 0 1 222,196Z"/></g>'; }
   if(has('tteok')){ s+='<g fill="#f8f0e0"><rect x="160" y="188" width="16" height="6" rx="3" transform="rotate(-10 168 191)"/><rect x="180" y="196" width="16" height="6" rx="3" transform="rotate(8 188 199)"/><rect x="202" y="190" width="15" height="6" rx="3"/></g>'; }
   if(has('gochujang')){ s+='<ellipse cx="190" cy="194" rx="46" ry="15" fill="#c9311f" opacity=".55"/>'; }
+  /* world kitchen — wok / pan contents */
+  if((L.water||0)>0 && !has('noodles')){
+    s+='<ellipse cx="190" cy="194" rx="'+(42+40*Math.min(1,L.water))+'" ry="'+(11+8*Math.min(1,L.water))+'" fill="'+(has('doubanjiang')?'#a82518':'#b07a3a')+'" opacity=".85"/>';
+    s+='<ellipse cx="168" cy="190" rx="16" ry="3" fill="#fff" opacity=".22"/>';
+  }
+  if(has('mince')){ s+='<g fill="#7a4a2f"><circle cx="168" cy="190" r="4"/><circle cx="181" cy="196" r="3.6"/><circle cx="196" cy="188" r="4.2"/><circle cx="210" cy="196" r="3.4"/><circle cx="222" cy="190" r="3"/></g>'; }
+  if(has('doubanjiang')){ s+='<ellipse cx="190" cy="196" rx="30" ry="9" fill="#8a2a18" opacity=".55"/>'; }
+  if(has('broth')){ s+='<ellipse cx="190" cy="193" rx="38" ry="11" fill="#b07a3a" opacity=".55"/>'; }
+  if(has('tofu')){ s+='<g fill="#fffaf0" stroke="#e8dcc2" stroke-width="1"><rect x="164" y="188" width="13" height="9" rx="2"/><rect x="180" y="192" width="13" height="9" rx="2"/><rect x="198" y="186" width="13" height="9" rx="2"/><rect x="212" y="194" width="12" height="8" rx="2"/></g>'; }
+  if(has('starchwater')){ s+='<g fill="none" stroke="#ffd9b8" stroke-width="2" opacity=".55"><ellipse cx="190" cy="194" rx="24" ry="7"/><ellipse cx="176" cy="190" rx="10" ry="3"/></g>'; }
+  if(has('rice')){
+    s+='<ellipse cx="190" cy="193" rx="46" ry="15" fill="#f7e3a8"/><ellipse cx="190" cy="190" rx="40" ry="11" fill="#fdf1cd"/>';
+    s+='<g fill="#fff" opacity=".85"><circle cx="170" cy="190" r="1.8"/><circle cx="182" cy="186" r="1.6"/><circle cx="196" cy="192" r="1.8"/><circle cx="208" cy="187" r="1.6"/><circle cx="218" cy="193" r="1.5"/></g>';
+  }
+  if(has('soy')){ s+='<path d="M150,200 C170,208 210,208 232,198" stroke="#5a3a24" stroke-width="3" fill="none" opacity=".65" stroke-linecap="round"/>'; }
+  if(has('patty')){
+    s+='<g><ellipse cx="190" cy="194" rx="36" ry="15" fill="#5e3722"/><ellipse cx="190" cy="191" rx="33" ry="12" fill="#7a4a2f"/>';
+    s+='<g stroke="#4a2a18" stroke-width="2" stroke-linecap="round"><path d="M172,187 L184,196"/><path d="M186,184 L198,193"/><path d="M200,186 L210,194"/></g></g>';
+  }
+  if(has('tomato')||has('lettuce')){ }
+  return s;
+}
+
+/* ---------------- takoyaki pan ---------------- */
+function takoyakiInner(){
+  var s='<ellipse cx="190" cy="192" rx="92" ry="28" fill="#3a3d43"/>';
+  var p=Math.min(1,(S.contents.indexOf('batter')>=0?0.55:0)+(S.contents.indexOf('octopus')>=0?0.45:0));
+  if(p>0.2){
+    var r=40+40*p;
+    s+='<ellipse cx="190" cy="192" rx="'+r+'" ry="'+(r*0.34)+'" fill="#f6d15e"/>';
+    s+='<ellipse cx="176" cy="188" rx="12" ry="3" fill="#fff" opacity=".35"/>';
+  }
+  if(has('octopus')||has('leek')){
+    var balls=[[158,190],[190,186],[222,190],[174,204],[206,203]];
+    for(var i=0;i<balls.length;i++){
+      var b=balls[i], flip=S.flipped?1:-1;
+      s+='<circle cx="'+b[0]+'" cy="'+b[1]+'" r="13" fill="'+(i%2?'#d99a55':'#c98a4a')+'"/>';
+      s+='<circle cx="'+(b[0]-3*flip)+'" cy="'+(b[1]-4)+'" r="6" fill="#e8b06a" opacity=".7"/>';
+      if(has('octopus')) s+='<circle cx="'+(b[0]-2)+'" cy="'+(b[1]+2)+'" r="2.4" fill="#c2626a"/>';
+    }
+  }
+  if(has('takoyakisauce')){
+    s+='<g stroke="#5a3220" stroke-width="3" fill="none" stroke-linecap="round" opacity=".95"><path d="M150,180 C170,172 200,178 230,172"/><path d="M152,196 C174,190 202,196 228,190"/></g>';
+  }
+  if(has('katsuobushi')){
+    s+='<g fill="#d9a98a"><path d="M164,172 C170,166 180,168 184,174 C177,176 168,176 164,172Z"/><path d="M196,170 C202,164 212,166 215,173 C208,174 199,173 196,170Z"/><path d="M176,210 C182,204 192,206 195,212 C188,214 179,213 176,210Z"/></g>';
+  }
+  if(S.simmer) s+='<g fill="#fff" opacity=".8"><circle class="bub" cx="170" cy="182" r="2"/><circle class="bub" cx="206" cy="180" r="2.2" style="animation-delay:.4s"/></g>';
+  return s;
+}
+
+/* ---------------- pizza pan ---------------- */
+function pizzaInner(){
+  var spread=Math.max(0,S.spread||0);
+  if(S.contents.indexOf('dough')>=0 && spread<0.05) spread=1;
+  var r=20+64*spread;
+  var s='<ellipse cx="190" cy="194" rx="'+(r+8)+'" ry="'+((r+8)*0.34)+'" fill="#3a2a1e" opacity=".25"/>';
+  s+='<ellipse cx="190" cy="192" rx="'+r+'" ry="'+(r*0.34)+'" fill="#d9a25e"/>';
+  s+='<ellipse cx="190" cy="191" rx="'+(r-5)+'" ry="'+((r-5)*0.34)+'" fill="#e8bd7c"/>';
+  if(has('tomatosauce')||has('cheese')||has('pepperoni')){
+    s+='<ellipse cx="190" cy="191" rx="'+(r-9)+'" ry="'+((r-9)*0.34)+'" fill="#c9311f"/>';
+    s+='<ellipse cx="182" cy="188" rx="'+(r*0.34)+'" ry="'+(r*0.10)+'" fill="#e2483c" opacity=".6"/>';
+  }
+  if(has('cheese')){
+    s+='<g fill="#f2c94c"><ellipse cx="172" cy="190" rx="11" ry="4.4"/><ellipse cx="192" cy="186" rx="12" ry="4.6"/><ellipse cx="210" cy="191" rx="10" ry="4"/><ellipse cx="184" cy="198" rx="10" ry="4"/><ellipse cx="202" cy="199" rx="9" ry="3.6"/></g>';
+  }
+  if(has('pepperoni')){
+    var pts=[[168,186],[190,182],[212,188],[178,198],[200,199]];
+    for(var i=0;i<pts.length;i++){
+      s+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="6" fill="#c0392b"/><circle cx="'+(pts[i][0]-2)+'" cy="'+(pts[i][1]-1)+'" r="1.4" fill="#a32d20"/>';
+    }
+  }
+  if(S.simmer) s+='<g fill="#fff" opacity=".7"><circle class="bub" cx="176" cy="188" r="1.8"/><circle class="bub" cx="204" cy="190" r="1.6" style="animation-delay:.5s"/></g>';
   return s;
 }
 
@@ -1409,6 +1703,12 @@ function bowlInner(){
     s+='<ellipse cx="190" cy="236" rx="70" ry="18" fill="#fbf6ec"/>';
     s+='<ellipse cx="190" cy="232" rx="60" ry="13" fill="#fffdf7"/>';
     s+='<g fill="#fff" opacity=".9"><circle cx="168" cy="230" r="2"/><circle cx="182" cy="226" r="1.6"/><circle cx="200" cy="231" r="1.8"/><circle cx="214" cy="227" r="1.6"/><circle cx="190" cy="236" r="1.4"/></g>';
+  }
+  if(has('sushivinegar')){
+    s+='<ellipse cx="190" cy="236" rx="72" ry="19" fill="#fbf6ec"/>';
+    s+='<ellipse cx="190" cy="231" rx="62" ry="14" fill="#fffdf7"/>';
+    s+='<ellipse cx="174" cy="228" rx="20" ry="4" fill="#ffe9b8" opacity=".55"/>';
+    s+='<g fill="#fff" opacity=".9"><circle cx="168" cy="230" r="1.8"/><circle cx="182" cy="226" r="1.6"/><circle cx="200" cy="231" r="1.8"/><circle cx="214" cy="227" r="1.6"/></g>';
   }
   if(batter){
     var b=has('batter')?'#f7d964':'#f2c95a';
@@ -1441,6 +1741,8 @@ function plateGroup(){
   s+='<ellipse cx="190" cy="288" rx="104" ry="19" fill="#fbf6ea"/>';
   s+='<ellipse cx="190" cy="284" rx="88" ry="14" fill="#f2ebdc"/>';
   var order=S.layers||[], baseY=280, gap=9;
+  if(S.dish && S.dish.id==='burger') gap=14;
+  if(S.dish && S.dish.id==='sushi') gap=15;
   for(var i=0;i<S.layerIdx;i++){ s+='<g>'+layerSVG(order[i], baseY-i*gap)+'</g>'; }
   if(S.layerIdx<order.length){
     var ny=baseY-S.layerIdx*gap;
@@ -1471,6 +1773,31 @@ function layerSVG(id,y){
     o+='<g><rect x="136" y="'+(y-3)+'" width="16" height="3" rx="1.5" fill="#cfe6a8"/><rect x="168" y="'+(y+1)+'" width="14" height="2.6" rx="1.3" fill="#ef8a3c"/><rect x="196" y="'+(y-2)+'" width="18" height="3" rx="1.5" fill="#cfe6a8"/></g>';
   } else if(id==='ketchup'){
     o+='<path d="M136,'+(y-2)+' q13,6 26,0 q13,6 26,0 q13,6 26,0 q13,6 26,0" stroke="#d63a2a" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+  } else if(id==='riceball'){
+    o+='<ellipse cx="190" cy="'+y+'" rx="46" ry="16" fill="#fbf6ec" stroke="#e6dcc8" stroke-width="1.4"/>';
+    o+='<ellipse cx="190" cy="'+(y-3)+'" rx="40" ry="11" fill="#fffdf7"/>';
+    o+='<g fill="#efe6d4"><circle cx="172" cy="'+(y-1)+'" r="1.6"/><circle cx="186" cy="'+(y-4)+'" r="1.4"/><circle cx="204" cy="'+(y-2)+'" r="1.6"/><circle cx="216" cy="'+(y+2)+'" r="1.3"/></g>';
+  } else if(id==='wasabi'){
+    o+='<path d="M190,'+(y-9)+' C198,'+(y-5)+' 204,'+(y+1)+' 202,'+(y+5)+' C200,'+(y+8)+' 180,'+(y+8)+' 178,'+(y+5)+' C176,'+(y+1)+' 182,'+(y-5)+' 190,'+(y-9)+'Z" fill="#7fa84a"/>';
+    o+='<ellipse cx="188" cy="'+(y+1)+'" rx="4" ry="2.4" fill="#9cc764" opacity=".8"/>';
+  } else if(id==='salmon'){
+    o+='<path d="M132,'+(y-2)+' C150,'+(y-13)+' 232,'+(y-13)+' 250,'+(y-2)+' C252,'+(y+5)+' 244,'+(y+9)+' 190,'+(y+9)+' C136,'+(y+9)+' 130,'+(y+5)+' 132,'+(y-2)+'Z" fill="#f58a5f"/>';
+    o+='<g stroke="#fff3e6" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M142,'+(y-3)+' C160,'+(y+2)+' 200,'+(y+4)+' 238,'+(y+1)+'"/><path d="M148,'+(y-8)+' C170,'+(y-4)+' 210,'+(y-3)+' 236,'+(y-6)+'"/></g>';
+  } else if(id==='patty'){
+    o+='<rect x="128" y="'+(y-7)+'" width="124" height="16" rx="7" fill="#7a4a2f"/>';
+    o+='<g stroke="#4a2a18" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M146,'+(y-3)+' L158,'+(y+4)+'"/><path d="M176,'+(y-5)+' L188,'+(y+2)+'"/><path d="M206,'+(y-3)+' L218,'+(y+4)+'"/></g>';
+  } else if(id==='lettuce'){
+    o+='<path d="M126,'+(y+2)+' q10,-9 20,0 q10,-9 20,0 q10,-9 20,0 q10,-9 20,0 q10,-9 20,0 q10,-9 20,0 l0,5 q-64,7 -130,0Z" fill="#8fc46a"/>';
+  } else if(id==='tomato'){
+    o+='<g fill="#e2483c"><circle cx="156" cy="'+(y+1)+'" r="9"/><circle cx="184" cy="'+(y+1)+'" r="9"/><circle cx="212" cy="'+(y+1)+'" r="9"/></g>';
+    o+='<g fill="#f07a66" opacity=".7"><circle cx="153" cy="'+(y-2)+'" r="2.6"/><circle cx="181" cy="'+(y-2)+'" r="2.6"/><circle cx="209" cy="'+(y-2)+'" r="2.6"/></g>';
+  } else if(id==='bun1'){
+    o+='<path d="M124,'+(y+6)+' C124,'+(y-16)+' 150,'+(y-24)+' 190,'+(y-24)+' C230,'+(y-24)+' 256,'+(y-16)+' 256,'+(y+6)+'Z" fill="#e8b45c"/>';
+    o+='<g fill="#fff6de"><ellipse cx="166" cy="'+(y-10)+'" rx="3" ry="2"/><ellipse cx="190" cy="'+(y-16)+'" rx="3.2" ry="2.1"/><ellipse cx="212" cy="'+(y-8)+'" rx="3" ry="2"/></g>';
+  } else if(id==='bun2'){
+    o+='<path d="M124,'+(y-10)+' L256,'+(y-10)+' L256,'+(y+4)+' C256,'+(y+12)+' 124,'+(y+12)+' 124,'+(y+4)+'Z" fill="#e2a44f"/>';
+  } else if(id==='patty2'){
+    o+='<rect x="132" y="'+(y-6)+'" width="116" height="14" rx="7" fill="#7a4a2f"/>';
   }
   return o;
 }
@@ -1665,13 +1992,15 @@ function sceneSVG(){
   return s;
 }
 /* =========================================================
-   RECIPES — 7 Korean favourites, one hyper-intuitive flow
+   RECIPES — 13 dishes from four kitchens (Korean / Japanese /
+   Chinese / Western), one hyper-intuitive flow
    step types: chop · spread · crack · add · pour · stir · heat
                · timer · assemble · roll · slice · taste
+   cuisine: 'ko' | 'ja' | 'cn' | 'we'
    ========================================================= */
 var RECIPES = [
 {
-  id:'kimchi', ico:'🍲', time:9, diff:'spicy', main:'pot',
+  id:'kimchi', ico:'🍲', time:9, diff:'spicy', main:'pot', cuisine:'ko',
   name:{en:'Kimchi Stew', ko:'김치찌개', ja:'キムチチゲ', es:'Estofado de kimchi'},
   sub:{en:'Bubbling, spicy, deep', ko:'보글보글 매콤 깊은 맛', ja:'ぐつぐつ辛うま', es:'Burbujeante y picante'},
   steps:[
@@ -1689,7 +2018,7 @@ var RECIPES = [
   ]
 },
 {
-  id:'tteokbokki', ico:'🌶️', time:8, diff:'spicy', main:'pot',
+  id:'tteokbokki', ico:'🌶️', time:8, diff:'spicy', main:'pot', cuisine:'ko',
   name:{en:'Tteokbokki', ko:'떡볶이', ja:'トッポッキ', es:'Tteokbokki'},
   sub:{en:'Chewy, sweet & fiery', ko:'쫄깃 달콤 매콤', ja:'もちもち甘辛', es:'Masticable, dulce y picante'},
   steps:[
@@ -1706,7 +2035,7 @@ var RECIPES = [
   ]
 },
 {
-  id:'bibimbap', ico:'🥬', time:10, diff:'medium', main:'pan',
+  id:'bibimbap', ico:'🥬', time:10, diff:'medium', main:'pan', cuisine:'ko',
   name:{en:'Bibimbap', ko:'비빔밥', ja:'ビビンバ', es:'Bibimbap'},
   sub:{en:'Colourful, nutty, mix it all', ko:'알록달록 쓱쓱 비비기', ja:'彩りをよく混ぜて', es:'Colorido, mézclalo todo'},
   steps:[
@@ -1725,7 +2054,7 @@ var RECIPES = [
   ]
 },
 {
-  id:'bulgogi', ico:'🥩', time:10, diff:'medium', main:'pan',
+  id:'bulgogi', ico:'🥩', time:10, diff:'medium', main:'pan', cuisine:'ko',
   name:{en:'Bulgogi', ko:'불고기', ja:'プルコギ', es:'Bulgogi'},
   sub:{en:'Sweet soy beef, sizzling', ko:'달콤 간장 소고기', ja:'甘辛い牛肉焼き', es:'Ternera dulce a la soja'},
   steps:[
@@ -1744,7 +2073,7 @@ var RECIPES = [
   ]
 },
 {
-  id:'kimbap', ico:'🍙', time:11, diff:'medium', main:'mat',
+  id:'kimbap', ico:'🍙', time:11, diff:'medium', main:'mat', cuisine:'ko',
   name:{en:'Kimbap', ko:'김밥', ja:'キンパ', es:'Kimbap'},
   sub:{en:'Roll it like a pro', ko:'손맛으로 돌돌 말기', ja:'手でくるくる巻く', es:'Enróllalo como un pro'},
   steps:[
@@ -1757,7 +2086,7 @@ var RECIPES = [
   ]
 },
 {
-  id:'ramen', ico:'🍜', time:6, diff:'easy', main:'pot',
+  id:'ramen', ico:'🍜', time:6, diff:'easy', main:'pot', cuisine:'ko',
   name:{en:'Cheese Ramen', ko:'치즈 라면', ja:'チーズラーメン', es:'Ramen con queso'},
   sub:{en:'Late-night saviour', ko:'야식의 정석', ja:'夜食の定番', es:'Salvación de medianoche'},
   steps:[
@@ -1773,7 +2102,7 @@ var RECIPES = [
   ]
 },
 {
-  id:'toast', ico:'🍞', time:8, diff:'easy', main:'pan',
+  id:'toast', ico:'🍞', time:8, diff:'easy', main:'pan', cuisine:'ko',
   name:{en:'Street Toast', ko:'길거리 토스트', ja:'屋台トースト', es:'Tostada callejera'},
   sub:{en:'Sweet, savoury, crispy', ko:'달짝지근 바삭', ja:'甘じょっぱサクサク', es:'Dulce, salado y crujiente'},
   steps:[
@@ -1789,6 +2118,132 @@ var RECIPES = [
     {t:'add', items:['bread'], vessel:'pan'},
     {t:'timer', dur:5, action:'flip', win:[0.55,0.78], vessel:'pan'},
     {t:'assemble', layers:['bread1','omelet','ham','cheese','sugar','ketchup','bread2'], vessel:'plate'},
+    {t:'taste'}
+  ]
+},
+/* ---------------- 🇯🇵 Japanese ---------------- */
+{
+  id:'sushi', ico:'🍣', time:8, diff:'medium', main:'bowl', cuisine:'ja',
+  name:{en:'Salmon Sushi', ko:'연어 초밥', ja:'サーモン寿司', es:'Sushi de salmón'},
+  sub:{en:'Vinegared rice, one perfect bite', ko:'새콤한 밥 위에 연어 한 점', ja:'酢飯にサーモンをのせて', es:'Arroz avinagrado, un bocado perfecto'},
+  steps:[
+    {t:'add', items:['rice'], vessel:'bowl',
+      title:{en:'Spoon in the warm rice', ko:'따뜻한 밥 담기', ja:'温かいご飯をよそう', es:'Pon el arroz caliente'}},
+    {t:'pour', items:[{id:'sushivinegar', zone:[46,62], qty:'2 tbsp'}], vessel:'bowl',
+      title:{en:'Pour the sushi vinegar', ko:'단촛물 붓기', ja:'すし酢を注ぐ', es:'Vierte el vinagre de sushi'}},
+    {t:'stir', n:2, vessel:'bowl',
+      title:{en:'Fold the vinegar through', ko:'밥에 고루 섞기', ja:'ご飯に混ぜ込む', es:'Mezcla bien el vinagre'}},
+    {t:'assemble', layers:['riceball','wasabi','salmon'], vessel:'plate',
+      title:{en:'Shape a bite, dab wasabi, lay the salmon', ko:'한입 크기로 쥐고, 와사비 톡, 연어 올리기', ja:'ひと口に握り、わさびをのせ、サーモンを', es:'Forma el bocado, wasabi y salmón'}},
+    {t:'taste'}
+  ]
+},
+{
+  id:'takoyaki', ico:'🐙', time:9, diff:'medium', main:'pan', cuisine:'ja',
+  name:{en:'Takoyaki', ko:'타코야끼', ja:'たこ焼き', es:'Takoyaki'},
+  sub:{en:'Crisp outside, molten inside', ko:'겉바속촉 동그란 한입', ja:'外はカリッ、中はとろり', es:'Crujiente por fuera, cremoso por dentro'},
+  steps:[
+    {t:'chop', items:['octopus','leek'], cuts:2,
+      title:{en:'Chop the octopus and the leek', ko:'문어 · 대파 썰기', ja:'たことねぎを切る', es:'Corta el pulpo y la cebolleta'}},
+    {t:'pour', items:[{id:'batter', zone:[50,68], qty:'all'}], vessel:'pan',
+      title:{en:'Pour the batter into the pan', ko:'반죽 붓기', ja:'生地を流し入れる', es:'Vierte la masa en la sartén'}},
+    {t:'add', items:['octopus','leek'], vessel:'pan',
+      title:{en:'Drop in the octopus and leek', ko:'문어 · 파 올리기', ja:'たことねぎを入れる', es:'Añade pulpo y cebolleta'}},
+    {t:'timer', dur:5, action:'flip', win:[0.5,0.75], vessel:'pan',
+      title:{en:'Roll and flip the balls', ko:'톡톡 굴려 뒤집기', ja:'コロコロ返す', es:'Gíralas y dales la vuelta'}},
+    {t:'pour', items:[{id:'takoyakisauce', zone:[40,56], qty:'2 tbsp'}], vessel:'pan',
+      title:{en:'Drizzle the takoyaki sauce', ko:'타코야키 소스 바르기', ja:'たこ焼きソースをかける', es:'Rocía la salsa takoyaki'}},
+    {t:'add', items:['katsuobushi'], vessel:'pan',
+      title:{en:'Top with dancing bonito flakes', ko:'가쓰오부시 올리기', ja:'かつお節をのせる', es:'Corona con katsuobushi'}},
+    {t:'taste'}
+  ]
+},
+/* ---------------- 🇨🇳 Chinese ---------------- */
+{
+  id:'friedrice', ico:'🍚', time:9, diff:'medium', main:'pan', cuisine:'cn',
+  name:{en:'Egg Fried Rice', ko:'계란 볶음밥', ja:'卵チャーハン', es:'Arroz frito con huevo'},
+  sub:{en:'Wok-tossed, smoky, every grain apart', ko:'고슬고슬 웍 불맛', ja:'パラパラの炒飯', es:'Al wok, suelto y sabroso'},
+  steps:[
+    {t:'chop', items:['leek'], cuts:2,
+      title:{en:'Chop the green onion', ko:'대파 썰기', ja:'ねぎを刻む', es:'Corta la cebolleta'}},
+    {t:'heat', correct:2, vessel:'pan'},
+    {t:'pour', items:[{id:'oil', zone:[30,44], qty:'1 tbsp'}], vessel:'pan',
+      title:{en:'Pour the oil into the wok', ko:'웍에 기름 붓기', ja:'中華鍋に油を注ぐ', es:'Vierte el aceite en el wok'}},
+    {t:'add', items:['leek'], vessel:'pan',
+      title:{en:'Fry the green onion for aroma', ko:'파기름 내기', ja:'ねぎ油を作る', es:'Sofríe la cebolleta'}},
+    {t:'stir', n:2, vessel:'pan'},
+    {t:'crack', items:['egg'], vessel:'pan'},
+    {t:'stir', n:2, vessel:'pan',
+      title:{en:'Scramble the egg', ko:'달걀 풀어 볶기', ja:'卵を炒りほぐす', es:'Revuelve el huevo'}},
+    {t:'add', items:['rice'], vessel:'pan',
+      title:{en:'Add the cold rice', ko:'밥 넣기', ja:'ご飯を入れる', es:'Añade el arroz'}},
+    {t:'stir', n:3, vessel:'pan',
+      title:{en:'Toss the wok so it smokes', ko:'웍 뒤집기', ja:'中華鍋を振る', es:'Saltea con el wok'}},
+    {t:'pour', items:[{id:'soy', zone:[70,86], qty:'1 tbsp'}], vessel:'pan',
+      title:{en:'Slip the soy down the hot edge', ko:'간장 가장자리 붓기', ja:'醤油を鍋肌から回し入れる', es:'Vierte la soja por el borde'}},
+    {t:'taste'}
+  ]
+},
+{
+  id:'mapo', ico:'🌶️', time:10, diff:'spicy', main:'pan', cuisine:'cn',
+  name:{en:'Mapo Tofu', ko:'마파두부', ja:'麻婆豆腐', es:'Mapo tofu'},
+  sub:{en:'Silky tofu in a fiery bean sauce', ko:'부드러운 두부에 얼얼한 고기 소스', ja:'豆腐とひき肉の麻辣あん', es:'Tofu sedoso en salsa picante'},
+  steps:[
+    {t:'chop', items:['leek'], cuts:2,
+      title:{en:'Chop the green onion', ko:'대파 썰기', ja:'ねぎを刻む', es:'Corta la cebolleta'}},
+    {t:'heat', correct:2, vessel:'pan'},
+    {t:'pour', items:[{id:'oil', zone:[30,44], qty:'1 tbsp'}], vessel:'pan',
+      title:{en:'Pour the oil', ko:'기름 붓기', ja:'油を注ぐ', es:'Vierte el aceite'}},
+    {t:'add', items:['mince','doubanjiang'], vessel:'pan',
+      title:{en:'Fry the mince with bean paste', ko:'다진 고기 · 두반장 볶기', ja:'ひき肉と豆板醤を炒める', es:'Sofríe la carne con doubanjiang'}},
+    {t:'stir', n:3, vessel:'pan'},
+    {t:'pour', items:[{id:'broth', zone:[52,70], qty:'1 cup'}], vessel:'pan',
+      title:{en:'Pour in the stock', ko:'육수 붓기', ja:'だし汁を注ぐ', es:'Vierte el caldo'}},
+    {t:'add', items:['tofu'], vessel:'pan',
+      title:{en:'Slide in the tofu', ko:'두부 넣기', ja:'豆腐を入れる', es:'Añade el tofu'}},
+    {t:'pour', items:[{id:'starchwater', zone:[40,56], qty:'2 tbsp'}], vessel:'pan',
+      title:{en:'Thicken with starch water', ko:'전분물 붓고 끓이기', ja:'水溶き片栗粉でとろみをつける', es:'Espesa con agua de maicena'}},
+    {t:'timer', dur:5, action:'take', win:[0.55,0.8], vessel:'pan'},
+    {t:'taste'}
+  ]
+},
+/* ---------------- 🇮🇹🇺🇸 Western ---------------- */
+{
+  id:'pizza', ico:'🍕', time:10, diff:'medium', main:'pan', cuisine:'we',
+  name:{en:'Pepperoni Pizza', ko:'페퍼로니 피자', ja:'ペパロニピザ', es:'Pizza de pepperoni'},
+  sub:{en:'Stretch, sauce, cheese, pepperoni', ko:'도우 펴고 치즈 듬뿍', ja:'伸ばして焼く本格ピザ', es:'Estira, salsa, queso y pepperoni'},
+  steps:[
+    {t:'spread', items:['dough'], need:3, vessel:'pan',
+      title:{en:'Stretch the dough out wide', ko:'도우 넓게 펴기', ja:'生地を広げる', es:'Estira la masa'}},
+    {t:'pour', items:[{id:'tomatosauce', zone:[52,70], qty:'4 tbsp'}], vessel:'pan',
+      title:{en:'Spread the tomato sauce', ko:'토마토소스 펴 바르기', ja:'トマトソースを塗る', es:'Extiende la salsa de tomate'}},
+    {t:'add', items:['cheese'], vessel:'pan',
+      title:{en:'Cover it with mozzarella', ko:'치즈 올리기', ja:'チーズをのせる', es:'Cubre con mozzarella'}},
+    {t:'add', items:['pepperoni'], vessel:'pan',
+      title:{en:'Dot with pepperoni', ko:'페퍼로니 올리기', ja:'ペパロニをのせる', es:'Reparte el pepperoni'}},
+    {t:'heat', correct:2, vessel:'pan',
+      title:{en:'Heat the oven high', ko:'오븐 예열하기', ja:'オーブンを高温に', es:'Calienta el horno'}},
+    {t:'timer', dur:6, action:'take', win:[0.55,0.82], vessel:'pan',
+      title:{en:'Bake it until the cheese bubbles', ko:'오븐에 굽기', ja:'オーブンで焼く', es:'Hornea la pizza'}},
+    {t:'taste'}
+  ]
+},
+{
+  id:'burger', ico:'🍔', time:10, diff:'medium', main:'pan', cuisine:'we',
+  name:{en:'Cheeseburger', ko:'수제 치즈버거', ja:'チズバーガー', es:'Hamburguesa con queso'},
+  sub:{en:'Smashed patty, melted cheese, stacked', ko:'육즙 가득 수제 버거', ja:'ジューシーな手作りバーガー', es:'Carne jugosa y queso fundido'},
+  steps:[
+    {t:'chop', items:['lettuce','tomato'], cuts:2,
+      title:{en:'Slice the lettuce and tomato', ko:'양상추 · 토마토 썰기', ja:'レタスとトマトを切る', es:'Corta la lechuga y el tomate'}},
+    {t:'heat', correct:1, vessel:'pan'},
+    {t:'add', items:['patty'], vessel:'pan',
+      title:{en:'Lay the patty in the hot pan', ko:'패티 올리기', ja:'パティを焼く', es:'Pon la carne en la sartén'}},
+    {t:'timer', dur:5, action:'flip', win:[0.5,0.75], vessel:'pan',
+      title:{en:'Flip the patty', ko:'패티 뒤집기', ja:'パティを返す', es:'Dale la vuelta a la carne'}},
+    {t:'add', items:['cheese'], vessel:'pan',
+      title:{en:'Melt the cheese over it', ko:'치즈 올리기', ja:'チーズをのせて溶かす', es:'Funde el queso encima'}},
+    {t:'assemble', layers:['bun1','patty','lettuce','tomato','ketchup','bun2'], vessel:'plate',
+      title:{en:'Build it: bun, patty, salad, ketchup, bun', ko:'번 · 패티 · 양상추 · 토마토 · 케첩 조립', ja:'バンズ・パティ・野菜・ケチャップを重ねる', es:'Monta: pan, carne, lechuga, tomate, kétchup, pan'}},
     {t:'taste'}
   ]
 }
@@ -1812,7 +2267,7 @@ var S = {
   timer:{t:0, dur:0, running:false},
   simmer:false, flipped:false, toasted:false,
   pour:{active:false, id:null, val:0, zone:[0,0], t0:0},
-  sfx:true, voice:true, guide:true,
+  sfx:true, voice:true, guide:true, tab:'all',
   reactUntil:0, lastAct:0
 };
 
@@ -1828,10 +2283,13 @@ if(!S.lang){
   S.lang = LANGS.indexOf(pre) >= 0 ? pre : 'en';
 }
 if(LANGS.indexOf(S.lang)<0) S.lang='en';
-/* one switch controls every sound: tap sounds and the spoken steps */
+/* one master switch controls every sound; a second switch silences only the
+   spoken step instructions (handy on the subway) and keeps the sizzles */
 S.muted = LS.get('kchef.v3.muted', false);
 S.sfx = !S.muted;
-S.voice = !S.muted;
+S.voice = LS.get('kchef.v3.voice', true);
+S.tab = LS.get('kchef.v3.tab', 'all');
+if(S.tab!=='all' && S.tab!=='ko' && S.tab!=='ja' && S.tab!=='cn' && S.tab!=='we') S.tab='all';
 
 var REM = LS.get('kchef.v3.remind', {on:true, slots:[{h:12,m:0,k:'lunch'},{h:18,m:30,k:'dinner'}]});
 var COOKED = LS.get('kchef.v3.cooked', {});
@@ -1923,7 +2381,7 @@ function pickVoice(lang){
   try{
     if(!('speechSynthesis' in window)) return null;
     var want = SPEECH_LANG[lang] || 'en-US';
-    var vs = speechSynthesis.getVoices() || [];
+    var vs = (VOICES && VOICES.length ? VOICES : speechSynthesis.getVoices()) || [];
     var i, l;
     for(i=0;i<vs.length;i++){ l=(vs[i].lang||'').replace('_','-').toLowerCase(); if(l===want.toLowerCase()) return vs[i]; }
     var pre = want.slice(0,2).toLowerCase();
@@ -1931,15 +2389,55 @@ function pickVoice(lang){
   }catch(e){}
   return null;
 }
+/* Android Chrome silently drops an utterance queued in the same tick as
+   cancel(), and voices load late on first visit — so keep the list fresh,
+   cancel, wait a beat, then speak (with one retry). */
+var VOICES=[];
+function loadVoices(){ try{ VOICES = (speechSynthesis.getVoices()||[]).slice(); }catch(e){ VOICES=[]; } }
+if(typeof window!=='undefined' && 'speechSynthesis' in window){
+  loadVoices();
+  try{ speechSynthesis.addEventListener('voiceschanged', loadVoices); }
+  catch(e){ try{ speechSynthesis.onvoiceschanged=loadVoices; }catch(e2){} }
+}
+var speakT=null, speakRetryT=null;
+function cancelSpeech(){
+  clearTimeout(speakT); clearTimeout(speakRetryT); speakT=null; speakRetryT=null;
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+}
 function speak(text){
   if(!S.voice || S.muted || !('speechSynthesis' in window)) return;
   var say = cleanForSpeech(text);
   if(!say) return;
+  var lang = SPEECH_LANG[S.lang] || 'en-US';
+  cancelSpeech();
+  speakT=setTimeout(function(){
+    var ok=utter(say, lang);
+    /* if the engine swallowed it (no voice list yet / still busy), try once more */
+    speakRetryT=setTimeout(function(){
+      if(ok && !speechSynthesis.speaking && !speechSynthesis.pending) utter(say, lang);
+    }, 420);
+  }, 70);
+}
+function utter(say, lang){
   try{
-    speechSynthesis.cancel();
+    if(!S.voice || S.muted) return false;
+    loadVoices();
     var u=new SpeechSynthesisUtterance(say);
-    u.lang=SPEECH_LANG[S.lang]; u.rate=1.0; u.pitch=1.05;
+    u.lang=lang; u.rate=1.0; u.pitch=1.05;
     var v=pickVoice(S.lang); if(v) u.voice=v;
+    window.__lastUtter=u;
+    try{ speechSynthesis.resume(); }catch(e){}
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+function primeSpeech(){
+  /* first tap unlocks TTS on iOS/Chrome (some engines stay silent otherwise) */
+  try{
+    if(!('speechSynthesis' in window) || primeSpeech.done) return;
+    primeSpeech.done=true;
+    var u=new SpeechSynthesisUtterance(' ');
+    u.lang=SPEECH_LANG[S.lang]||'en-US'; u.volume=0;
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -1951,16 +2449,49 @@ function updateSoundBtn(){
     + '<span class="lb">'+(S.muted ? t('muted') : t('sound'))+'</span>';
   b.setAttribute('aria-label', S.muted ? t('muted') : t('sound'));
   b.setAttribute('aria-pressed', S.muted ? 'false' : 'true');
+  updateVoiceBtn();
+}
+function voiceLive(){ return !S.muted && !!S.voice; }
+function updateVoiceBtn(){
+  var b=$('voiceBtn'); if(!b) return;
+  var on=voiceLive();
+  b.classList.toggle('on', on);
+  b.classList.toggle('off', !on);
+  b.innerHTML = '<span class="ic">'+(on?'🗣️':'🔇')+'</span>'
+    + '<span class="lb">'+(on ? t('voiceOn') : t('voiceOff'))+'</span>';
+  b.setAttribute('aria-label', on ? t('voiceOn') : t('voiceOff'));
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function toggleVoice(){
+  if(S.muted){
+    /* master was muted: tapping the voice switch brings the sound back */
+    S.muted=false; S.sfx=true; S.voice=true;
+  } else {
+    S.voice=!S.voice;
+  }
+  LS.set('kchef.v3.muted', S.muted);
+  LS.set('kchef.v3.sfx', S.sfx);
+  LS.set('kchef.v3.voice', S.voice);
+  if(!S.voice) cancelSpeech();
+  updateSoundBtn();
+  toast(voiceLive() ? t('voice_toast_on') : t('voice_toast_off'), voiceLive()?'good':'');
+  if(voiceLive()) speak(stepTitleSafe());
+}
+function stepTitleSafe(){
+  var st=curStep();
+  return st ? stepTitle(st) : t('app');
 }
 function toggleSound(){
   S.muted = !S.muted;
-  S.sfx = !S.muted; S.voice = !S.muted;
+  S.sfx = !S.muted;
   LS.set('kchef.v3.muted', S.muted);
   LS.set('kchef.v3.sfx', S.sfx);
   LS.set('kchef.v3.voice', S.voice);
   if(S.muted){
-    try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+    cancelSpeech();
     pourSound(false);
+  } else if(S.voice){
+    setTimeout(function(){ speak(stepTitleSafe()); }, 60);
   }
   updateSoundBtn();
   if(!S.muted) Sound.pop();
@@ -1992,6 +2523,8 @@ function stepSub(st){
   return t(k)+extra;
 }
 function gradeOf(sc){ return sc>=95?'S':(sc>=85?'A':(sc>=70?'B':'F')); }
+var TABS = ['all','ko','ja','cn','we'];
+var CUISINE_FLAG = {ko:'🇰🇷', ja:'🇯🇵', cn:'🇨🇳', we:'🌍'};
 
 /* ---------------- toast / react ---------------- */
 var toastT=null;
@@ -2025,10 +2558,11 @@ function penalize(points, msg){
    ========================================================= */
 function dishCard(r){
   var cooked = COOKED[r.id];
+  var flag = CUISINE_FLAG[r.cuisine] || '';
   return '<button class="dish" data-dish="'+r.id+'">'
     +'<div class="dish-art">'+dishArt(r.id)+'</div>'
     +'<div class="dish-body">'
-      +'<div class="dish-name">'+(r.name[S.lang]||r.name.en)+'</div>'
+      +'<div class="dish-name">'+(flag?'<span class="cu">'+flag+'</span>':'')+(r.name[S.lang]||r.name.en)+'</div>'
       +'<div class="dish-sub">'+(r.sub[S.lang]||r.sub.en)+'</div>'
       +'<div class="dish-meta"><span class="chip">'+SVG.clock(11)+' '+r.time+((S.lang==='ko'||S.lang==='ja')?'':' ')+t('min')+'</span>'
         +'<span class="chip gold">'+t(r.diff)+'</span>'
@@ -2037,11 +2571,27 @@ function dishCard(r){
     +'<div class="dish-go">'+t('cook')+'</div>'
   +'</button>';
 }
+function promoHTML(){
+  var items = promoList();
+  return '<div class="promo">'
+    +'<div class="promo-h">'+t('promo_title')+'</div>'
+    +'<div class="promo-grid">'+items.map(function(p){
+      return '<a class="promo-card" href="'+p.url+'" target="_blank" rel="noopener">'
+        +'<span class="pi">'+p.ico+'</span>'
+        +'<span class="pt"><b>'+p.title+'</b><i>'+p.desc+'</i><em>'+p.host+' · '+p.cta+'</em></span>'
+        +'<span class="pa">↗</span></a>';
+    }).join('')+'</div></div>';
+}
 function homeHTML(){
   var n=Object.keys(COOKED).length;
   var slots = REM.slots.map(function(s){
     return (s.h<10?'0':'')+s.h+':'+(s.m<10?'0':'')+s.m;
   }).join(' · ');
+  var list = RECIPES.filter(function(r){ return S.tab==='all' || r.cuisine===S.tab; });
+  var tabs = TABS.map(function(k){
+    return '<button class="tab'+(S.tab===k?' on':'')+'" data-tab="'+k+'" role="tab" aria-selected="'+(S.tab===k?'true':'false')+'">'
+      +(k==='all'?'':'<span class="tf">'+CUISINE_FLAG[k]+'</span>')+t('tab_'+k)+'</button>';
+  }).join('');
   return '<div class="home">'
     +'<div class="hero">'
       +'<div class="hero-kicker"><span class="kick-ico">'+SVG.pot(15)+'</span>'+t('heroKicker')+'</div>'
@@ -2061,7 +2611,9 @@ function homeHTML(){
           +'<span class="tx"><b>'+t('install')+'</b><i>'+t('install_sub')+'</i></span>'
           +'<span class="ar">›</span>'
         +'</button>')
-    +'<div class="dish-grid">'+RECIPES.map(dishCard).join('')+'</div>'
+    +'<div class="tabs" role="tablist">'+tabs+'</div>'
+    +'<div class="dish-grid">'+list.map(dishCard).join('')+'</div>'
+    + promoHTML()
     +'<div class="home-foot">'
       +'<span>'+t('offline')+'</span><span>'+t('langs')+'</span>'
       +(n?'<span>'+t(n===1?'cooked1':'cooked',{n:n})+'</span>':'')
@@ -2125,6 +2677,7 @@ function dockHTML(){
       var spec=itemSpec(st,id);
       var badge='';
       if(st.t==='chop') badge=(S.chopCuts[id]||0)+'/'+S.chopNeed;
+      if(st.t==='spread') badge=Math.round((S.spread||0)*100)+'%';
       if(st.t==='pour' && spec.qty) badge=qtyStr(spec.qty);
       h+='<div class="ing pulse" data-item="'+id+'" role="button" tabindex="0">'
         +'<div class="ico">'+glyphSVG(id,42)+'</div>'
@@ -2147,7 +2700,7 @@ function dockHTML(){
     var lid=st.layers[Math.min(S.layerIdx,st.layers.length-1)];
     var show=lid;
     if(st.vessel==='plate'){
-      show = lid==='bread1'?'bread':(lid==='bread2'?'bread':(lid==='omelet'?'omelet':lid));
+      show = lid==='bread1'?'bread':(lid==='bread2'?'bread':(lid==='omelet'?'omelet':(lid==='bun1'?'bun':(lid==='bun2'?'bun':lid))));
     }
     h+='<div class="ing pulse" data-item="'+lid+'" role="button" tabindex="0">'
       +'<div class="ico">'+glyphSVG(show,42)+'</div><div class="lb">'+nm(show)+'</div>'
@@ -2266,6 +2819,7 @@ function resultHTML(){
       +'<button class="pill-btn" data-act="home">'+t('home')+'</button>'
       +'<button class="pill-btn primary" data-act="again">'+t('again')+'</button>'
     +'</div>'
+    + promoHTML()
   +'</div>';
 }
 
@@ -2586,7 +3140,7 @@ function evaluatePour(val){
 }
 function applyPour(id,val,partial){
   var v=val==null?S.pour.val:val;
-  if(id==='water'){ S.liquid.water=clamp(0.22+(v/100)*0.92,0,1); if(S.contents.indexOf('water')<0) S.contents.push('water'); return; }
+  if(id==='water'||id==='broth'){ S.liquid.water=clamp(0.22+(v/100)*0.92,0,1); if(S.contents.indexOf(id)<0) S.contents.push(id); return; }
   if(id==='oil'){ S.liquid.oil=clamp(0.3+(v/100)*0.9,0.2,1); if(S.contents.indexOf('oil')<0) S.contents.push('oil'); return; }
   if(id==='batter'){ S.contents=[]; S.contents.push('batter'); return; }
   if(S.contents.indexOf(id)<0) S.contents.push(id);
@@ -2677,7 +3231,7 @@ function renderGuide(){
     return;
   }
   path.style.display='none';
-  var mode = st.t==='chop'?'swipeH':(st.t==='stir'?'circle':(st.t==='roll'?'swipeV':(st.t==='slice'?'swipeH':(st.t==='heat'?'flame':'tap'))));
+  var mode = st.t==='chop'?'swipeH':(st.t==='spread'?'swipeH':(st.t==='stir'?'circle':(st.t==='roll'?'swipeV':(st.t==='slice'?'swipeH':(st.t==='heat'?'flame':'tap')))));
   var target=dst;
   if(mode==='flame'){
     var fl=document.querySelectorAll('#dock .flame');
@@ -2960,6 +3514,7 @@ function checkRemind(){
 function bindEvents(){
   var view=$('view');
   view.addEventListener('pointerdown', onDown, {passive:false});
+  window.addEventListener('pointerdown', primeSpeech, {once:true});
   window.addEventListener('pointermove', onMove, {passive:true});
   window.addEventListener('pointerup', onUp);
   window.addEventListener('pointercancel', function(){ DRAG.on=false; cleanupSprite(); });
@@ -2973,6 +3528,8 @@ function bindEvents(){
       return; }
     var bg=t2.classList&&t2.classList.contains('sheet')?t2:null;
     if(bg){ if(bg.id==='installSheet') closeInstall(); else closeSheet(); return; }
+    var tb=t2.closest?t2.closest('[data-tab]'):null;
+    if(tb){ S.tab=tb.dataset.tab; LS.set('kchef.v3.tab',S.tab); render(); return; }
     var dishEl=t2.closest?t2.closest('[data-dish]'):null;
     if(dishEl){ var ca=$('chefAlert'); if(ca) ca.classList.remove('show'); startDish(dishEl.dataset.dish); return; }
     var fl=t2.closest?t2.closest('.flame'):null;
@@ -2999,6 +3556,10 @@ function bindEvents(){
     }
     if(t2.closest&&t2.closest('#sfxBtn')){
       toggleSound();
+      return;
+    }
+    if(t2.closest&&t2.closest('#voiceBtn')){
+      toggleVoice();
       return;
     }
   });
