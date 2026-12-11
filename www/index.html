@@ -379,7 +379,7 @@ svg{display:block;}
 
 /* dock */
 .dock{
-  display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:2px 0 0;min-height:96px;align-items:flex-start;
+  display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:2px 0 0;min-height:96px;align-items:flex-start;
 }
 .ing{
   position:relative;width:84px;padding:8px 6px 7px;border-radius:18px;background:var(--card);
@@ -409,7 +409,7 @@ svg{display:block;}
 
 /* avatar reaction bubble */
 .react{
-  position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:9;
+  position:fixed;left:50%;top:20%;transform:translate(-50%,-50%) scale(.7);opacity:0;z-index:9;
   display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;
   transition:opacity .2s, transform .28s cubic-bezier(.2,1.5,.5,1);
 }
@@ -427,6 +427,10 @@ svg{display:block;}
 .toast.show{opacity:1;transform:translate(-50%,0);}
 .toast.good{border:1px solid color-mix(in srgb,var(--green2) 60%,transparent);}
 .toast.bad{border:1px solid color-mix(in srgb,var(--accent2) 65%,transparent);}
+/* while cooking, the dock and step card sit at the bottom — show the toast
+   under the action guide so it never covers the buttons */
+body[data-screen="play"] .toast{bottom:auto;top:calc(132px + var(--safe-top));transform:translate(-50%,-10px);}
+body[data-screen="play"] .toast.show{transform:translate(-50%,0);}
 
 /* ---------------- sheet / modal ---------------- */
 .sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;
@@ -526,7 +530,8 @@ svg{display:block;}
   box-shadow:0 8px 18px -10px rgba(60,30,10,.6);font-size:10.5px;font-weight:800;color:#7a4a1a;}
 .taster .face{width:28px;height:28px;border-radius:50%;overflow:hidden;background:#fff;}
 .taster .face svg{width:100%;height:100%;}
-.taster.on{display:flex;}
+.taster.on{display:flex;padding:7px 15px 7px 7px;font-size:13px;}
+.taster.on .face{width:38px;height:38px;}
 .taster.pulse{animation:ingpulse 1.4s ease-in-out infinite;}
 .flashscore{position:absolute;top:96px;left:14px;z-index:9;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;color:#e2482c;
   text-shadow:0 2px 0 #fff;opacity:0;}
@@ -740,6 +745,9 @@ en:{
   g_timer_take:'🔥 Sizzle it, then tap at the green ring!',
   g_timer_rest:'⏳ Let it rest so the flavour sinks in!',
   g_timer_boil:'🔥 Boil until the ring turns green!',
+  g_timer_done:'🔥 Let it simmer, then turn the heat off!',
+  g_mix:'🥄 Mix it all together with your finger!',
+  act_done:'Heat off!',
   g_taste:'😋 Tap the chef to taste your dish!',
   // vessels
   v_bowl:'bowl', v_pot:'pot', v_pan:'pan', v_plate:'plate',
@@ -876,6 +884,7 @@ ko:{
   g_add:'🥣 {items} {vessel}에 넣어 주세요!',
   g_crack:'🥚 달걀을 톡 눌러 깨 주세요!',
   g_stir:'🥢 손가락으로 휘휘 저어 주세요!',
+  g_mix:'🥄 숟가락으로 쓱쓱 비벼 주세요!',
   g_roll:'🍙 김발을 위로 쓱 밀어 말아 주세요!',
   g_slice:'🍙 김밥을 손가락으로 쓱쓱 썰어 주세요!',
   g_heat:'🔥 알맞은 불을 고르고 지글지글 익혀요!',
@@ -884,6 +893,8 @@ ko:{
   g_timer_take:'🔥 지글지글 익히다 초록불에 꺼내 주세요!',
   g_timer_rest:'⏳ 잠시 두고 양념이 배게 기다려요!',
   g_timer_boil:'🔥 보글보글 끓으면 다음으로 넘어가요!',
+  g_timer_done:'🔥 보글보글 끓으면 불을 끄고 완성해요!',
+  act_done:'불 끄기!',
   g_taste:'😋 셰프를 눌러 맛보고 완성하세요!',
   v_bowl:'볼', v_pot:'냄비', v_pan:'팬', v_plate:'접시',
   f_low:'약불', f_med:'중불', f_high:'강불',
@@ -1014,6 +1025,7 @@ ja:{
   g_add:'🥣 {items}を{vessel}に入れて！',
   g_crack:'🥚 卵をトンとタップして割って！',
   g_stir:'🥢 指でぐるぐる混ぜて！',
+  g_mix:'🥄 スプーンでよく混ぜて！',
   g_roll:'🍙 巻きすを上にスッと押して巻いて！',
   g_slice:'🍙 巻き寿司をスッスッと切って！',
   g_heat:'🔥 火加減を合わせてジュージュー焼いて！',
@@ -1022,6 +1034,8 @@ ja:{
   g_timer_take:'🔥 ジュージュー焼いて緑で取り出して！',
   g_timer_rest:'⏳ 少し置いて味をなじませて！',
   g_timer_boil:'🔥 ぐつぐつ煮えたら次へ進みます！',
+  g_timer_done:'🔥 ぐつぐつ煮えたら火を止めて！',
+  act_done:'火を止める！',
   g_taste:'😋 シェフをタップして味見して！',
   v_bowl:'ボウル', v_pot:'鍋', v_pan:'フライパン', v_plate:'皿',
   f_low:'弱火', f_med:'中火', f_high:'強火',
@@ -1152,6 +1166,7 @@ es:{
   g_add:'🥣 ¡Pon {items} en {vessel}!',
   g_crack:'🥚 ¡Toca el huevo para cascarlo!',
   g_stir:'🥢 ¡Remueve con el dedo en círculos!',
+  g_mix:'🥄 ¡Mézclalo todo con el dedo!',
   g_roll:'🍙 ¡Empuja la esterilla y enrolla!',
   g_slice:'🍙 ¡Desliza para cortar el rollo!',
   g_heat:'🔥 ¡Elige el fuego y déjalo chisporrotear!',
@@ -1160,6 +1175,8 @@ es:{
   g_timer_take:'🔥 ¡Sácalo cuando el anillo esté verde!',
   g_timer_rest:'⏳ ¡Déjalo reposar para coger sabor!',
   g_timer_boil:'🔥 ¡Hierve hasta que el anillo esté verde!',
+  g_timer_done:'🔥 ¡Deja que hierva y apaga el fuego!',
+  act_done:'¡Apaga el fuego!',
   g_taste:'😋 ¡Toca al chef para probar tu plato!',
   v_bowl:'bol', v_pot:'olla', v_pan:'sartén', v_plate:'plato',
   f_low:'Bajo', f_med:'Medio', f_high:'Alto',
@@ -1292,7 +1309,11 @@ var NAME = {
   mince:{en:'minced pork',ko:'다진 고기',ja:'ひき肉',es:'carne picada'},
   doubanjiang:{en:'chili bean paste',ko:'두반장',ja:'豆板醤',es:'pasta de soja picante'},
   broth:{en:'stock',ko:'육수',ja:'だし汁',es:'caldo'},
-  starchwater:{en:'starch water',ko:'전분물',ja:'水溶き片栗粉',es:'agua de maicena'}
+  starchwater:{en:'starch water',ko:'전분물',ja:'水溶き片栗粉',es:'agua de maicena'},
+  beansprout:{en:'bean sprouts',ko:'콩나물',ja:'もやし',es:'brotes de soja'},
+  mushroom:{en:'shiitake',ko:'표고버섯',ja:'しいたけ',es:'setas shiitake'},
+  sesame:{en:'sesame seeds',ko:'통깨',ja:'いりごま',es:'semillas de sésamo'},
+  sesameoil:{en:'sesame oil',ko:'참기름',ja:'ごま油',es:'aceite de sésamo'}
 };
 
 function t(k, vars){
@@ -1424,7 +1445,8 @@ var ING_COLOR = {
   octopus:'#c2626a', takoyakisauce:'#5a3220', katsuobushi:'#d9a98a', patty:'#7a4a2f',
   lettuce:'#8fc46a', tomato:'#e2483c', bun:'#e8b45c', tomatosauce:'#c9311f',
   pepperoni:'#c0392b', dough:'#f0dcae', mince:'#8a5a3a', doubanjiang:'#8a2a18',
-  broth:'#b07a3a', starchwater:'#e8eef0'
+  broth:'#b07a3a', starchwater:'#e8eef0',
+  beansprout:'#f2e6bd', mushroom:'#a9713f', sesame:'#efe3c2', sesameoil:'#d9a13c'
 };
 function ingColor(id){ return ING_COLOR[id] || '#c9a06a'; }
 
@@ -1519,6 +1541,11 @@ function glyph(id){
   case 'doubanjiang': return '<g><rect x="-7" y="-18" width="14" height="6" rx="2.5" fill="#5a1a10"/><path d="M-10,-12 L10,-12 L11,12 C11,15 -11,15 -11,12Z" fill="#8a2a18"/><rect x="-6" y="-3" width="12" height="9" rx="2" fill="#f6e2c4" opacity=".9"/><path d="M-4,1 L4,1" stroke="#8a2a18" stroke-width="1.4"/><path d="M-4,4 L4,4" stroke="#8a2a18" stroke-width="1"/></g>';
   case 'broth': return '<g><path d="M-14,-6 L14,-6 L12,11 C12,14 -12,14 -12,11Z" fill="#cfd5da"/><ellipse cx="0" cy="-6" rx="14" ry="4.4" fill="#b07a3a"/><ellipse cx="-4" cy="-6" rx="4" ry="1.6" fill="#e8c08a" opacity=".8"/><path d="M-7,-13 C-9,-17 -4,-19 -6,-22" stroke="#cfd5da" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></g>';
   case 'starchwater': return '<g><path d="M-10,-14 L10,-14 L9,12 C9,15 -9,15 -9,12Z" fill="#e8eef0" stroke="#c6d2d8" stroke-width="1.2" opacity=".95"/><path d="M-9,-2 L9,-2 L8.5,12 C8.5,15 -8.5,15 -8.5,12Z" fill="#dfe9ec"/><path d="M-6,-9 L6,-9" stroke="#c6d2d8" stroke-width="1.2"/><ellipse cx="-2" cy="4" rx="1.6" ry="1.2" fill="#fff"/><ellipse cx="3" cy="8" rx="1.4" ry="1" fill="#fff"/></g>';
+  /* ---------------- bibimbap pantry ---------------- */
+  case 'beansprout': return '<g><g stroke="#f6efd2" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M-12,12 C-10,2 -8,-4 -11,-10"/><path d="M-2,13 C0,2 -1,-5 -3,-11"/><path d="M8,12 C10,3 9,-4 12,-9"/></g><g fill="#e8dc9a"><ellipse cx="-11" cy="-11" rx="4" ry="3"/><ellipse cx="-3" cy="-12" rx="3.6" ry="2.8"/><ellipse cx="12" cy="-10" rx="3.4" ry="2.6"/></g><g stroke="#fffdf2" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M2,12 C2,4 4,-1 6,-6"/></g></g>';
+  case 'mushroom': return '<g><path d="M-15,-2 C-15,-12 -6,-17 1,-16 C10,-15 16,-9 15,-2 C8,1 -7,1 -15,-2Z" fill="#a9713f"/><path d="M-8,-12 C-4,-14 2,-14 6,-12" stroke="#c99263" stroke-width="1.8" fill="none"/><path d="M-4,-8 L-2,-3 M5,-10 L7,-4" stroke="#8a5630" stroke-width="1.2"/><rect x="-5" y="-1" width="10" height="14" rx="3.4" fill="#f0e2c4"/><path d="M-2,2 L-2,10" stroke="#ddceac" stroke-width="1.4"/></g>';
+  case 'sesame': return '<g fill="#f7efd8" stroke="#ddd0b0" stroke-width="0.9"><ellipse cx="-8" cy="-4" rx="5" ry="2.8" transform="rotate(-18 -8 -4)"/><ellipse cx="4" cy="-7" rx="4.6" ry="2.6" transform="rotate(12 4 -7)"/><ellipse cx="9" cy="3" rx="4.8" ry="2.7" transform="rotate(-24 9 3)"/><ellipse cx="-4" cy="7" rx="4.4" ry="2.5" transform="rotate(18 -4 7)"/><ellipse cx="1" cy="0" rx="4" ry="2.3" transform="rotate(-6 1 0)"/></g>';
+  case 'sesameoil': return '<g><rect x="-6" y="-19" width="12" height="6" rx="2.5" fill="#8a6a2a"/><path d="M-8,-13 L8,-13 L9,13 C9,16 -9,16 -9,13Z" fill="#c9922c"/><path d="M-8,-4 L8,-4 L8.4,13 C8.4,15 -8.4,15 -8.4,13Z" fill="#e0b04a"/><rect x="-6" y="-1" width="12" height="9" rx="2" fill="#fdf3dd" opacity=".92"/><path d="M-4,2 L4,2 M-3,5 L3,5" stroke="#b07a3a" stroke-width="1.2"/></g>';
   default: return '<g><circle r="14" fill="#ddd0bb"/></g>';
   }
 }
@@ -1727,6 +1754,7 @@ function potGroup(){
   return s;
 }
 function potInner(){
+  if(S.dish && S.dish.id==='ramen' && (S.contents||[]).indexOf('noodles')>=0) return ramenInner();
   var s='', L=liquid();
   var water = L.water||0, oil = L.oil||0;
   s+='<ellipse cx="190" cy="112" rx="70" ry="11" fill="#241a12"/>';
@@ -1780,6 +1808,7 @@ function panGroup(){
 function panInner(){
   if(S.dish && S.dish.id==='pizza') return pizzaInner();
   if(S.dish && S.dish.id==='takoyaki') return takoyakiInner();
+  if(S.dish && S.dish.id==='friedrice' && (has('rice')||has('egg'))) return friedriceInner();
   var s='', L=liquid();
   if((L.oil||0)>0){ s+='<ellipse cx="190" cy="192" rx="'+(34+36*L.oil)+'" ry="'+(7+5*L.oil)+'" fill="#f7d97a" opacity=".8"/>'; s+='<ellipse cx="172" cy="189" rx="16" ry="3" fill="#fff" opacity=".45"/>'; }
   if(has('butter')){
@@ -1792,13 +1821,21 @@ function panInner(){
     s+='<g transform="rotate(3 226 190)"><rect x="194" y="178" width="64" height="26" rx="8" fill="#f0d9ab" stroke="#cf9f63" stroke-width="1.6"/><rect x="194" y="178" width="64" height="7" rx="3.5" fill="#f9e9c8" opacity=".85"/>'+(S.toasted?'<rect x="194" y="178" width="64" height="26" rx="8" fill="#c98a3c" opacity=".7"/>':'')+'</g>';
   }
   if(has('omelet')||has('egg')){
+    if(S.dish && S.dish.id==='bibimbap'){
+      /* a sunny-side egg: white, runny yolk, never flipped */
+      s+='<g><ellipse cx="192" cy="192" rx="42" ry="20" fill="#fffaf0" stroke="#f0e4cc" stroke-width="1.4"/><ellipse cx="176" cy="188" rx="12" ry="5" fill="#fff" opacity=".7"/><circle cx="196" cy="191" r="8.6" fill="#ffb02e"/><circle cx="193" cy="188" r="2.6" fill="#ffd37a"/></g>';
+    } else {
     var flip = S.flipped?' transform="rotate(180 190 192)"':'';
     s+='<g'+flip+'><ellipse cx="190" cy="192" rx="46" ry="20" fill="#f4cf68" stroke="#e0b040" stroke-width="1.4"/><ellipse cx="176" cy="187" rx="14" ry="5" fill="#ffe690" opacity=".6"/></g>';
     if(has('cabbage')||has('spinach')){ s+='<g fill="#cfe6a8" opacity=".95"><rect x="160" y="188" width="20" height="3" rx="1.5" transform="rotate(-12 170 189)"/><rect x="196" y="192" width="22" height="3" rx="1.5" transform="rotate(8 207 193)"/></g>'; }
     if(has('carrot')){ s+='<g fill="#ef8a3c"><rect x="178" y="182" width="16" height="2.6" rx="1.3" transform="rotate(-18 186 183)"/><rect x="198" y="195" width="14" height="2.4" rx="1.2"/></g>'; }
+    }
   }
-  if(has('beef')){ s+='<g><ellipse cx="178" cy="190" rx="22" ry="9" fill="#a8553c"/><ellipse cx="206" cy="194" rx="18" ry="8" fill="#8a3f2c"/><path d="M160,188 C176,182 196,196 214,190" stroke="#c97c5f" stroke-width="2.4" fill="none"/></g>'; }
-  if(has('onion')){ s+='<g fill="#e9dff2"><path d="M158,186 A11,11 0 0 1 180,186Z"/><path d="M196,196 A10,10 0 0 1 216,196Z"/></g>'; }
+  /* julienned vegetables on the pan (bibimbap topping, stir-fries) */
+  if(has('carrot')){ s+='<g fill="#ef8a3c"><rect x="154" y="182" width="26" height="3.4" rx="1.7" transform="rotate(-12 167 184)"/><rect x="176" y="196" width="24" height="3.2" rx="1.6" transform="rotate(8 188 198)"/><rect x="200" y="180" width="22" height="3.2" rx="1.6" transform="rotate(-20 211 182)"/></g>'; }
+  if(has('mushroom')){ s+='<g><ellipse cx="164" cy="196" rx="11" ry="5.4" fill="#a9713f" transform="rotate(-12 164 196)"/><ellipse cx="164" cy="195" rx="8" ry="3.4" fill="#c99263" opacity=".65" transform="rotate(-12 164 195)"/><ellipse cx="214" cy="192" rx="10" ry="5" fill="#8a5630" transform="rotate(14 214 192)"/></g>'; }
+  if(has('beansprout')){ s+='<g stroke="#f6efd2" stroke-width="3" fill="none" stroke-linecap="round"><path d="M158,196 C162,190 166,190 170,194"/><path d="M182,184 C186,178 190,178 194,182"/><path d="M204,198 C208,192 212,192 216,196"/></g><g fill="#e8dc9a"><ellipse cx="170" cy="193" rx="3" ry="2.2"/><ellipse cx="194" cy="182" rx="2.8" ry="2"/><ellipse cx="216" cy="195" rx="2.8" ry="2"/></g>'; }
+  if(has('beef')){ s+='<g><ellipse cx="178" cy="190" rx="22" ry="9" fill="#a8553c"/><ellipse cx="206" cy="194" rx="18" ry="8" fill="#8a3f2c"/><path d="M160,188 C176,182 196,196 214,190" stroke="#c97c5f" stroke-width="2.4" fill="none"/></g>'; }  if(has('onion')){ s+='<g fill="#e9dff2"><path d="M158,186 A11,11 0 0 1 180,186Z"/><path d="M196,196 A10,10 0 0 1 216,196Z"/></g>'; }
   if(has('leek')){ s+='<g fill="#7fb85c"><rect x="164" y="198" width="18" height="3.4" rx="1.7" transform="rotate(-10 173 199)"/><rect x="200" y="184" width="16" height="3.2" rx="1.6" transform="rotate(14 208 185)"/></g>'; }
   if(has('cheese')){ s+='<rect x="164" y="182" width="52" height="18" rx="4" fill="#f2c94c" transform="rotate(-6 190 191)" opacity=".95"/>'; }
   if(has('noodles')){ s+='<g stroke="#f0c44e" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M158,190 C168,182 180,198 192,190 C204,182 214,196 224,190"/><path d="M158,198 C170,190 182,204 194,196 C206,188 216,200 224,196"/></g>'; }
@@ -1902,6 +1939,7 @@ function bowlGroup(){
   return s;
 }
 function bowlInner(){
+  if(S.dish && S.dish.id==='bibimbap') return bibimbapInner();
   var s='<ellipse cx="190" cy="240" rx="82" ry="20" fill="#4a4d54" opacity=".9"/>';
   var batter = (has('egg')||has('batter')) && S.contents.length<=3 && !has('rice');
   if(has('rice')){
@@ -1936,6 +1974,156 @@ function bowlInner(){
   });
   if(S.stirs>0 && (has('egg')||has('batter'))){
     s+='<g fill="none" stroke="#fff3bf" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M156,241 C162,230 196,229 210,237"/><path d="M166,248 C184,255 208,250 218,241"/></g>';
+  }
+  return s;
+}
+
+/* ---------------- bibimbap bowl ---------------- */
+/* a small bunch of one topping, used once the bowl is mixed */
+function bibimPile(kind,x,y,rot,op){
+  var g='';
+  if(kind==='spinach'){
+    g='<g stroke="#3f7a38" stroke-width="4.4" stroke-linecap="round" fill="none"><path d="M-14,5 C-10,-3 -4,-6 2,-3"/><path d="M-10,9 C-6,1 0,-2 5,1"/><path d="M-1,3 C3,-4 9,-6 13,-2"/></g>'
+     +'<g stroke="#5c9a4e" stroke-width="2" stroke-linecap="round" fill="none"><path d="M-11,3 C-7,-2 -2,-3 2,-1"/><path d="M1,2 C4,-2 8,-4 12,-1"/></g>';
+  } else if(kind==='beansprout'){
+    g='<g stroke="#f6efd2" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M-15,-3 C-9,-7 -4,-5 1,-6"/><path d="M-13,3 C-6,1 -1,4 5,2"/><path d="M-8,8 C-2,7 3,9 8,7"/></g>'
+     +'<g fill="#e8dc9a"><ellipse cx="-16" cy="-3" rx="2.8" ry="2.2"/><ellipse cx="-14" cy="3" rx="2.6" ry="2"/><ellipse cx="-9" cy="8" rx="2.4" ry="1.9"/></g>';
+  } else if(kind==='carrot'){
+    g='<g fill="#ef8a3c"><rect x="-13" y="-2" width="26" height="3.4" rx="1.7" transform="rotate(-8)"/><rect x="-12" y="4" width="23" height="3.2" rx="1.6" transform="rotate(7)"/><rect x="-8" y="-7" width="19" height="3" rx="1.5" transform="rotate(-16)"/></g>';
+  } else if(kind==='mushroom'){
+    g='<g><ellipse cx="-6" cy="-2" rx="10" ry="5.6" fill="#a9713f"/><ellipse cx="-6" cy="-3" rx="6.6" ry="3.2" fill="#c99263" opacity=".7"/><ellipse cx="7" cy="4" rx="8.4" ry="4.8" fill="#8a5630"/></g>';
+  } else if(kind==='beef'){
+    g='<g fill="#a8553c"><ellipse cx="-8" cy="-3" rx="11" ry="4.8" transform="rotate(-12 -8 -3)"/><ellipse cx="6" cy="3" rx="9.4" ry="4.2" transform="rotate(10 6 3)"/><ellipse cx="0" cy="-8" rx="7.4" ry="3.4" fill="#8a3f2c"/></g>';
+  } else if(kind==='egg'){
+    g='<g><ellipse cx="0" cy="0" rx="17" ry="9" fill="#fffaf0" stroke="#efe2c8" stroke-width="1"/><circle cx="1" cy="-1" r="5" fill="#ffb02e"/><circle cx="-1" cy="-3" r="1.6" fill="#ffd37a"/></g>';
+  }
+  return '<g transform="translate('+x+','+y+') rotate('+(rot||0)+')"'+(op?' opacity="'+op+'"':'')+'>'+g+'</g>';
+}
+/* a wedge of 고명 laid around the rice, like a real bibimbap ring */
+function bibimPetal(kind,x,y,rot,sc){
+  var base={spinach:'#4f8f46',beansprout:'#f2e6bd',carrot:'#ef8a3c',mushroom:'#a9713f',beef:'#a8553c'}[kind]||'#c9a06a';
+  var g='<ellipse cx="0" cy="0" rx="16.5" ry="9.8" fill="'+base+'"/>';
+  if(kind==='spinach'){
+    g+='<g stroke="#2f6a2c" stroke-width="1.6" fill="none"><path d="M-9,-3 C-3,-5 3,-4 9,-2"/><path d="M-9,1 C-2,0 4,1 9,3"/><path d="M-7,4 C-1,3 5,4 8,5"/></g>'
+     +'<path d="M-13,-3 C-15,-8 -8,-10 -2,-8" stroke="#79bd66" stroke-width="2" fill="none"/>';
+  } else if(kind==='beansprout'){
+    g+='<g stroke="#fffdf2" stroke-width="2.2"><path d="M-10,-3 L9,-4"/><path d="M-9,1 L9,0"/><path d="M-8,5 L8,4"/></g>'
+     +'<g fill="#e8dc9a"><circle cx="-11" cy="-3" r="2"/><circle cx="-10" cy="1" r="1.8"/><circle cx="-9" cy="5" r="1.7"/></g>';
+  } else if(kind==='carrot'){
+    g+='<g stroke="#ffb271" stroke-width="1.5"><path d="M-11,-4 L11,-5"/><path d="M-11,0 L11,-1"/><path d="M-10,4 L10,3"/></g>';
+  } else if(kind==='mushroom'){
+    g+='<g fill="#8a5630"><ellipse cx="-5" cy="0" rx="7" ry="4.4"/><ellipse cx="6" cy="1" rx="6" ry="4"/></g>'
+     +'<path d="M-10,-3 C-4,-6 2,-5 8,-2" stroke="#d8a97a" stroke-width="1.6" fill="none"/>';
+  } else if(kind==='beef'){
+    g+='<g stroke="#7a3a2a" stroke-width="1.5" fill="none"><path d="M-10,-3 C-2,-5 4,-3 11,-4"/><path d="M-9,1 C-1,0 6,2 10,1"/><path d="M-8,5 C0,4 6,5 9,4"/></g>';
+  } else if(kind==='egg'){
+    g+='<g><ellipse cx="0" cy="0" rx="16" ry="9.6" fill="#fffaf0" stroke="#f0e4cc" stroke-width="1"/><circle cx="1" cy="-1" r="5.2" fill="#ffb02e"/><circle cx="-1" cy="-3" r="1.7" fill="#ffd37a"/></g>';
+  }
+  return '<g transform="translate('+x+','+y+') rotate('+rot+') scale('+(sc||1)+')">'+g+'</g>';
+}
+function bibimPetalAt(kind,ang,sc){
+  var a=ang*Math.PI/180;
+  var x=190+Math.cos(a)*30, y=236+Math.sin(a)*10;
+  return bibimPetal(kind,x,y,ang+90,sc);
+}
+function bibimbapInner(){
+  var s='<ellipse cx="190" cy="240" rx="82" ry="20" fill="#4a4d54" opacity=".9"/>';
+  if(!has('rice')) return s;
+  var mixed=!!S.mixed;
+  s+='<ellipse cx="190" cy="238" rx="68" ry="17" fill="#fbf6ec"/>';
+  s+='<ellipse cx="190" cy="235" rx="58" ry="13" fill="#fffdf7"/>';
+  if(!mixed){
+    s+='<g fill="#fff" opacity=".9"><circle cx="176" cy="238" r="1.5"/><circle cx="192" cy="228" r="1.4"/><circle cx="206" cy="237" r="1.5"/><circle cx="187" cy="240" r="1.3"/></g>';
+    /* place whatever has been plated evenly around the rice, so 4 toppings
+       look as balanced as 6 (egg always takes the front slot) */
+    var ring=['spinach','beansprout','carrot','egg','mushroom','beef'].filter(function(k){ return has(k); });
+    ring.forEach(function(k,i){
+      var ang=-90 + i*(360/Math.max(1,ring.length));
+      s+=bibimPetalAt(k,ang,1.02);
+    });
+    if(has('gochujang')){
+      s+='<g><ellipse cx="190" cy="236" rx="12" ry="6" fill="#c9311f"/><ellipse cx="187" cy="231" rx="5.4" ry="2.4" fill="#e8622f" opacity=".8"/></g>';
+    }
+    if(has('sesameoil')) s+='<ellipse cx="196" cy="238" rx="26" ry="7" fill="#f2d46b" opacity=".18"/>';
+    if(has('sesame')){
+      s+='<g fill="#f7efd8" stroke="#ddd0b0" stroke-width=".7"><ellipse cx="176" cy="232" rx="2.2" ry="1.3"/><ellipse cx="184" cy="228" rx="2" ry="1.2"/><ellipse cx="198" cy="228" rx="2.2" ry="1.3"/><ellipse cx="206" cy="233" rx="2" ry="1.2"/><ellipse cx="192" cy="240" rx="2.2" ry="1.3"/></g>';
+    }
+  } else {
+    /* after 비비기: everything blended into a warm red-brown bowl */
+    s+='<ellipse cx="190" cy="235" rx="70" ry="18" fill="#f2cd97"/>';
+    s+='<ellipse cx="190" cy="234" rx="62" ry="14" fill="#e5ab6e"/>';
+    s+='<ellipse cx="190" cy="235" rx="54" ry="11" fill="#cf7f4a" opacity=".6"/>';
+    if(has('gochujang')) s+='<ellipse cx="190" cy="235" rx="58" ry="14" fill="#b8311c" opacity=".34"/>';
+    if(has('spinach'))    s+=bibimPile('spinach',154,232,12,.6);
+    if(has('beansprout')) s+=bibimPile('beansprout',178,226,-6,.55);
+    if(has('carrot'))     s+=bibimPile('carrot',212,226,8,.6);
+    if(has('mushroom'))   s+=bibimPile('mushroom',232,236,-10,.5);
+    if(has('beef'))       s+=bibimPile('beef',214,246,6,.6);
+    if(has('egg')){
+      s+='<g opacity=".9"><ellipse cx="168" cy="244" rx="12" ry="6" fill="#fffaf0"/><circle cx="170" cy="243" r="4" fill="#ffb02e"/></g>';
+    }
+    /* stray bits so it reads as rice mixed together, not a flat sauce */
+    s+='<g opacity=".85">'
+      +'<ellipse cx="166" cy="234" rx="4" ry="2" fill="#5c9a4e"/><ellipse cx="176" cy="241" rx="3" ry="1.6" fill="#ef8a3c"/>'
+      +'<ellipse cx="198" cy="228" rx="3.4" ry="1.8" fill="#ef8a3c"/><ellipse cx="208" cy="241" rx="3" ry="1.6" fill="#8a5630"/>'
+      +'<ellipse cx="186" cy="231" rx="2.6" ry="1.4" fill="#a8553c"/><ellipse cx="202" cy="247" rx="3" ry="1.6" fill="#5c9a4e"/></g>';
+    if(has('sesame'))    s+='<g fill="#fff8e2"><circle cx="174" cy="230" r="1.5"/><circle cx="188" cy="226" r="1.4"/><circle cx="204" cy="232" r="1.5"/><circle cx="196" cy="242" r="1.4"/><circle cx="162" cy="241" r="1.3"/></g>';
+    s+='<g fill="none" stroke="#fff6e2" stroke-width="2.8" stroke-linecap="round" opacity=".62"><path d="M156,240 C166,228 196,226 212,236"/><path d="M166,248 C184,254 206,250 216,242"/></g>';
+  }
+  return s;
+}
+
+/* ---------------- fried rice in the pan ---------------- */
+function friedriceInner(){
+  var s='', L=liquid();
+  if((L.oil||0)>0){ s+='<ellipse cx="190" cy="192" rx="'+(34+36*L.oil)+'" ry="'+(7+5*L.oil)+'" fill="#f7d97a" opacity=".8"/>'; }
+  if(has('rice')){
+    s+='<ellipse cx="190" cy="193" rx="56" ry="18" fill="#f7e3a8"/>';
+    s+='<ellipse cx="190" cy="191" rx="48" ry="14" fill="#fdf1cd"/>';
+    var g='';
+    for(var i=0;i<40;i++){
+      var x=150+((i*23)%80), y=181+((i*13)%22), r=((i%4)===0)?1.7:1.2;
+      g+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r+0.6)+'" ry="'+r+'" fill="'+(i%3===0?'#fffdf4':'#f2dcab')+'" opacity=".95"/>';
+    }
+    s+='<g>'+g+'</g>';
+    if(has('soy')){
+      s+='<ellipse cx="190" cy="193" rx="50" ry="15" fill="#8a5a2c" opacity=".16"/>';
+      s+='<path d="M150,196 C168,202 214,202 232,194" stroke="#8a5a2c" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>';
+    }
+  }
+  if(has('egg')){
+    s+='<g><path d="M156,188 C162,182 172,184 174,189 C170,194 160,194 156,188Z" fill="#f4cf68"/><path d="M196,184 C204,179 214,182 214,189 C208,194 198,192 196,184Z" fill="#ffe690"/><path d="M182,200 C187,196 194,197 195,201 C191,204 185,204 182,200Z" fill="#f4cf68"/><circle cx="170" cy="197" r="3.4" fill="#fffaf0"/><circle cx="170" cy="197" r="1.7" fill="#ffb02e"/></g>';
+  }
+  if(has('leek')){
+    s+='<g fill="#7fb85c"><circle cx="162" cy="196" r="2.4"/><circle cx="176" cy="184" r="2"/><circle cx="206" cy="196" r="2.2"/><circle cx="218" cy="188" r="1.8"/><circle cx="194" cy="204" r="2"/></g>';
+  }
+  return s;
+}
+
+/* ---------------- noodle pot (cheese ramen) ---------------- */
+function ramenInner(){
+  var s='', L=liquid(), water=L.water||0;
+  s+='<ellipse cx="190" cy="112" rx="70" ry="11" fill="#241a12"/>';
+  if(water>0){
+    s+='<ellipse cx="190" cy="'+(114-3*water)+'" rx="'+(54+20*Math.min(1,water))+'" ry="'+(7+4*water)+'" fill="url(#kbroth2)" opacity=".92"/>';
+    s+='<ellipse cx="166" cy="'+(110-3*water)+'" rx="16" ry="3" fill="#fff" opacity=".22"/>';
+  }
+  if(has('soupbase')) s+='<ellipse cx="190" cy="111" rx="60" ry="12" fill="#e8892f" opacity=".55"/>';
+  if(has('noodles')){
+    s+='<g stroke="#f5d472" stroke-width="3.8" fill="none" stroke-linecap="round">'
+      +'<path d="M136,112 C144,104 152,118 160,110 C168,102 176,116 184,108 C192,100 200,114 208,106 C216,98 224,112 232,104"/>'
+      +'<path d="M138,120 C146,112 154,126 162,118 C170,110 178,124 186,116 C194,108 202,122 210,114 C218,106 226,120 234,112"/>'
+      +'<path d="M140,104 C148,96 156,110 164,102 C172,94 180,108 188,100 C196,92 204,106 212,98 C220,90 228,104 236,96"/>'
+      +'</g>';
+  }
+  if(has('leek')){
+    s+='<g fill="#7fb85c"><ellipse cx="152" cy="106" rx="4" ry="2.2"/><ellipse cx="172" cy="120" rx="3.6" ry="2"/><ellipse cx="206" cy="102" rx="4" ry="2.2"/><ellipse cx="228" cy="116" rx="3.4" ry="1.9"/></g>';
+  }
+  if(has('egg')){
+    s+='<g><ellipse cx="168" cy="108" rx="17" ry="10" fill="#fffaf0" stroke="#f0e4cc" stroke-width="1"/><circle cx="168" cy="107" r="5.4" fill="#ffb02e"/><circle cx="165" cy="104" r="1.7" fill="#ffd37a"/></g>';
+  }
+  if(has('cheese')){
+    s+='<g><rect x="194" y="96" width="30" height="22" rx="4" fill="#f2c94c" transform="rotate(-6 209 107)"/><rect x="198" y="99" width="22" height="7" rx="3" fill="#ffe07a" opacity=".8" transform="rotate(-6 209 102)"/><path d="M196,116 C200,122 206,122 210,118 C214,124 220,124 224,116" fill="#f2c94c" opacity=".9"/></g>';
   }
   return s;
 }
@@ -2218,7 +2406,7 @@ var RECIPES = [
     {t:'pour', items:[{id:'gochugaru', zone:[40,56], qty:'1 tbsp'},{id:'soy', zone:[36,50], qty:'1 tbsp'}], vessel:'pot'},
     {t:'chop', items:['tofu','leek'], cuts:2},
     {t:'add', items:['tofu','leek'], vessel:'pot'},
-    {t:'timer', dur:6, action:'take', win:[0.58,0.84], vessel:'pot'},
+    {t:'timer', dur:6, action:'done', win:[0.58,0.84], vessel:'pot'},
     {t:'taste'}
   ]
 },
@@ -2231,30 +2419,71 @@ var RECIPES = [
     {t:'pour', items:[{id:'water', zone:[62,86], qty:'2½ cups'}], vessel:'pot'},
     {t:'heat', correct:2, vessel:'pot'},
     {t:'pour', items:[{id:'gochujang', zone:[48,64], qty:'2 tbsp'}], vessel:'pot'},
+    {t:'pour', items:[{id:'gochugaru', zone:[40,56], qty:'1 tbsp'}], vessel:'pot'},
     {t:'pour', items:[{id:'sugar', zone:[28,40], qty:'1 tbsp'}], vessel:'pot'},
     {t:'add', items:['tteok','fishcake'], vessel:'pot'},
     {t:'stir', n:3, vessel:'pot'},
-    {t:'timer', dur:6, action:'take', win:[0.6,0.86], vessel:'pot'},
+    {t:'timer', dur:6, action:'done', win:[0.6,0.86], vessel:'pot'},
     {t:'add', items:['leek'], vessel:'pot'},
     {t:'taste'}
   ]
 },
 {
-  id:'bibimbap', ico:'🥬', time:10, diff:'medium', main:'pan', cuisine:'ko',
+  id:'bibimbap', ico:'🥬', time:13, diff:'medium', main:'pan', cuisine:'ko',
   name:{en:'Bibimbap', ko:'비빔밥', ja:'ビビンバ', es:'Bibimbap'},
   sub:{en:'Colourful, nutty, mix it all', ko:'알록달록 쓱쓱 비비기', ja:'彩りをよく混ぜて', es:'Colorido, mézclalo todo'},
   steps:[
-    {t:'chop', items:['carrot','spinach'], cuts:2},
-    {t:'heat', correct:1, vessel:'pan'},
-    {t:'pour', items:[{id:'oil', zone:[30,46], qty:'1 tbsp'}], vessel:'pan'},
-    {t:'add', items:['carrot'], vessel:'pan'},
-    {t:'stir', n:2, vessel:'pan'},
-    {t:'add', items:['spinach'], vessel:'pan'},
-    {t:'crack', items:['egg'], vessel:'pan'},
-    {t:'timer', dur:5, action:'flip', win:[0.5,0.75], vessel:'pan'},
-    {t:'add', items:['rice'], vessel:'bowl', move:true},
-    {t:'pour', items:[{id:'gochujang', zone:[46,62], qty:'2 tbsp'}], vessel:'bowl'},
-    {t:'stir', n:3, vessel:'bowl'},
+    /* 1. 손질 — 당근·표고는 곱게 채 썬다 (시금치·콩나물은 데칠 거라 썰지 않는다) */
+    {t:'chop', items:['carrot','mushroom'], cuts:2,
+      title:{en:'Julienne the carrot & shiitake', ko:'당근 · 표고버섯 채썰기', ja:'にんじん・しいたけを細切りに', es:'Corta en juliana zanahoria y setas'}},
+    /* 2. 데치기 — 끓는 물에 시금치·콩나물 */
+    {t:'pour', items:[{id:'water', zone:[62,86], qty:'3 cups'}], vessel:'pot',
+      title:{en:'Fill the pot with water', ko:'냄비에 물 붓기', ja:'鍋に水を入れる', es:'Llena la olla de agua'}},
+    {t:'heat', correct:2, vessel:'pot',
+      title:{en:'Bring it to a rolling boil', ko:'센 불로 물 끓이기', ja:'強火で沸かす', es:'Lleva el agua a ebullición'}},
+    {t:'timer', dur:4, action:'boil', win:[0.72,0.95], vessel:'pot',
+      title:{en:'Boil the water', ko:'물 보글보글 끓이기', ja:'お湯を沸かす', es:'Hierve el agua'}},
+    {t:'add', items:['spinach','beansprout'], vessel:'pot',
+      title:{en:'Blanch the spinach & bean sprouts', ko:'시금치 · 콩나물 데치기', ja:'ほうれん草ともやしを下ゆで', es:'Escalda espinaca y brotes'}},
+    {t:'timer', dur:3, action:'take', win:[0.5,0.8], vessel:'pot',
+      title:{en:'Lift the greens out', ko:'데친 나물 건져내기', ja:'ゆでた野菜を引き上げる', es:'Saca las verduras'}},
+    /* 3. 무치기 — 데친 나물을 볼에 옮겨 참기름·소금으로 조물조물 */
+    {t:'add', items:['spinach','beansprout'], vessel:'bowl', move:true,
+      title:{en:'Move the greens to a bowl', ko:'데친 나물 볼에 담기', ja:'ボウルに移す', es:'Pasa las verduras al bol'}},
+    {t:'pour', items:[{id:'sesameoil', zone:[30,46], qty:'1 tbsp'},{id:'salt', zone:[44,58], qty:'pinch'}], vessel:'bowl',
+      title:{en:'Dress with sesame oil & salt', ko:'참기름 · 소금으로 간하기', ja:'ごま油と塩で味付け', es:'Aliña con aceite y sal'}},
+    {t:'stir', n:3, vessel:'bowl',
+      title:{en:'Toss the namul', ko:'나물 조물조물 무치기', ja:'ナムルを和える', es:'Aliña las verduras'}},
+    /* 4. 볶기 — 당근·표고·소고기 고명 */
+    {t:'heat', correct:2, vessel:'pan', fresh:true,
+      title:{en:'Heat the pan for the topping', ko:'팬 달구기', ja:'フライパンを熱する', es:'Calienta la sartén'}},
+    {t:'pour', items:[{id:'oil', zone:[28,42], qty:'1 tbsp'}], vessel:'pan',
+      title:{en:'Slick the pan with oil', ko:'식용유 두르기', ja:'油をひく', es:'Engrasa la sartén'}},
+    {t:'add', items:['carrot','mushroom','beef'], vessel:'pan',
+      title:{en:'Stir-fry carrot, shiitake & beef', ko:'당근 · 표고 · 소고기 볶기', ja:'にんじん・しいたけ・牛肉を炒める', es:'Sofríe zanahoria, setas y ternera'}},
+    {t:'pour', items:[{id:'soy', zone:[36,50], qty:'1 tbsp'}], vessel:'pan',
+      title:{en:'Season with soy sauce', ko:'간장으로 간하기', ja:'醤油で味付け', es:'Sazona con soja'}},
+    {t:'stir', n:3, vessel:'pan',
+      title:{en:'Toss until the beef is cooked', ko:'고기까지 고루 볶아내기', ja:'全体を炒める', es:'Saltea hasta que esté hecho'}},
+    {t:'timer', dur:4, action:'take', win:[0.55,0.8], vessel:'pan',
+      title:{en:'Take the topping out', ko:'볶은 고명 꺼내기', ja:'炒めた具を取り出す', es:'Saca el sofrito'}},
+    /* 5. 반숙 프라이 — 뒤집지 않는다 */
+    {t:'crack', items:['egg'], vessel:'pan', fresh:true,
+      title:{en:'Fry a sunny-side egg', ko:'달걀 반숙 프라이', ja:'半熟の目玉焼き', es:'Fríe un huevo'}},
+    {t:'timer', dur:5, action:'take', win:[0.55,0.8], vessel:'pan',
+      title:{en:'Take the egg out — no flipping', ko:'반숙 계란 꺼내기', ja:'卵を取り出す', es:'Saca el huevo'}},
+    /* 6. 조립 — 밥 위에 고명 6가지 */
+    {t:'add', items:['rice'], vessel:'bowl', fresh:true,
+      title:{en:'Spoon in the warm rice', ko:'따뜻한 밥 담기', ja:'温かいご飯を盛る', es:'Pon el arroz caliente'}},
+    {t:'add', items:['spinach','beansprout','carrot','mushroom'], vessel:'bowl',
+      title:{en:'Arrange the namul toppings', ko:'나물 고명 올리기', ja:'ナムルを盛り付ける', es:'Coloca las verduras'}},
+    {t:'add', items:['beef','egg'], vessel:'bowl',
+      title:{en:'Add the beef and the egg', ko:'소고기 · 계란 고명 올리기', ja:'牛肉と卵をのせる', es:'Añade ternera y huevo'}},
+    /* 7. 양념 & 비비기 */
+    {t:'pour', items:[{id:'gochujang', zone:[46,62], qty:'1 tbsp'},{id:'sesameoil', zone:[30,46], qty:'1 tbsp'},{id:'sesame', zone:[40,56], qty:'1 tsp'}], vessel:'bowl',
+      title:{en:'Gochujang, sesame oil & seeds', ko:'고추장 · 참기름 · 통깨', ja:'コチュジャン・ごま油・ごま', es:'Gochujang, aceite y sésamo'}},
+    {t:'stir', n:4, vessel:'bowl', mix:true,
+      title:{en:'Mix it with a spoon — ssuk-ssuk!', ko:'숟가락으로 쓱쓱 비비기', ja:'スプーンでよく混ぜる', es:'Mézclalo todo con la cuchara'}},
     {t:'taste'}
   ]
 },
@@ -2295,14 +2524,16 @@ var RECIPES = [
   name:{en:'Cheese Ramen', ko:'치즈 라면', ja:'チーズラーメン', es:'Ramen con queso'},
   sub:{en:'Late-night saviour', ko:'야식의 정석', ja:'夜食の定番', es:'Salvación de medianoche'},
   steps:[
+    {t:'chop', items:['leek'], cuts:2},
     {t:'pour', items:[{id:'water', zone:[64,88], qty:'2½ cups'}], vessel:'pot'},
     {t:'heat', correct:2, vessel:'pot'},
     {t:'timer', dur:4, action:'boil', win:[0.72,0.95], vessel:'pot'},
     {t:'add', items:['noodles'], vessel:'pot'},
     {t:'pour', items:[{id:'soupbase', zone:[54,72], qty:'1 pack'}], vessel:'pot'},
     {t:'crack', items:['egg'], vessel:'pot'},
+    {t:'add', items:['leek'], vessel:'pot'},
     {t:'add', items:['cheese'], vessel:'pot'},
-    {t:'timer', dur:5, action:'take', win:[0.6,0.85], vessel:'pot'},
+    {t:'timer', dur:5, action:'done', win:[0.6,0.85], vessel:'pot'},
     {t:'taste'}
   ]
 },
@@ -2408,7 +2639,7 @@ var RECIPES = [
       title:{en:'Slide in the tofu', ko:'두부 넣기', ja:'豆腐を入れる', es:'Añade el tofu'}},
     {t:'pour', items:[{id:'starchwater', zone:[40,56], qty:'2 tbsp'}], vessel:'pan',
       title:{en:'Thicken with starch water', ko:'전분물 붓고 끓이기', ja:'水溶き片栗粉でとろみをつける', es:'Espesa con agua de maicena'}},
-    {t:'timer', dur:5, action:'take', win:[0.55,0.8], vessel:'pan'},
+    {t:'timer', dur:5, action:'done', win:[0.55,0.8], vessel:'pan'},
     {t:'taste'}
   ]
 },
@@ -2427,9 +2658,9 @@ var RECIPES = [
     {t:'add', items:['pepperoni'], vessel:'pan',
       title:{en:'Dot with pepperoni', ko:'페퍼로니 올리기', ja:'ペパロニをのせる', es:'Reparte el pepperoni'}},
     {t:'heat', correct:2, vessel:'pan',
-      title:{en:'Heat the oven high', ko:'오븐 예열하기', ja:'オーブンを高温に', es:'Calienta el horno'}},
+      title:{en:'Set the pan over high heat', ko:'팬 예열하기', ja:'フライパンを強火で予熱', es:'Precalienta la sartén'}},
     {t:'timer', dur:6, action:'take', win:[0.55,0.82], vessel:'pan',
-      title:{en:'Bake it until the cheese bubbles', ko:'오븐에 굽기', ja:'オーブンで焼く', es:'Hornea la pizza'}},
+      title:{en:'Bake until the cheese bubbles', ko:'팬에 바삭하게 굽기', ja:'チーズがとろけるまで焼く', es:'Hornea hasta que burbujee el queso'}},
     {t:'taste'}
   ]
 },
@@ -2445,6 +2676,8 @@ var RECIPES = [
       title:{en:'Lay the patty in the hot pan', ko:'패티 올리기', ja:'パティを焼く', es:'Pon la carne en la sartén'}},
     {t:'timer', dur:5, action:'flip', win:[0.5,0.75], vessel:'pan',
       title:{en:'Flip the patty', ko:'패티 뒤집기', ja:'パティを返す', es:'Dale la vuelta a la carne'}},
+    {t:'pour', items:[{id:'salt', zone:[42,56], qty:'pinch'},{id:'pepper', zone:[42,56], qty:'pinch'}], vessel:'pan',
+      title:{en:'Season the patty', ko:'패티에 소금 · 후추', ja:'パティに塩こしょう', es:'Sazona la carne'}},
     {t:'add', items:['cheese'], vessel:'pan',
       title:{en:'Melt the cheese over it', ko:'치즈 올리기', ja:'チーズをのせて溶かす', es:'Funde el queso encima'}},
     {t:'assemble', layers:['bun1','patty','lettuce','tomato','ketchup','bun2'], vessel:'plate',
@@ -2473,6 +2706,7 @@ var S = {
   simmer:false, flipped:false, toasted:false,
   pour:{active:false, id:null, val:0, zone:[0,0], t0:0},
   sfx:true, voice:true, guide:true, tab:'all',
+  mixed:false,
   reactUntil:0, lastAct:0
 };
 
@@ -2767,8 +3001,10 @@ function stepGuide(st){
   if(st.t==='timer'){
     key = st.action==='flip' ? 'g_timer_flip'
         : st.action==='rest' ? 'g_timer_rest'
-        : st.action==='boil' ? 'g_timer_boil' : 'g_timer_take';
+        : st.action==='boil' ? 'g_timer_boil'
+        : st.action==='done' ? 'g_timer_done' : 'g_timer_take';
   }
+  if(st.t==='stir' && st.mix) key='g_mix';
   var vessel=(VG[S.lang]||VG.en)[st.vessel || (S.dish && S.dish.main) || 'pot'] || '';
   return t(key,{items:items,vessel:vessel});
 }
@@ -3023,13 +3259,15 @@ function renderHUD(){
   var action=$('bigAction');
   if(action){
     if(st.t==='timer'){
-      action.hidden = !(st.action==='flip'||st.action==='take');
+      action.hidden = !(st.action==='flip'||st.action==='take'||st.action==='done');
       if(!action.hidden){
-        action.textContent = st.action==='flip'?t('act_flip'):t('act_take');
+        action.textContent = st.action==='flip'?t('act_flip'):(st.action==='done'?t('act_done'):t('act_take'));
         action.className='big-action'+(S.timerReady?' ready':'');
       }
     } else if(st.t==='taste'){
-      action.hidden=false; action.textContent=t('act_taste'); action.className='big-action';
+      /* the chef-face "맛보기" pill on the stage is the only taste button —
+         a second identical button just looked like a duplicate */
+      action.hidden=true;
     } else if(st.t==='roll'||st.t==='slice'){
       action.hidden=true;
     } else {
@@ -3118,7 +3356,7 @@ function renderResultBits(){
 /* =========================================================
    GAME — steps, gestures, guide, reminders
    ========================================================= */
-var SOLIDS = ['beef','onion','leek','egg','omelet','carrot','spinach','cabbage','kimchi','pork','tofu','rice','tteok','fishcake','noodles','cheese','ham','bread','danmuji','seaweed','batter'];
+var SOLIDS = ['beef','onion','leek','egg','omelet','carrot','spinach','beansprout','mushroom','cabbage','kimchi','pork','tofu','rice','tteok','fishcake','noodles','cheese','ham','bread','danmuji','seaweed','batter'];
 
 function startDish(id){
   var r=BYID[id]; if(!r) return;
@@ -3126,7 +3364,7 @@ function startDish(id){
   S.contents=[]; S.prevContents=[]; S.liquid={water:0,oil:0};
   S.poured={}; S.done={}; S.mode=r.main; S.lastMode=r.main;
   S.spread=0; S.layerIdx=0; S.sliced=0; S.rollP=0; S.rollBad=0; S.layers=[];
-  S.moved=false; S.simmer=false; S.flipped=false; S.toasted=false;
+  S.moved=false; S.simmer=false; S.flipped=false; S.toasted=false; S.mixed=false;
   enterStep(0);
 }
 function enterStep(i){
@@ -3135,6 +3373,9 @@ function enterStep(i){
   S.stepType=st.t; S.stepDoneFlag=false;
   S.poured={}; S.done={}; S.moved=false;
   S.heatChoice=-1; S.heatOn=false; S.simmer=false; S.flipped=false; S.toasted=false;
+  /* steps marked fresh start a new pan/bowl: whatever was in the last vessel
+     has been plated or set aside, so the new vessel reads empty */
+  if(st.fresh){ S.contents=[]; S.liquid={water:0,oil:0}; }
   S.stirs=0; S.sliceMessy=false;
   if(st.t==='spread') S.spread=0;
   if(st.t==='assemble'){ S.layers=st.layers.slice(); S.layerIdx=0; }
@@ -3167,7 +3408,7 @@ function startTimer(st){
     var p=S.timer.t/Math.max(1,S.timer.dur);
     var w=st.win||[0.5,0.8];
     S.timerReady=(p>=w[0]&&p<=w[1]);
-    S.simmer = (st.action==='take'||st.action==='boil'||st.action==='flip');
+    S.simmer = (st.action==='take'||st.action==='boil'||st.action==='flip'||st.action==='done');
     if(st.action==='auto'||st.action==='rest'||st.action==='boil'){
       /* hold a beat before auto-finishing so the step's voice line is not cut
          off the instant it starts (a "let it rest" step has win[0]=0) */
@@ -3207,6 +3448,8 @@ function completeStep(){
   if(S.stepDoneFlag) return;
   S.stepDoneFlag=true;
   stopTimer();
+  var st0=curStep();
+  if(st0 && st0.mix) S.mixed=true;   /* keep the "비빔" state for the art */
   Sound.ding();
   setTimeout(function(){
     if(S.screen!=='play') return;
@@ -3398,7 +3641,9 @@ function evaluatePour(val){
     applyPour(id, val, true);
     S.done[id]=false;
   } else {
-    Sound.perfect(); toast(t('perfect'),'good');
+    Sound.perfect();
+    /* the chef already says "Perfect!" — a second toast repeating it hid the
+       dish and the kitchen behind it */
     react('great', t('r_perfect'));
     applyPour(id, val); S.done[id]=true;
   }

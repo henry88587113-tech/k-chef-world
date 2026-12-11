@@ -1,5 +1,5 @@
 /* K-Chef Kitchen service worker — offline shell + cooking reminders */
-const VERSION = 'kchef-v3.4';
+const VERSION = 'kchef-v3.5';
 const CORE = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./favicon.png'];
 const ARM_CACHE = 'kchef-arm-v1';
 
