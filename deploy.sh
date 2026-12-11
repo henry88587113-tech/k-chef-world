@@ -12,6 +12,7 @@ git push origin main || true
 rm -rf .ghp && mkdir .ghp
 cp index.html sw.js manifest.webmanifest apple-touch-icon.png favicon.png \
    icon-192.png icon-512.png icon-maskable-512.png .ghp/
+mkdir -p .ghp/assets && cp assets/guide.mp4 assets/guide-poster.jpg .ghp/assets/ 2>/dev/null || true
 cd .ghp
 git init -q && git checkout -q -b gh-pages
 git add -A
