@@ -620,6 +620,7 @@ en:{
   install_close:'Got it',
   sound:'Sound',
   muted:'Muted',
+  back:'Back',
   offline:'Works offline',
   langs:'4 languages',
   tip:'Tip: every target can be tapped — nothing can get you stuck.',
@@ -737,6 +738,7 @@ ko:{
   install_close:'알겠어요',
   sound:'소리',
   muted:'음소거',
+  back:'뒤로',
   offline:'오프라인 가능',
   langs:'4개 언어',
   tip:'팁: 모든 목표는 탭으로도 됩니다 — 막히는 일은 없어요.',
@@ -854,6 +856,7 @@ ja:{
   install_close:'わかりました',
   sound:'音',
   muted:'ミュート',
+  back:'戻る',
   offline:'オフライン対応',
   langs:'4言語',
   tip:'ヒント：目標はタップでもOK。詰まることはありません。',
@@ -971,6 +974,7 @@ es:{
   install_close:'Entendido',
   sound:'Sonido',
   muted:'Silencio',
+  back:'Atrás',
   offline:'Funciona sin conexión',
   langs:'4 idiomas',
   tip:'Truco: todo objetivo se puede tocar — nunca te quedas atascado.',
@@ -2048,7 +2052,7 @@ function homeHTML(){
       +'<div class="remind-ico">'+SVG.bell(22)+'</div>'
       +'<div class="remind-main"><div class="remind-t">'+t('remind')+'</div>'
         +'<div class="remind-s">'+(REM.on?slots:t('remindSub'))+'</div></div>'
-      +'<button class="switch'+(REM.on?' on':'')+'" data-act="toggleRemind" aria-label="reminder"><b></b></button>'
+      +'<button class="switch'+(REM.on?' on':'')+'" data-act="toggleRemind" aria-label="'+t('remind')+'"><b></b></button>'
       +'<button class="icon-btn" data-act="alarm" aria-label="'+t('alarmSettings')+'">›</button>'
     +'</div>'
     + (isStandalone()?'':
@@ -2273,7 +2277,7 @@ function render(){
   if(S.screen==='home') view.innerHTML=homeHTML();
   else if(S.screen==='play') view.innerHTML=playHTML();
   else view.innerHTML=resultHTML();
-  var back=$('backBtn'); if(back) back.hidden=(S.screen==='home');
+  var back=$('backBtn'); if(back){ back.hidden=(S.screen==='home'); back.setAttribute('aria-label', t('back')); }
   var brand=$('brandName'); if(brand) brand.textContent = (S.screen==='home') ? t('app') : dishName();
   var tas=$('taster'); if(tas){ tas.classList.toggle('on', S.screen==='play' && S.stepType==='taste'); tas.classList.toggle('pulse', S.screen==='play' && S.stepType==='taste'); }
   var bm=document.querySelector('.brand-mark'); if(bm){ bm.innerHTML=SVG.pot(18); }
@@ -2822,7 +2826,7 @@ function openSheet(){
     +'<div class="hintbox">🔔 '+t('alarm_sub')+'</div>'
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px">'
       +'<b style="font-family:Jua,Pretendard,sans-serif;font-size:15px">'+t('alarm_slots')+'</b>'
-      +'<button class="switch'+(REM.on?' on':'')+'" data-act="toggleRemind" aria-label="reminder"><b></b></button>'
+      +'<button class="switch'+(REM.on?' on':'')+'" data-act="toggleRemind" aria-label="'+t('remind')+'"><b></b></button>'
     +'</div>'
     +'<div class="slots">'+slots+'</div>'
     +'<button class="add-slot" data-act="addSlot">+ '+t('add_time')+'</button>'
