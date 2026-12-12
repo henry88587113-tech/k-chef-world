@@ -4741,7 +4741,7 @@ function initPWA(){
       }
     }
     window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt=e; });
-    window.addEventListener('appinstalled', function(){ deferredPrompt=null; toast(t('install_ok'),'good'); });
+    window.addEventListener('appinstalled', function(){ deferredPrompt=null; if(window.InstallUX) window.InstallUX.done(); });
   }catch(e){}
 }
 function nextSlotTime(){
