@@ -4732,8 +4732,10 @@ function initPWA(){
     var host=location.hostname||'';
     var isWeb=(location.protocol==='https:'||location.protocol==='http:') && (host==='localhost'||/\.github\.io$/.test(host)||host==='127.0.0.1');
     if(isWeb){
-      var l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest';
-      document.head.appendChild(l);
+      if(!document.querySelector('link[rel="manifest"]')){
+        var l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest';
+        document.head.appendChild(l);
+      }
       if('serviceWorker' in navigator){
         navigator.serviceWorker.register('sw.js').catch(function(){});
       }
